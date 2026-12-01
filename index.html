@@ -328,6 +328,22 @@
         }
         .safe-screen { padding-top: calc(16px + var(--safe-top)) !important; padding-bottom: calc(16px + var(--safe-bottom)) !important; }
         button { touch-action: manipulation; }
+        /* Невисокі екрани (Android з навігаційною панеллю, iPhone mini/SE): ігрове поле щільніше, щоб 10 пар вміщувалися без прокрутки */
+        @media (max-height: 800px) {
+            #app-main-container { gap: 6px; }
+            #study-header { padding-top: 4px; padding-bottom: 4px; }
+            #progress-card { padding-top: 6px; padding-bottom: 6px; }
+            #board-frame { padding: 8px; }
+            #board-frame > div:first-child { padding-bottom: 6px; margin-bottom: 6px; }
+            #col-de, #col-uk { gap: 4px; }
+            #app-main-container .word-tile { padding-top: 3px; padding-bottom: 3px; }
+            #app-main-container footer button { padding-top: 7px; padding-bottom: 7px; }
+            #audio-hint-text { display: none; }
+        }
+        @media (max-height: 640px) {
+            #app-main-container .word-tile { font-size: 0.95em; }
+            #study-header h1 { font-size: 14px; }
+        }
 
         /* ===== Шторки знизу ===== */
         .sheet-wrap:not(.hidden) { animation: fadeIn 0.25s ease; }
@@ -602,9 +618,13 @@
         /* Перемикач теми */
         body.course-en #article-mode-toggle, body.course-en #legend-items > span:nth-child(-n+4), body.course-en #legend-pfx-wrap { display: none !important; }
         .course-seg { background: rgba(13, 19, 43, 0.8); }
-        .course-pick.on { background: linear-gradient(90deg, #4f46e5, #0891b2) !important; color: #fff !important; border-color: rgba(103, 232, 249, 0.3) !important; }
-        .course-pick.on .text-slate-400 { color: #cffafe !important; }
-        body.light-study .course-pick:not(.on) { background: #FFFFFF; border-color: #E2E8F0; color: #334155; box-shadow: 0 6px 16px -12px rgba(30, 41, 59, 0.4); }
+        /* Екран «Яку мову вивчаємо?»: без суцільної заливки, кожна мова — у рамці кольорів свого прапора */
+        .course-pick { --pick-bg: rgba(15, 21, 48, 0.92); border: 2px solid transparent !important; transition: transform 0.15s, box-shadow 0.2s; }
+        #course-pick-de { background: linear-gradient(var(--pick-bg), var(--pick-bg)) padding-box, linear-gradient(90deg, #5EF2C2 0%, #2DE1B4 50%, #7CF7D4 100%) border-box !important; box-shadow: 0 0 0 1px rgba(94, 242, 194, 0.25), 0 0 16px rgba(45, 225, 180, 0.45), 0 8px 22px -12px rgba(16, 185, 129, 0.6); }
+        #course-pick-en { background: linear-gradient(var(--pick-bg), var(--pick-bg)) padding-box, linear-gradient(90deg, #5CC8FF 0%, #22D3EE 50%, #7DD3FC 100%) border-box !important; box-shadow: 0 0 0 1px rgba(92, 200, 255, 0.25), 0 0 16px rgba(34, 211, 238, 0.45), 0 8px 22px -12px rgba(14, 165, 233, 0.6); }
+        .course-pick:hover { transform: translateY(-1px); }
+        body.light-study .course-pick { --pick-bg: #FFFFFF; color: #1E293B !important; }
+        body.light-study .course-pick .text-slate-400 { color: #64748B !important; }
         .theme-seg { display: inline-flex; padding: 3px; border-radius: 12px; background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(148, 163, 184, 0.25); gap: 2px; }
         .theme-seg button { padding: 5px 10px; border-radius: 9px; font-size: 12px; font-weight: 800; color: #94A3B8; transition: background 0.2s, color 0.2s; }
         .theme-seg button.on { background: linear-gradient(90deg, #635bff, #06b6d4); color: #fff; }
@@ -870,7 +890,7 @@
                     </div>
                 </div>
             </button>
-            <div class="app-version text-center text-[11px] font-semibold text-slate-500 mt-4 mb-1" id="level-version">WortPaar Beta · v42</div>
+            <div class="app-version text-center text-[11px] font-semibold text-slate-500 mt-4 mb-1" id="level-version">WortPaar Beta · v44</div>
         </div>
     </div>
 
@@ -1262,7 +1282,7 @@
                     <span class="flex-1 text-left"><span class="block" id="menu-motion-label">Менше анімацій</span><span class="block text-[12px] font-semibold text-slate-400" id="menu-motion-hint">Економить батарею</span></span><span class="switch" id="motion-switch"></span>
                 </button>
             </div>
-            <div class="app-version text-center text-[11px] font-semibold text-slate-500 mt-4" id="menu-version">WortPaar Beta · v42</div>
+            <div class="app-version text-center text-[11px] font-semibold text-slate-500 mt-4" id="menu-version">WortPaar Beta · v44</div>
         </div>
     </div>
 
@@ -1289,7 +1309,7 @@ EN_DATA.sectionMeta = {
         // ======================= КУРС: німецька або англійська =======================
         // Курс зберігається окремо; у кожного курсу свій прогрес. Перемикання — перезавантаження сторінки.
         // Версія застосунку: збільшувати при кожному оновленні й так само міняти ?v= в адресі Mini App у BotFather
-        const APP_VERSION = '42';
+        const APP_VERSION = '44';
         const APP_BUILD_DATE = '01.12.2026';
         const COURSE = (() => { try { return localStorage.getItem('wortpaar_course') === 'en' ? 'en' : 'de'; } catch (e) { return 'de'; } })();
         const IS_EN = COURSE === 'en';
@@ -5654,7 +5674,9 @@ V:verlassen|Er verlässt um acht das Haus.|Він виходить з дому �
 
         // ---------- Легенда кольорів ----------
         function isLegendCollapsed() {
-            return typeof appState.legendCollapsed === 'boolean' ? appState.legendCollapsed : (appState.coreSessionsDone || 0) >= 3;
+            if (typeof appState.legendCollapsed === 'boolean') return appState.legendCollapsed;
+            // на невисоких екранах легенда спершу згорнута — щоб усі 10 пар вміщувалися
+            return (appState.coreSessionsDone || 0) >= 3 || window.innerHeight < 800;
         }
         function applyLegend() {
             document.getElementById('board-frame').classList.toggle('legend-collapsed', isLegendCollapsed());
@@ -8334,6 +8356,12 @@ V:verlassen|Er verlässt um acht das Haus.|Він виходить з дому �
         // ======================= ЩО НОВОГО =======================
         // Новий запис додається при кожному оновленні. course: 'de' / 'en' — лише для одного курсу.
         const CHANGELOG = [
+            { v: '44', date: '01.12.2026', items: [
+                { uk: 'Нове оформлення вибору мови: Deutsch — у неоново-м’ятній рамці, English — у неоново-блакитній.', ru: 'Новое оформление выбора языка: Deutsch — в неоново-мятной рамке, English — в неоново-голубой.' }
+            ] },
+            { v: '43', date: '01.12.2026', items: [
+                { uk: 'На телефонах з невисоким екраном (зокрема Android з кнопками навігації) усі 10 пар слів тепер вміщуються без прокрутки.', ru: 'На телефонах с невысоким экраном (в т.ч. Android с кнопками навигации) все 10 пар слов теперь помещаются без прокрутки.' }
+            ] },
             { v: '42', date: '01.12.2026', items: [
                 { uk: 'Головний екран став компактнішим — усі режими, зокрема «Тестування», вміщуються на екрані телефона.', ru: 'Главный экран стал компактнее — все режимы, включая «Тестирование», помещаются на экране телефона.' }
             ] },
