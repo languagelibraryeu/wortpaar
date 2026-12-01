@@ -328,6 +328,28 @@
         }
         .safe-screen { padding-top: calc(16px + var(--safe-top)) !important; padding-bottom: calc(16px + var(--safe-bottom)) !important; }
         button { touch-action: manipulation; }
+        /* Головний екран: поступове ущільнення, якщо «Тестування» не вміщується (додається скриптом fitLevelScreen) */
+        #level-welcome-screen.lv-fit-1 #level-screen-subtitle,
+        #level-welcome-screen.lv-fit-1 #goal-hint,
+        #level-welcome-screen.lv-fit-1 #filter-opt-all-desc,
+        #level-welcome-screen.lv-fit-1 #sections-tile-desc,
+        #level-welcome-screen.lv-fit-1 #tests-tile-desc,
+        #level-welcome-screen.lv-fit-1 #hard-words-desc { display: none !important; }
+        #level-welcome-screen.lv-fit-1 #level-screen-title { margin-bottom: 8px; }
+        #level-welcome-screen.lv-fit-2 #section-learn-label,
+        #level-welcome-screen.lv-fit-2 #section-test-label { display: none !important; }
+        #level-welcome-screen.lv-fit-2 #open-tests-btn { margin-top: 10px; }
+        #level-welcome-screen.lv-fit-2 #today-card { margin-bottom: 10px; }
+        #level-welcome-screen.lv-fit-3 .mode-card { padding-top: 10px !important; padding-bottom: 10px !important; }
+        #level-welcome-screen.lv-fit-3 #continue-section-btn { padding-top: 7px; padding-bottom: 7px; }
+        #level-welcome-screen.lv-fit-3 #sections-tile-count { display: none !important; }
+        #level-welcome-screen.lv-fit-4 .mode-card .w-14.h-14,
+        #level-welcome-screen.lv-fit-4 .mode-card .w-12.h-12 { display: none !important; }
+        #level-welcome-screen.lv-fit-4 #goal-ring-btn { width: 52px; height: 52px; }
+        #level-welcome-screen.lv-fit-4 .streak-badge { height: 52px; }
+        #level-welcome-screen.lv-fit-4 #level-screen-title { font-size: 22px; }
+        #level-welcome-screen.lv-fit-4 .mode-chip,
+        #level-welcome-screen.lv-fit-4 #goal-ring-unit { display: none !important; }
         /* Невисокі екрани (Android з навігаційною панеллю, iPhone mini/SE): ігрове поле щільніше, щоб 10 пар вміщувалися без прокрутки */
         @media (max-height: 800px) {
             #app-main-container { gap: 6px; }
@@ -890,7 +912,7 @@
                     </div>
                 </div>
             </button>
-            <div class="app-version text-center text-[11px] font-semibold text-slate-500 mt-4 mb-1" id="level-version">WortPaar Beta · v44</div>
+            <div class="app-version text-center text-[11px] font-semibold text-slate-500 mt-4 mb-1" id="level-version">WortPaar Beta · v45</div>
         </div>
     </div>
 
@@ -1282,7 +1304,7 @@
                     <span class="flex-1 text-left"><span class="block" id="menu-motion-label">Менше анімацій</span><span class="block text-[12px] font-semibold text-slate-400" id="menu-motion-hint">Економить батарею</span></span><span class="switch" id="motion-switch"></span>
                 </button>
             </div>
-            <div class="app-version text-center text-[11px] font-semibold text-slate-500 mt-4" id="menu-version">WortPaar Beta · v44</div>
+            <div class="app-version text-center text-[11px] font-semibold text-slate-500 mt-4" id="menu-version">WortPaar Beta · v45</div>
         </div>
     </div>
 
@@ -1309,7 +1331,7 @@ EN_DATA.sectionMeta = {
         // ======================= КУРС: німецька або англійська =======================
         // Курс зберігається окремо; у кожного курсу свій прогрес. Перемикання — перезавантаження сторінки.
         // Версія застосунку: збільшувати при кожному оновленні й так само міняти ?v= в адресі Mini App у BotFather
-        const APP_VERSION = '44';
+        const APP_VERSION = '45';
         const APP_BUILD_DATE = '01.12.2026';
         const COURSE = (() => { try { return localStorage.getItem('wortpaar_course') === 'en' ? 'en' : 'de'; } catch (e) { return 'de'; } })();
         const IS_EN = COURSE === 'en';
@@ -8356,6 +8378,9 @@ V:verlassen|Er verlässt um acht das Haus.|Він виходить з дому �
         // ======================= ЩО НОВОГО =======================
         // Новий запис додається при кожному оновленні. course: 'de' / 'en' — лише для одного курсу.
         const CHANGELOG = [
+            { v: '45', date: '01.12.2026', items: [
+                { uk: 'Головний екран сам ущільнюється на невеликих екранах — усі режими, зокрема «Тестування», видно без прокрутки.', ru: 'Главный экран сам уплотняется на небольших экранах — все режимы, включая «Тестирование», видны без прокрутки.' }
+            ] },
             { v: '44', date: '01.12.2026', items: [
                 { uk: 'Нове оформлення вибору мови: Deutsch — у неоново-м’ятній рамці, English — у неоново-блакитній.', ru: 'Новое оформление выбора языка: Deutsch — в неоново-мятной рамке, English — в неоново-голубой.' }
             ] },
@@ -8491,7 +8516,19 @@ V:verlassen|Er verlässt um acht das Haus.|Він виходить з дому �
                 updateTodayCard();
                 updateSectionsTile();
                 showOverlay('level-welcome-screen');
+                fitLevelScreen(); setTimeout(fitLevelScreen, 450);
             }
+            // Ущільнює головний екран крок за кроком, доки картка «Тестування» не вміститься повністю
+            function fitLevelScreen() {
+                const scr = document.getElementById('level-welcome-screen');
+                const tests = document.getElementById('open-tests-btn');
+                if (!scr || scr.classList.contains('hidden')) return;
+                scr.classList.remove('lv-fit-1', 'lv-fit-2', 'lv-fit-3', 'lv-fit-4');
+                const fits = () => tests.getBoundingClientRect().bottom <= scr.clientHeight - 6;
+                for (let lvl = 1; lvl <= 4 && !fits(); lvl++) scr.classList.add('lv-fit-' + lvl);
+            }
+            window.addEventListener('resize', () => { clearTimeout(window.__lvFitT); window.__lvFitT = setTimeout(fitLevelScreen, 150); });
+            if (tg && tg.onEvent) try { tg.onEvent('viewportChanged', () => setTimeout(fitLevelScreen, 50)); } catch (e) {}
 
             function showMainGame() {
                 applyTranslations();
