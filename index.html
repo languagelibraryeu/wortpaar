@@ -328,6 +328,9 @@
         }
         .safe-screen { padding-top: calc(16px + var(--safe-top)) !important; padding-bottom: calc(16px + var(--safe-bottom)) !important; }
         button { touch-action: manipulation; }
+        /* Другий етап сесії: переклад ліворуч, іноземні слова праворуч — тренування в обидва боки */
+        #board-grid.swap-cols #col-de { order: 2; }
+        #board-grid.swap-cols #col-uk { order: 1; }
         /* Головний екран: поступове ущільнення, якщо «Тестування» не вміщується (додається скриптом fitLevelScreen) */
         #level-welcome-screen.lv-fit-1 #level-screen-subtitle,
         #level-welcome-screen.lv-fit-1 #goal-hint,
@@ -912,7 +915,7 @@
                     </div>
                 </div>
             </button>
-            <div class="app-version text-center text-[11px] font-semibold text-slate-500 mt-4 mb-1" id="level-version">WortPaar Beta · v49</div>
+            <div class="app-version text-center text-[11px] font-semibold text-slate-500 mt-4 mb-1" id="level-version">WortPaar Beta · v51</div>
         </div>
     </div>
 
@@ -1006,7 +1009,7 @@
             </div>
 
             <!-- Сітка карток: 2 колонки по 10 рядів (чітко один навпроти одного) -->
-            <div class="grid grid-cols-2 gap-2 sm:gap-3 flex-1 items-stretch">
+            <div id="board-grid" class="grid grid-cols-2 gap-2 sm:gap-3 flex-1 items-stretch">
                 <div id="col-de" class="grid grid-rows-10 gap-1.5 sm:gap-2"></div>
                 <div id="col-uk" class="grid grid-rows-10 gap-1.5 sm:gap-2"></div>
             </div>
@@ -1307,7 +1310,7 @@
                     <span class="flex-1 text-left"><span class="block" id="menu-motion-label">Менше анімацій</span><span class="block text-[12px] font-semibold text-slate-400" id="menu-motion-hint">Економить батарею</span></span><span class="switch" id="motion-switch"></span>
                 </button>
             </div>
-            <div class="app-version text-center text-[11px] font-semibold text-slate-500 mt-4" id="menu-version">WortPaar Beta · v49</div>
+            <div class="app-version text-center text-[11px] font-semibold text-slate-500 mt-4" id="menu-version">WortPaar Beta · v51</div>
         </div>
     </div>
 
@@ -1334,7 +1337,7 @@ EN_DATA.sectionMeta = {
         // ======================= КУРС: німецька або англійська =======================
         // Курс зберігається окремо; у кожного курсу свій прогрес. Перемикання — перезавантаження сторінки.
         // Версія застосунку: збільшувати при кожному оновленні й так само міняти ?v= в адресі Mini App у BotFather
-        const APP_VERSION = '49';
+        const APP_VERSION = '51';
         const APP_BUILD_DATE = '02.12.2026';
         const COURSE = (() => { try { return localStorage.getItem('wortpaar_course') === 'en' ? 'en' : 'de'; } catch (e) { return 'de'; } })();
         const IS_EN = COURSE === 'en';
@@ -5536,6 +5539,47 @@ V:verlassen|Er verlässt um acht das Haus.|Він виходить з дому �
         ];
 
         // База модальних дієслів (інфінітив та відмінювання у теперішньому часі)
+        // Розділ «sein і haben»: форми → після 2 правильних відповідей у різних сесіях — коротке речення
+        let SEIN_HABEN_BLOCKS = [
+            {
+                level: "A1",
+                titleUk: "sein і haben · теперішній час",
+                titleRu: "sein и haben · настоящее время",
+                words: [
+                    { id: "dsh1", art: "", de: "ich bin", uk: "я є", ru: "я есть", sents: [{"de": "Ich bin müde.", "uk": "Я втомлений.", "ru": "Я устал."}, {"de": "Ich bin aus der Ukraine.", "uk": "Я з України.", "ru": "Я из Украины."}] },
+                    { id: "dsh2", art: "", de: "du bist", uk: "ти є", ru: "ты есть", sents: [{"de": "Wo bist du?", "uk": "Де ти?", "ru": "Где ты?"}, {"de": "Du bist sehr nett.", "uk": "Ти дуже милий.", "ru": "Ты очень милый."}] },
+                    { id: "dsh3", art: "", de: "er / sie / es ist", uk: "він / вона / воно є", ru: "он / она / оно есть", sents: [{"de": "Er ist krank.", "uk": "Він хворий.", "ru": "Он болен."}, {"de": "Wie ist das Wetter?", "uk": "Яка погода?", "ru": "Какая погода?"}] },
+                    { id: "dsh4", art: "", de: "wir sind", uk: "ми є", ru: "мы есть", sents: [{"de": "Wir sind im Park.", "uk": "Ми в парку.", "ru": "Мы в парке."}, {"de": "Wir sind Freunde.", "uk": "Ми друзі.", "ru": "Мы друзья."}] },
+                    { id: "dsh5", art: "", de: "ihr seid", uk: "ви є", ru: "вы есть", sents: [{"de": "Seid ihr fertig?", "uk": "Ви готові?", "ru": "Вы готовы?"}, {"de": "Ihr seid sehr laut.", "uk": "Ви дуже гучні.", "ru": "Вы очень шумные."}] },
+                    { id: "dsh6", art: "", de: "sie / Sie sind", uk: "вони є / Ви є", ru: "они есть / Вы есть", sents: [{"de": "Woher sind Sie?", "uk": "Звідки Ви?", "ru": "Откуда Вы?"}, {"de": "Die Kinder sind in der Schule.", "uk": "Діти в школі.", "ru": "Дети в школе."}] },
+                    { id: "dsh7", art: "", de: "ich habe", uk: "у мене є", ru: "у меня есть", sents: [{"de": "Ich habe eine Katze.", "uk": "У мене є кішка.", "ru": "У меня есть кошка."}, {"de": "Ich habe heute Zeit.", "uk": "Сьогодні в мене є час.", "ru": "Сегодня у меня есть время."}] },
+                    { id: "dsh8", art: "", de: "du hast", uk: "у тебе є", ru: "у тебя есть", sents: [{"de": "Hast du Hunger?", "uk": "Ти голодний?", "ru": "Ты голоден?"}, {"de": "Du hast recht.", "uk": "Ти маєш рацію.", "ru": "Ты прав."}] },
+                    { id: "dsh9", art: "", de: "er / sie / es hat", uk: "у нього / неї є", ru: "у него / неё есть", sents: [{"de": "Er hat ein Auto.", "uk": "У нього є машина.", "ru": "У него есть машина."}, {"de": "Sie hat zwei Kinder.", "uk": "У неї двоє дітей.", "ru": "У неё двое детей."}] },
+                    { id: "dsh10", art: "", de: "wir haben", uk: "у нас є", ru: "у нас есть", sents: [{"de": "Wir haben keine Zeit.", "uk": "У нас немає часу.", "ru": "У нас нет времени."}, {"de": "Wir haben eine große Wohnung.", "uk": "У нас велика квартира.", "ru": "У нас большая квартира."}] },
+                    { id: "dsh11", art: "", de: "ihr habt", uk: "у вас є", ru: "у вас есть", sents: [{"de": "Habt ihr Fragen?", "uk": "У вас є питання?", "ru": "У вас есть вопросы?"}, {"de": "Ihr habt einen Hund.", "uk": "У вас є собака.", "ru": "У вас есть собака."}] },
+                    { id: "dsh12", art: "", de: "sie / Sie haben", uk: "у них є / у Вас є", ru: "у них есть / у Вас есть", sents: [{"de": "Haben Sie einen Termin?", "uk": "У Вас є запис?", "ru": "У Вас есть запись?"}, {"de": "Die Nachbarn haben ein Haus.", "uk": "У сусідів є будинок.", "ru": "У соседей есть дом."}] }
+                ]
+            },
+            {
+                level: "A1",
+                titleUk: "sein і haben · минулий час (war, hatte)",
+                titleRu: "sein и haben · прошедшее время (war, hatte)",
+                words: [
+                    { id: "dshp1", art: "", de: "ich war", uk: "я був / була", ru: "я был / была", sents: [{"de": "Ich war gestern krank.", "uk": "Учора я був хворий.", "ru": "Вчера я был болен."}, {"de": "Ich war noch nie in Berlin.", "uk": "Я ще ніколи не був у Берліні.", "ru": "Я ещё никогда не был в Берлине."}] },
+                    { id: "dshp2", art: "", de: "du warst", uk: "ти був / була", ru: "ты был / была", sents: [{"de": "Wo warst du?", "uk": "Де ти був?", "ru": "Где ты был?"}, {"de": "Warst du schon in Wien?", "uk": "Ти вже був у Відні?", "ru": "Ты уже был в Вене?"}] },
+                    { id: "dshp3", art: "", de: "er / sie / es war", uk: "він був / вона була", ru: "он был / она была", sents: [{"de": "Das Wetter war schön.", "uk": "Погода була гарна.", "ru": "Погода была хорошая."}, {"de": "Sie war im Kino.", "uk": "Вона була в кіно.", "ru": "Она была в кино."}] },
+                    { id: "dshp4", art: "", de: "wir waren", uk: "ми були", ru: "мы были", sents: [{"de": "Wir waren im Urlaub.", "uk": "Ми були у відпустці.", "ru": "Мы были в отпуске."}, {"de": "Wir waren sehr müde.", "uk": "Ми були дуже втомлені.", "ru": "Мы были очень уставшие."}] },
+                    { id: "dshp5", art: "", de: "ihr wart", uk: "ви були", ru: "вы были", sents: [{"de": "Wart ihr zu Hause?", "uk": "Ви були вдома?", "ru": "Вы были дома?"}, {"de": "Ihr wart super!", "uk": "Ви були чудові!", "ru": "Вы были супер!"}] },
+                    { id: "dshp6", art: "", de: "sie / Sie waren", uk: "вони були / Ви були", ru: "они были / Вы были", sents: [{"de": "Waren Sie schon beim Arzt?", "uk": "Ви вже були в лікаря?", "ru": "Вы уже были у врача?"}, {"de": "Die Kinder waren in der Schule.", "uk": "Діти були в школі.", "ru": "Дети были в школе."}] },
+                    { id: "dshp7", art: "", de: "ich hatte", uk: "у мене був / була", ru: "у меня был / была", sents: [{"de": "Ich hatte keine Zeit.", "uk": "У мене не було часу.", "ru": "У меня не было времени."}, {"de": "Ich hatte Kopfschmerzen.", "uk": "У мене боліла голова.", "ru": "У меня болела голова."}] },
+                    { id: "dshp8", art: "", de: "du hattest", uk: "у тебе був / була", ru: "у тебя был / была", sents: [{"de": "Hattest du Glück?", "uk": "Тобі пощастило?", "ru": "Тебе повезло?"}, {"de": "Du hattest recht.", "uk": "Ти мав рацію.", "ru": "Ты был прав."}] },
+                    { id: "dshp9", art: "", de: "er / sie / es hatte", uk: "у нього / неї був", ru: "у него / неё был", sents: [{"de": "Er hatte Fieber.", "uk": "У нього була температура.", "ru": "У него была температура."}, {"de": "Sie hatte einen Hund.", "uk": "У неї був собака.", "ru": "У неё была собака."}] },
+                    { id: "dshp10", art: "", de: "wir hatten", uk: "у нас був / була", ru: "у нас был / была", sents: [{"de": "Wir hatten viel Spaß.", "uk": "Нам було дуже весело.", "ru": "Нам было очень весело."}, {"de": "Wir hatten ein kleines Auto.", "uk": "У нас була маленька машина.", "ru": "У нас была маленькая машина."}] },
+                    { id: "dshp11", art: "", de: "ihr hattet", uk: "у вас був / була", ru: "у вас был / была", sents: [{"de": "Hattet ihr Urlaub?", "uk": "У вас була відпустка?", "ru": "У вас был отпуск?"}, {"de": "Ihr hattet Glück.", "uk": "Вам пощастило.", "ru": "Вам повезло."}] },
+                    { id: "dshp12", art: "", de: "sie / Sie hatten", uk: "у них був / у Вас був", ru: "у них был / у Вас был", sents: [{"de": "Hatten Sie eine gute Reise?", "uk": "Ви добре доїхали?", "ru": "Вы хорошо доехали?"}, {"de": "Die Nachbarn hatten eine Party.", "uk": "У сусідів була вечірка.", "ru": "У соседей была вечеринка."}] }
+                ]
+            }
+        ];
         let MODAL_VERB_BLOCKS = [
             {
                 level: "A1",
@@ -6243,6 +6287,7 @@ V:verlassen|Er verlässt um acht das Haus.|Він виходить з дому �
             { id: 'regular_verbs', accent: 'amber', glyph: 'gemacht', title: t => t.filterRegTitle, desc: t => t.filterRegDesc, blocks: () => REGULAR_VERB_BLOCKS },
             { id: 'irregular_verbs', accent: 'rose', glyph: 'gegangen', title: t => t.filterIrregTitle, desc: t => t.filterIrregDesc, blocks: () => IRREGULAR_VERB_BLOCKS },
             { id: 'modal_verbs', accent: 'cyan', glyph: 'kann', title: t => t.filterModalVerbsTitle, desc: t => t.filterModalVerbsDesc, blocks: () => MODAL_VERB_BLOCKS },
+            { id: 'sein_haben', accent: 'emerald', glyph: 'bin', title: () => 'sein і haben', desc: () => appState.lang === 'ru' ? 'ich bin, du hast… и прошедшее war, hatte' : 'ich bin, du hast… і минуле war, hatte', blocks: () => SEIN_HABEN_BLOCKS },
             { id: 'prefix_verbs', accent: 'sky', glyph: 'auf…', title: () => appState.lang === 'ru' ? 'Глаголы с приставками' : 'Дієслова з префіксами', desc: () => appState.lang === 'ru' ? 'er steht auf · er versteht — отделяемые и неотделяемые' : 'er steht auf · er versteht — відокремлювані та невідокремлювані', blocks: () => PREFIX_VERB_BLOCKS }
         ];
 
@@ -6730,6 +6775,7 @@ V:verlassen|Er verlässt um acht das Haus.|Він виходить з дому �
 
         // Побудова сітки карток для поточного етапу (10 пар слів)
         function renderStageBoard() {
+            document.getElementById('board-grid').classList.toggle('swap-cols', currentStageIndex === 1);
             const t = uiText();
             const sessionNo = isCoreMode() ? coreSessionLabel() : `${(getModeIndex() % activeBlocks.length) + 1}/${activeBlocks.length}`;
             const plainLabel = isCoreMode() && appState.corePlan && (appState.corePlan.hard || appState.corePlan.review);
@@ -8454,6 +8500,12 @@ V:verlassen|Er verlässt um acht das Haus.|Він виходить з дому �
         // ======================= ЩО НОВОГО =======================
         // Новий запис додається при кожному оновленні. course: 'de' / 'en' — лише для одного курсу.
         const CHANGELOG = [
+            { v: '51', date: '02.12.2026', items: [
+                { uk: 'На другому етапі сесії колонки міняються місцями: переклад ліворуч, слова праворуч — тренування в обидва боки.', ru: 'На втором этапе сессии колонки меняются местами: перевод слева, слова справа — тренировка в обе стороны.' }
+            ] },
+            { v: '50', date: '02.12.2026', items: [
+                { course: 'de', uk: 'Новий розділ «sein і haben»: форми ich bin, du hast… і минуле war, hatte; після 2 правильних відповідей — короткі речення.', ru: 'Новый раздел «sein и haben»: формы ich bin, du hast… и прошедшее war, hatte; после 2 правильных ответов — короткие предложения.' }
+            ] },
             { v: '49', date: '02.12.2026', items: [
                 { course: 'de', uk: 'У «Загальне» додано дієслово möchten (хотіти, ввічливо).', ru: 'В «Общее» добавлен глагол möchten (хотеть, вежливо).' }
             ] },
@@ -8504,9 +8556,9 @@ V:verlassen|Er verlässt um acht das Haus.|Він виходить з дому �
         function setSeenVersion() { try { localStorage.setItem(SEEN_VERSION_KEY, APP_VERSION); } catch (e) {} }
         function whatsNewEntries(sinceV, limit) {
             const ru = appState.lang === 'ru';
-            return CHANGELOG.filter(e => +e.v > +sinceV).slice(0, limit)
+            return CHANGELOG.filter(e => +e.v > +sinceV)
                 .map(e => ({ v: e.v, date: e.date, items: e.items.filter(i => !i.course || i.course === COURSE).map(i => ru ? i.ru : i.uk) }))
-                .filter(e => e.items.length);
+                .filter(e => e.items.length).slice(0, limit);
         }
         function renderWhatsNew(entries, newWords) {
             const ru = appState.lang === 'ru';
@@ -8561,6 +8613,7 @@ V:verlassen|Er verlässt um acht das Haus.|Він виходить з дому �
             A1_WORDS_RAW = D.words; A1_SENTENCES_RAW = D.sentences; LIFEHACKS = D.hacks;
             SENTENCE_BLOCKS = D.sentenceBlocks; REGULAR_VERB_BLOCKS = D.regularBlocks; IRREGULAR_VERB_BLOCKS = D.irregularBlocks;
             MODAL_VERB_BLOCKS = D.modalBlocks; PREFIX_VERB_BLOCKS = D.phrasalBlocks;
+            { const i = SECTIONS.findIndex(x => x.id === 'sein_haben'); if (i >= 0) SECTIONS.splice(i, 1); } // лише для німецької
             for (let i = SECTIONS.length - 1; i >= 0; i--) if (D.sectionMeta[SECTIONS[i].id] && D.sectionMeta[SECTIONS[i].id].hidden) SECTIONS.splice(i, 1);
             SECTIONS.forEach(sec => { if (D.sectionMeta[sec.id]) Object.assign(sec, D.sectionMeta[sec.id]); });
             const fix = str => str.replace(/німецьк/g, 'англійськ').replace(/Німецьк/g, 'Англійськ').replace(/немецк/g, 'английск').replace(/Немецк/g, 'Английск');
