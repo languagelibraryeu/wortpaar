@@ -912,7 +912,7 @@
                     </div>
                 </div>
             </button>
-            <div class="app-version text-center text-[11px] font-semibold text-slate-500 mt-4 mb-1" id="level-version">WortPaar Beta · v46</div>
+            <div class="app-version text-center text-[11px] font-semibold text-slate-500 mt-4 mb-1" id="level-version">WortPaar Beta · v49</div>
         </div>
     </div>
 
@@ -1307,7 +1307,7 @@
                     <span class="flex-1 text-left"><span class="block" id="menu-motion-label">Менше анімацій</span><span class="block text-[12px] font-semibold text-slate-400" id="menu-motion-hint">Економить батарею</span></span><span class="switch" id="motion-switch"></span>
                 </button>
             </div>
-            <div class="app-version text-center text-[11px] font-semibold text-slate-500 mt-4" id="menu-version">WortPaar Beta · v46</div>
+            <div class="app-version text-center text-[11px] font-semibold text-slate-500 mt-4" id="menu-version">WortPaar Beta · v49</div>
         </div>
     </div>
 
@@ -1334,7 +1334,7 @@ EN_DATA.sectionMeta = {
         // ======================= КУРС: німецька або англійська =======================
         // Курс зберігається окремо; у кожного курсу свій прогрес. Перемикання — перезавантаження сторінки.
         // Версія застосунку: збільшувати при кожному оновленні й так само міняти ?v= в адресі Mini App у BotFather
-        const APP_VERSION = '46';
+        const APP_VERSION = '49';
         const APP_BUILD_DATE = '02.12.2026';
         const COURSE = (() => { try { return localStorage.getItem('wortpaar_course') === 'en' ? 'en' : 'de'; } catch (e) { return 'de'; } })();
         const IS_EN = COURSE === 'en';
@@ -1363,7 +1363,7 @@ EN_DATA.sectionMeta = {
                 sectionLearn: "Навчання",
                 sectionTest: "Перевірка знань",
                 testsTileTitle: "Тестування",
-                testsTileDesc: "8 тестів: артиклі, заперечення, прийменники, Perfekt, порядок слів, час, mein/meinem, mich/mir",
+                testsTileDesc: "9 тестів: артиклі, заперечення, sein, порядок слів, час, mein/dein/sein…, mich/mir, прийменники, Perfekt",
                 modeSessionOf: "Сесія {n} з {t}",
                 modeLearned: "Засвоєно слів: {n}",
                 levelA1Sub: "початковий",
@@ -1437,7 +1437,7 @@ EN_DATA.sectionMeta = {
                 sectionLearn: "Обучение",
                 sectionTest: "Проверка знаний",
                 testsTileTitle: "Тестирование",
-                testsTileDesc: "8 тестов: артикли, отрицание, предлоги, Perfekt, порядок слов, время, mein/meinem, mich/mir",
+                testsTileDesc: "9 тестов: артикли, отрицание, sein, порядок слов, время, mein/dein/sein…, mich/mir, предлоги, Perfekt",
                 modeSessionOf: "Сессия {n} из {t}",
                 modeLearned: "Выучено слов: {n}",
                 levelA1Sub: "начальный",
@@ -2076,6 +2076,7 @@ N;der;Supermarkt;супермаркет;супермаркет
 N;das;Geschäft;магазин;магазин
 N;die;Geschäfte;магазини;магазины;pl:Geschäft
 V;;mögen;любити, подобатися;любить, нравиться
+V;;möchten;хотіти (ввічливо);хотеть (вежливо)
 V;;dürfen;мати дозвіл;иметь разрешение
 G;;ich kann;я можу;я могу
 G;;du kannst;ти можеш;ты можешь
@@ -3386,6 +3387,7 @@ N:das Fieber|Das Kind hat Fieber.|У дитини температура.|У р�
 N:der Supermarkt|Der Supermarkt ist neben der Bank.|Супермаркет поруч із банком.|Супермаркет рядом с банком.
 N:das Geschäft|Das Geschäft ist geschlossen.|Магазин зачинений.|Магазин закрыт.
 V:mögen|Ich mag Kaffee.|Я люблю каву.|Я люблю кофе.
+V:möchten|Möchtest du Tee oder Kaffee?|Ти хочеш чаю чи кави?|Ты хочешь чаю или кофе?
 V:dürfen|Darf ich hier sitzen?|Можна мені тут сісти?|Можно мне здесь сесть?
 G:ich kann|Ich kann gut kochen.|Я вмію добре готувати.|Я умею хорошо готовить.
 G:du kannst|Du kannst gut tanzen.|Ти добре танцюєш.|Ты хорошо танцуешь.
@@ -4732,6 +4734,9 @@ V:verlassen|Er verlässt um acht das Haus.|Він виходить з дому �
             { uk: { t: "Множина на -s", x: "Іншомовні слова додають -s: Auto → {pl:Autos}.", ex: "Автомобілі дорогі." }, ru: { t: "Множественное на -s", x: "Иностранные слова добавляют -s: Auto → {pl:Autos}.", ex: "Машины дорогие." }, de: "{pl:Die Autos} sind teuer." },
             { uk: { t: "Множина без змін", x: "Слова на -er і -chen не змінюються: {pl:die Lehrer}.", ex: "Дівчата співають." }, ru: { t: "Множественное без изменений", x: "Слова на -er и -chen не меняются: {pl:die Lehrer}.", ex: "Девочки поют." }, de: "{pl:Die Mädchen} singen." },
             { uk: { t: "Вчи парою", x: "Запам'ятовуй слово одразу з множиною.", ex: "Яблуко – яблука." }, ru: { t: "Учи парой", x: "Запоминай слово сразу с множественным.", ex: "Яблоко – яблоки." }, de: "Der Apfel – {pl:die Äpfel}." },
+            { uk: { t: "Коли артикля немає", x: "Без артикля: професія після sein — {Ich bin Student}, місто й країна — {in Berlin}, речовина — {Ich trinke Milch}.", ex: "Я живу в Німеччині." }, ru: { t: "Когда артикля нет", x: "Без артикля: профессия после sein — {Ich bin Student}, город и страна — {in Berlin}, вещество — {Ich trinke Milch}.", ex: "Я живу в Германии." }, de: "Ich wohne in Deutschland." },
+            { uk: { t: "es gibt + einen", x: "Після «es gibt» (є, існує) — Akkusativ: {Es gibt einen Park}.", ex: "Тут є супермаркет." }, ru: { t: "es gibt + einen", x: "После «es gibt» (есть, имеется) — Akkusativ: {Es gibt einen Park}.", ex: "Здесь есть супермаркет." }, de: "Hier gibt es einen Supermarkt." },
+            { uk: { t: "Ihr з великої = Ваш", x: "З великої літери {Ihr} — це ввічливе «Ваш» (до Sie). З малої {ihr} — «її» або «їхній».", ex: "Це Ваша машина?" }, ru: { t: "Ihr с большой = Ваш", x: "С большой буквы {Ihr} — это вежливое «Ваш» (к Sie). С маленькой {ihr} — «её» или «их».", ex: "Это Ваша машина?" }, de: "Ist das Ihr Auto?" },
             { uk: { t: "Akkusativ: der → den", x: "В Akkusativ змінюється тільки {der} → {den}.", ex: "Я бачу чоловіка." }, ru: { t: "Akkusativ: der → den", x: "В Akkusativ меняется только {der} → {den}.", ex: "Я вижу мужчину." }, de: "Ich sehe den Mann." },
             { uk: { t: "Кого? Що? — Akkusativ", x: "На кого чи що спрямована дія — Akkusativ.", ex: "Я купую стіл." }, ru: { t: "Кого? Что? — Akkusativ", x: "На кого или что направлено действие — Akkusativ.", ex: "Я покупаю стол." }, de: "Ich kaufe einen Tisch." },
             { uk: { t: "Кому? — Dativ", x: "Кому даєш чи допомагаєш — Dativ.", ex: "Я допомагаю чоловікові." }, ru: { t: "Кому? — Dativ", x: "Кому даёшь или помогаешь — Dativ.", ex: "Я помогаю мужчине." }, de: "Ich helfe dem Mann." },
@@ -4747,6 +4752,14 @@ V:verlassen|Er verlässt um acht das Haus.|Він виходить з дому �
             { uk: { t: "Закінчення: er, sie, es -t", x: "er / sie / es → -t: {er macht}, {sie wohnt}.", ex: "Вона працює в банку." }, ru: { t: "Окончания: er, sie, es -t", x: "er / sie / es → -t: {er macht}, {sie wohnt}.", ex: "Она работает в банке." }, de: "Sie arbeitet in einer Bank." },
             { uk: { t: "Закінчення: ihr -t", x: "ihr → теж -t, як у er: {ihr macht}.", ex: "Ви граєте у футбол?" }, ru: { t: "Окончания: ihr -t", x: "ihr → тоже -t, как у er: {ihr macht}.", ex: "Вы играете в футбол?" }, de: "Spielt ihr Fußball?" },
             { uk: { t: "Закінчення: wir, sie, Sie -en", x: "wir / sie / Sie = інфінітив: {wir machen}, {Sie machen}.", ex: "Ми вчимо німецьку." }, ru: { t: "Окончания: wir, sie, Sie -en", x: "wir / sie / Sie = инфинитив: {wir machen}, {Sie machen}.", ex: "Мы учим немецкий." }, de: "Wir lernen Deutsch." },
+            { uk: { t: "Інфінітив на -n", x: "Більшість дієслів — на -en, але після -el, -er і в кількох коротких — лише -n: {sammeln}, {klettern}, {tun}, {sein}.", ex: "Ми збираємо марки." }, ru: { t: "Инфинитив на -n", x: "Большинство глаголов — на -en, но после -el, -er и в нескольких коротких — только -n: {sammeln}, {klettern}, {tun}, {sein}.", ex: "Мы собираем марки." }, de: "Wir sammeln Briefmarken." },
+            { uk: { t: "Сполучна -e-", x: "Основа на -t або -d: перед -st і -t додай -e-: {du arbeitest}, {er findet}.", ex: "Він працює в Берліні." }, ru: { t: "Соединительная -e-", x: "Основа на -t или -d: перед -st и -t добавь -e-: {du arbeitest}, {er findet}.", ex: "Он работает в Берлине." }, de: "Er arbeitet in Berlin." },
+            { uk: { t: "-e- після -chn, -fn, -tm", x: "Кілька приголосних поспіль важко вимовити — теж -e-: {du rechnest}, {er öffnet}, {sie atmet}.", ex: "Вона відчиняє вікно." }, ru: { t: "-e- после -chn, -fn, -tm", x: "Несколько согласных подряд трудно произнести — тоже -e-: {du rechnest}, {er öffnet}, {sie atmet}.", ex: "Она открывает окно." }, de: "Sie öffnet das Fenster." },
+            { uk: { t: "З r чи l — без -e-", x: "Перед -n стоїть r або l — вимовляти легко, -e- не треба: {du lernst}, {er filmt}.", ex: "Ти вчиш німецьку." }, ru: { t: "С r или l — без -e-", x: "Перед -n стоит r или l — произносить легко, -e- не нужна: {du lernst}, {er filmt}.", ex: "Ты учишь немецкий." }, de: "Du lernst Deutsch." },
+            { uk: { t: "Сильні дієслова: e → i / ie", x: "Голосна змінюється лише в du та er/sie/es: {du sprichst}, {er sieht}, {sie liest}.", ex: "Він добре говорить німецькою." }, ru: { t: "Сильные глаголы: e → i / ie", x: "Гласная меняется только в du и er/sie/es: {du sprichst}, {er sieht}, {sie liest}.", ex: "Он хорошо говорит по-немецки." }, de: "Er spricht gut Deutsch." },
+            { uk: { t: "Сильні дієслова: a → ä, au → äu", x: "Теж лише du та er/sie/es: {du fährst}, {er schläft}, {sie läuft}. В ich, wir, ihr, sie — без змін.", ex: "Він їде до Берліна." }, ru: { t: "Сильные глаголы: a → ä, au → äu", x: "Тоже только du и er/sie/es: {du fährst}, {er schläft}, {sie läuft}. В ich, wir, ihr, sie — без изменений.", ex: "Он едет в Берлин." }, de: "Er fährt nach Berlin." },
+            { uk: { t: "sein: два рядки", x: "Вчи як два рядки: {bin → bist → ist} і {sind → seid → sind}.", ex: "Я втомлений." }, ru: { t: "sein: две строчки", x: "Учи как две строчки: {bin → bist → ist} и {sind → seid → sind}.", ex: "Я устал." }, de: "Ich bin müde." },
+            { uk: { t: "Не пропускай sein", x: "Українською — «я втомлений», а німецькою обов'язково з sein: ❌ Ich müde → ✅ {Ich bin müde}.", ex: "Він хворий." }, ru: { t: "Не пропускай sein", x: "По-русски — «я устал», а по-немецки обязательно с sein: ❌ Ich müde → ✅ {Ich bin müde}.", ex: "Он болен." }, de: "Er ist krank." },
             { uk: { t: "Почни з часу", x: "Heute чи Morgen на початку — дієслово все одно друге.", ex: "Завтра я вчу німецьку." }, ru: { t: "Начни со времени", x: "Heute или Morgen в начале — глагол всё равно второй.", ex: "Завтра я учу немецкий." }, de: "Morgen lerne ich Deutsch." },
             { uk: { t: "Питання «так чи ні»", x: "Постав дієслово на перше місце.", ex: "Ти вчиш німецьку?" }, ru: { t: "Вопрос «да или нет»", x: "Поставь глагол на первое место.", ex: "Ты учишь немецкий?" }, de: "Lernst du Deutsch?" },
             { uk: { t: "Префікс — у кінець", x: "aufstehen: префікс «auf» іде в кінець речення.", ex: "Я встаю о сьомій." }, ru: { t: "Приставка — в конец", x: "aufstehen: приставка «auf» уходит в конец предложения.", ex: "Я встаю в семь." }, de: "Ich stehe um sieben Uhr auf." },
@@ -7615,7 +7628,7 @@ V:verlassen|Er verlässt um acht das Haus.|Він виходить з дому �
                 perfTitle: "Perfekt: haben чи sein", perfDesc: "ich habe gelesen · ich bin gefahren",
                 orderTitle: "Порядок слів", orderDesc: "Відокремлювані дієслова: Ich stehe um 7 Uhr auf",
                 uhrTitle: "Котра година?", uhrDesc: "halb acht, Viertel nach drei, zehn vor neun",
-                possTitle: "mein / meinen / meinem", possDesc: "Присвійні слова у відмінках: mein, meine, meinen, meinem, meiner",
+                possTitle: "Чий? mein, dein, sein, ihr…", possDesc: "Хто → чий (mein, dein, sein, ihr, unser, euer, Ihr) і закінчення у відмінках",
                 pronTitle: "mich чи mir?", pronDesc: "Займенники в Akkusativ і Dativ: mich/mir, dich/dir, ihn/ihm",
                 uhrChip: "розмовний час", possChip: "присвійний + відмінок", pronChip: "Akkusativ чи Dativ",
                 praepChip: "прийменник + відмінок", perfChip: "Perfekt", orderChip: "порядок слів", orderHint: "Оберіть правильне речення:",
@@ -7635,7 +7648,7 @@ V:verlassen|Er verlässt um acht das Haus.|Він виходить з дому �
                 perfTitle: "Perfekt: haben или sein", perfDesc: "ich habe gelesen · ich bin gefahren",
                 orderTitle: "Порядок слов", orderDesc: "Отделяемые глаголы: Ich stehe um 7 Uhr auf",
                 uhrTitle: "Который час?", uhrDesc: "halb acht, Viertel nach drei, zehn vor neun",
-                possTitle: "mein / meinen / meinem", possDesc: "Притяжательные слова в падежах: mein, meine, meinen, meinem, meiner",
+                possTitle: "Чей? mein, dein, sein, ihr…", possDesc: "Кто → чей (mein, dein, sein, ihr, unser, euer, Ihr) и окончания в падежах",
                 pronTitle: "mich или mir?", pronDesc: "Местоимения в Akkusativ и Dativ: mich/mir, dich/dir, ihn/ihm",
                 uhrChip: "разговорное время", possChip: "притяжательное + падеж", pronChip: "Akkusativ или Dativ",
                 praepChip: "предлог + падеж", perfChip: "Perfekt", orderChip: "порядок слов", orderHint: "Выберите правильное предложение:",
@@ -7867,9 +7880,41 @@ V:verlassen|Er verlässt um acht das Haus.|Він виходить з дому �
             ["Sie wohnt bei ___ Mutter.", "Вона живе у своєї мами.", "Она живёт у своей мамы.", "ihr", "f", "dat", "bei", "Mutter"],
             ["Wir danken ___ Lehrer.", "Ми дякуємо нашому вчителю.", "Мы благодарим нашего учителя.", "unser", "m", "dat", "danken", "Lehrer"],
             ["Das Fahrrad gehört ___ Sohn.", "Велосипед належить моєму синові.", "Велосипед принадлежит моему сыну.", "mein", "m", "dat", "gehören", "Sohn"],
-            ["Nach ___ Arbeit gehe ich einkaufen.", "Після роботи я йду за покупками.", "После работы я иду за покупками.", "mein", "f", "dat", "nach", "Arbeit"]
+            ["Nach ___ Arbeit gehe ich einkaufen.", "Після роботи я йду за покупками.", "После работы я иду за покупками.", "mein", "f", "dat", "nach", "Arbeit"],
+
+            ["Ich habe ein Auto. Das ist ___ Auto.", "У мене є машина. Це моя машина.", "У меня есть машина. Это моя машина.", "mein", "n", "nom", "", "Auto"],
+            ["Du hast eine Schwester. Wie alt ist ___ Schwester?", "У тебе є сестра. Скільки років твоїй сестрі?", "У тебя есть сестра. Сколько лет твоей сестре?", "dein", "f", "nom", "", "Schwester"],
+            ["Er hat einen Hund. Wie heißt ___ Hund?", "У нього є собака. Як звати його собаку?", "У него есть собака. Как зовут его собаку?", "sein", "m", "nom", "", "Hund"],
+            ["Er wohnt bei ___ Tante.", "Він живе у своєї тітки.", "Он живёт у своей тёти.", "sein", "f", "dat", "bei", "Tante"],
+            ["Anna hat eine Katze. Wie heißt ___ Katze?", "В Анни є кішка. Як звати її кішку?", "У Анны есть кошка. Как зовут её кошку?", "ihr", "f", "nom", "", "Katze"],
+            ["Sie ruft ___ Bruder an.", "Вона телефонує своєму братові.", "Она звонит своему брату.", "ihr", "m", "akk", "anrufen", "Bruder"],
+            ["Sie spricht mit ___ Vater.", "Вона розмовляє зі своїм батьком.", "Она разговаривает со своим отцом.", "ihr", "m", "dat", "mit", "Vater"],
+            ["Wir besuchen ___ Großeltern.", "Ми відвідуємо наших бабусю й дідуся.", "Мы навещаем наших бабушку и дедушку.", "unser", "pl", "akk", "besuchen", "Großeltern"],
+            ["Wir fahren mit ___ Auto.", "Ми їдемо нашою машиною.", "Мы едем на нашей машине.", "unser", "n", "dat", "mit", "Auto"],
+            ["Kinder, wo sind ___ Bücher?", "Діти, де ваші книжки?", "Дети, где ваши книги?", "euer", "pl", "nom", "", "Bücher"],
+            ["Kinder, ist ___ Lehrer nett?", "Діти, ваш учитель приємний?", "Дети, ваш учитель приятный?", "euer", "m", "nom", "", "Lehrer"],
+            ["Habt ihr ___ Hausaufgaben gemacht?", "Ви зробили ваші домашні завдання?", "Вы сделали ваши домашние задания?", "euer", "pl", "akk", "machen", "Hausaufgaben"],
+            ["Ihr besucht morgen ___ Oma.", "Завтра ви відвідуєте вашу бабусю.", "Завтра вы навещаете вашу бабушку.", "euer", "f", "akk", "besuchen", "Oma"],
+            ["Ihr fahrt mit ___ Vater.", "Ви їдете з вашим батьком.", "Вы едете с вашим отцом.", "euer", "m", "dat", "mit", "Vater"],
+            ["Wohnt ihr bei ___ Eltern?", "Ви живете у ваших батьків?", "Вы живёте у ваших родителей?", "euer", "pl", "dat", "bei", "Eltern"],
+            ["Herr Müller, ist das ___ Auto?", "Пане Мюллер, це Ваша машина?", "Господин Мюллер, это Ваша машина?", "Ihr", "n", "nom", "", "Auto"],
+            ["Frau Weber, wie ist ___ Telefonnummer?", "Пані Вебер, який Ваш номер телефону?", "Госпожа Вебер, какой Ваш номер телефона?", "Ihr", "f", "nom", "", "Telefonnummer"],
+            ["Haben Sie ___ Pass dabei?", "У Вас є з собою паспорт?", "У Вас есть с собой паспорт?", "Ihr", "m", "akk", "haben", "Pass"],
+            ["Sprechen Sie bitte mit ___ Chef!", "Поговоріть, будь ласка, з Вашим начальником!", "Поговорите, пожалуйста, с Вашим начальником!", "Ihr", "m", "dat", "mit", "Chef"],
+            ["Das ist das Haus von Tom und Lisa. Das ist ___ Haus.", "Це будинок Тома й Лізи. Це їхній будинок.", "Это дом Тома и Лизы. Это их дом.", "ihr", "n", "nom", "", "Haus", "pl"],
+            ["Tom und Lisa suchen ___ Katze.", "Том і Ліза шукають свою (їхню) кішку.", "Том и Лиза ищут свою (их) кошку.", "ihr", "f", "akk", "suchen", "Katze", "pl"],
+            ["Die Kinder spielen mit ___ Hund.", "Діти граються зі своїм (їхнім) собакою.", "Дети играют со своей (их) собакой.", "ihr", "m", "dat", "mit", "Hund", "pl"],
         ];
         const POSS_END = { nom: { m: '', n: '', f: 'e', pl: 'e' }, akk: { m: 'en', n: '', f: 'e', pl: 'e' }, dat: { m: 'em', n: 'em', f: 'er', pl: 'en' } };
+        // Хто → чий: ich → mein, du → dein… (euer + закінчення: e випадає — eure, euren)
+        const POSS_OWNER = { mein: 'ich', dein: 'du', sein: 'er / es', ihr: 'sie', ihr_pl: 'sie (вони)', unser: 'wir', euer: 'ihr', Ihr: 'Sie' };
+        const POSS_MEAN = {
+            uk: { mein: 'мій', dein: 'твій', sein: 'його', ihr: 'її', ihr_pl: 'їхній', unser: 'наш', euer: 'ваш', Ihr: 'Ваш (ввічливо)' },
+            ru: { mein: 'мой', dein: 'твой', sein: 'его', ihr: 'её', ihr_pl: 'их', unser: 'наш', euer: 'ваш', Ihr: 'Ваш (вежливо)' }
+        };
+        const POSS_PARTNER = { mein: 'dein', dein: 'mein', sein: 'ihr', ihr: 'sein', ihr_pl: 'Ihr', unser: 'euer', euer: 'unser', Ihr: 'dein' };
+        const POSS_WRONG_END = { '': 'en', e: 'en', en: 'em', em: 'en', er: 'em' };
+        const possForm = (base, end) => base === 'euer' && end ? 'eur' + end : base + end;
         const POSS_ART = { nom: { m: 'der', n: 'das', f: 'die', pl: 'die' }, akk: { m: 'den', n: 'das', f: 'die', pl: 'die' }, dat: { m: 'dem', n: 'dem', f: 'der', pl: 'den' } };
         const POSS_USAGE = {
             uk: { '': 'Nom. ч./с. р. або Akk. с. р.', e: 'Nom./Akk. ж. р. і множина', en: 'Akk. ч. р. або Dat. множини', em: 'Dat. ч./с. р.', er: 'Dat. ж. р.' },
@@ -7922,7 +7967,9 @@ V:verlassen|Er verlässt um acht das Haus.|Він виходить з дому �
 
         // Готуємо 20 питань: спочатку Nominativ, потім Akkusativ (для «Kein oder Nicht» — спочатку kein у Nominativ)
         // Англійські тести: універсальний формат {items: [речення, uk, ru, відповідь, правило, варіанти?]}
-        function enTest(type) { return IS_EN && EN_DATA.tests.find(t => t.id === type); }
+        // Німецькі тести на загальному рушії (як англійські)
+        const DE_GEN_TESTS = [{"id": "sein", "accent": "emerald", "glyph": "bin<br>ist", "title": {"uk": "sein: bin, bist, ist…", "ru": "sein: bin, bist, ist…"}, "desc": {"uk": "Форми дієслова «бути»: ich bin, du bist, er ist… і минуле war", "ru": "Формы глагола «быть»: ich bin, du bist, er ist… и прошедшее war"}, "chip": {"uk": "дієслово sein", "ru": "глагол sein"}, "options": ["bin", "bist", "ist", "sind", "seid"], "rules": {"ich": {"uk": "ich → bin (я є). Запам'ятай: bin → bist → ist.", "ru": "ich → bin (я есть). Запомни: bin → bist → ist."}, "du": {"uk": "du → bist (ти є).", "ru": "du → bist (ты есть)."}, "er": {"uk": "er / sie / es, а також іменник в однині (das Wetter) → ist.", "ru": "er / sie / es, а также существительное в единственном числе (das Wetter) → ist."}, "wir": {"uk": "wir → sind. Запам'ятай: sind → seid → sind.", "ru": "wir → sind. Запомни: sind → seid → sind."}, "ihr": {"uk": "ihr (ви — кілька друзів) → seid.", "ru": "ihr (вы — несколько друзей) → seid."}, "sie": {"uk": "sie (вони), Sie (Ви ввічливо) та іменник у множині → sind.", "ru": "sie (они), Sie (Вы вежливо) и существительное во множественном числе → sind."}, "war": {"uk": "Минулий час: ich/er war, du warst, wir/sie waren, ihr wart.", "ru": "Прошедшее время: ich/er war, du warst, wir/sie waren, ihr wart."}}, "usage": {"bin": {"uk": "форма для ich", "ru": "форма для ich"}, "bist": {"uk": "форма для du", "ru": "форма для du"}, "ist": {"uk": "форма для er / sie / es", "ru": "форма для er / sie / es"}, "sind": {"uk": "форма для wir, sie (вони) і Sie", "ru": "форма для wir, sie (они) и Sie"}, "seid": {"uk": "форма для ihr", "ru": "форма для ihr"}, "war": {"uk": "минулий для ich / er / sie / es", "ru": "прошедшее для ich / er / sie / es"}, "warst": {"uk": "минулий для du", "ru": "прошедшее для du"}, "waren": {"uk": "минулий для wir / sie / Sie", "ru": "прошедшее для wir / sie / Sie"}, "wart": {"uk": "минулий для ihr", "ru": "прошедшее для ihr"}}, "items": [["Ich ___ müde.", "Я втомлений.", "Я устал.", "bin", "ich"], ["Ich ___ aus der Ukraine.", "Я з України.", "Я из Украины.", "bin", "ich"], ["Ich ___ 30 Jahre alt.", "Мені 30 років.", "Мне 30 лет.", "bin", "ich"], ["Ich ___ zu Hause.", "Я вдома.", "Я дома.", "bin", "ich"], ["Wo ___ du?", "Де ти?", "Где ты?", "bist", "du"], ["Wer ___ du?", "Хто ти?", "Кто ты?", "bist", "du"], ["___ du verheiratet?", "Ти одружений?", "Ты женат?", "bist", "du"], ["Du ___ sehr nett.", "Ти дуже милий.", "Ты очень милый.", "bist", "du"], ["Er ___ krank.", "Він хворий.", "Он болен.", "ist", "er"], ["Wie ___ das Wetter?", "Яка погода?", "Какая погода?", "ist", "er"], ["Sie ___ Lehrerin.", "Вона вчителька.", "Она учительница.", "ist", "er"], ["Heute ___ es kalt.", "Сьогодні холодно.", "Сегодня холодно.", "ist", "er"], ["Wir ___ im Park.", "Ми в парку.", "Мы в парке.", "sind", "wir"], ["Wir ___ aus Deutschland.", "Ми з Німеччини.", "Мы из Германии.", "sind", "wir"], ["Wir ___ Freunde.", "Ми друзі.", "Мы друзья.", "sind", "wir"], ["Ihr ___ sehr laut.", "Ви дуже гучні.", "Вы очень шумные.", "seid", "ihr"], ["Wo ___ ihr?", "Де ви?", "Где вы?", "seid", "ihr"], ["___ ihr müde?", "Ви втомилися?", "Вы устали?", "seid", "ihr"], ["Die Kinder ___ in der Schule.", "Діти в школі.", "Дети в школе.", "sind", "sie"], ["Meine Eltern ___ zu Hause.", "Мої батьки вдома.", "Мои родители дома.", "sind", "sie"], ["Woher ___ Sie, Frau Weber?", "Звідки Ви, пані Вебер?", "Откуда Вы, госпожа Вебер?", "sind", "sie"], ["Gestern ___ ich krank.", "Учора я був хворий.", "Вчера я был болен.", "war", "war", ["war", "warst", "waren", "wart"]], ["Wo ___ du gestern?", "Де ти був учора?", "Где ты был вчера?", "warst", "war", ["war", "warst", "waren", "wart"]], ["Wir ___ im Kino.", "Ми були в кіно.", "Мы были в кино.", "waren", "war", ["war", "warst", "waren", "wart"]], ["Das Wetter ___ schön.", "Погода була гарна.", "Погода была хорошая.", "war", "war", ["war", "warst", "waren", "wart"]], ["___ ihr in Berlin?", "Ви були в Берліні?", "Вы были в Берлине?", "wart", "war", ["war", "warst", "waren", "wart"]]]}];
+        function enTest(type) { return (IS_EN ? EN_DATA.tests : DE_GEN_TESTS).find(t => t.id === type); }
         function buildEnTestQuestions(T) {
             const qs = T.items.map(([de, uk, ru, answer, rule, opts]) => ({ type: T.id, gen: true, de, uk, ru, answer, rule,
                 options: shuffleArray((opts || T.options).slice()) }));
@@ -7981,13 +8028,23 @@ V:verlassen|Er verlässt um acht das Haus.|Він виходить з дому �
                 return [...shuffleArray([...pick([0], 3), ...pick([30], 4)]), ...shuffleArray([...pick([15], 3), ...pick([45], 3)]), ...shuffleArray(pick([5, 10, 20, 25, 35, 40, 50, 55], 7))];
             }
             if (type === 'possessiv') {
-                const qs = POSS_QUESTIONS.map(([de, uk, ru, base, g, cs, trig, noun]) => {
+                const qs = POSS_QUESTIONS.map(([de, uk, ru, base, g, cs, trig, noun, who]) => {
                     const end = POSS_END[cs][g];
-                    const ends = end === 'er' ? ['e', 'en', 'em', 'er'] : ['', 'e', 'en', 'em'];
-                    return { type, de, uk, ru, base, g, cs, trig, noun, end, answer: base + end, options: ends.map(e => base + e) };
+                    const key = base === 'ihr' && who === 'pl' ? 'ihr_pl' : base;
+                    const partner = POSS_PARTNER[key];
+                    const wEnd = POSS_WRONG_END[end];
+                    const answer = possForm(base, end);
+                    // варіанти: правильне слово з іншим закінченням + «сусіднє» слово (dein замість mein…) з обома закінченнями
+                    const opts = [answer, possForm(base, wEnd), possForm(partner, end), possForm(partner, wEnd)];
+                    ['', 'e', 'en', 'em', 'er'].forEach(e => { if (new Set(opts).size < 4) opts.push(possForm(base, e)); });
+                    return { type, de, uk, ru, base, key, g, cs, trig, noun, end, answer, options: shuffleArray([...new Set(opts)].slice(0, 4)) };
                 });
-                const by = c => shuffleArray(qs.filter(q => q.cs === c));
-                return [...by('nom').slice(0, 6), ...shuffleArray([...by('akk').slice(0, 7), ...by('dat').slice(0, 7)])];
+                // кожне присвійне слово (mein, dein, sein, ihr, unser, euer, Ihr, ihr «їхній») — по черзі, потім добираємо до 20
+                const groups = {};
+                shuffleArray(qs).forEach(q => (groups[q.key] = groups[q.key] || []).push(q));
+                const keys = shuffleArray(Object.keys(groups)); const out = [];
+                for (let i = 0; out.length < 20 && i < 200; i++) { const g = groups[keys[i % keys.length]]; if (g.length) out.push(g.shift()); }
+                return shuffleArray(out);
             }
             if (type === 'pronomen') {
                 const qs = PRON_QUESTIONS.map(([de, uk, ru, person, cs, trig]) => {
@@ -8081,10 +8138,18 @@ V:verlassen|Er verlässt um acht das Haus.|Він виходить з дому �
                     : q.cs === 'dat' ? (ru ? `«${t}» + Dativ (кому?)` : `«${t}» + Dativ (кому?)`)
                     : (ru ? `«${t}» + Akkusativ (кого? что?)` : `«${t}» + Akkusativ (кого? що?)`);
                 const art = POSS_ART[q.cs][q.g];
-                reason = `${why}. ${q.noun} — ${G[q.g]}: ${art} → ${q.end ? `${q.base}-${q.end} = ${q.answer}` : `${q.answer} ${ru ? '(без окончания)' : '(без закінчення)'}`}.`;
+                const L = testLang();
+                const owner = `${POSS_MEAN[L][q.key]} → ${POSS_OWNER[q.key]} → ${q.base}`;
+                const stem = q.base === 'euer' && q.end ? (ru ? 'eur (e выпадает)' : 'eur (e випадає)') : q.base;
+                reason = `${owner}. ${why}. ${q.noun} — ${G[q.g]}: ${art} → ${q.end ? `${stem}-${q.end} = ${q.answer}` : `${q.answer} ${ru ? '(без окончания)' : '(без закінчення)'}`}.`;
                 if (ok) return { ok, title: 'Правильно!', text: reason };
-                const ce = chosen.slice(q.base.length);
-                return { ok, title: `Правильно: ${q.answer}`, text: `«${chosen}» — ${POSS_USAGE[testLang()][ce]}. ${reason}` };
+                // яке слово і яке закінчення обрав користувач
+                let cBase = null, cEnd = '';
+                for (const b of ['Ihr', 'mein', 'dein', 'sein', 'ihr', 'unser', 'euer']) for (const e of ['', 'e', 'en', 'em', 'er']) if (!cBase && possForm(b, e) === chosen) { cBase = b; cEnd = e; }
+                const parts = [];
+                if (cBase && cBase !== q.base) parts.push(`«${cBase}» — ${POSS_MEAN[L][cBase]}`);
+                if (cEnd !== q.end) parts.push(`-${cEnd || '∅'}: ${POSS_USAGE[L][cEnd]}`);
+                return { ok, title: `Правильно: ${q.answer}`, text: (parts.length ? parts.join('; ') + '. ' : '') + reason };
             }
             if (q.type === 'pronomen') {
                 const t = q.trig;
@@ -8212,12 +8277,13 @@ V:verlassen|Er verlässt um acht das Haus.|Він виходить з дому �
             document.getElementById('tests-list').innerHTML =
                 card('articles', T.articlesTitle, T.articlesDesc, 'der<br>ein', 'sky') +
                 card('kein', T.keinTitle, T.keinDesc, 'kein<br>nicht', 'rose') +
-                card('praep', T.praepTitle, T.praepDesc, 'mit<br>dem', 'purple') +
-                card('perfekt', T.perfTitle, T.perfDesc, 'bin<br>habe', 'amber') +
+                DE_GEN_TESTS.map(x => card(x.id, x.title[testLang()], x.desc[testLang()], x.glyph, x.accent)).join('') +
                 card('order', T.orderTitle, T.orderDesc, '…<br>auf', 'cyan') +
-                card('uhrzeit', T.uhrTitle, T.uhrDesc, '7:30', 'emerald') +
-                card('possessiv', T.possTitle, T.possDesc, 'mein<br>-em', 'indigo') +
-                card('pronomen', T.pronTitle, T.pronDesc, 'mich<br>mir', 'violet');
+                card('uhrzeit', T.uhrTitle, T.uhrDesc, '7:30', 'amber') +
+                card('possessiv', T.possTitle, T.possDesc, 'mein<br>dein', 'indigo') +
+                card('pronomen', T.pronTitle, T.pronDesc, 'mich<br>mir', 'violet') +
+                card('praep', T.praepTitle, T.praepDesc, 'mit<br>dem', 'purple') +
+                card('perfekt', T.perfTitle, T.perfDesc, 'bin<br>habe', 'sky');
             document.querySelectorAll('.test-pick-btn').forEach(b => b.addEventListener('click', () => startTest(b.dataset.test)));
         }
 
@@ -8388,6 +8454,18 @@ V:verlassen|Er verlässt um acht das Haus.|Він виходить з дому �
         // ======================= ЩО НОВОГО =======================
         // Новий запис додається при кожному оновленні. course: 'de' / 'en' — лише для одного курсу.
         const CHANGELOG = [
+            { v: '49', date: '02.12.2026', items: [
+                { course: 'de', uk: 'У «Загальне» додано дієслово möchten (хотіти, ввічливо).', ru: 'В «Общее» добавлен глагол möchten (хотеть, вежливо).' }
+            ] },
+            { v: '48', date: '02.12.2026', items: [
+                { course: 'de', uk: 'Тест «Чий? mein, dein, sein, ihr…»: тепер треба обрати і саме слово (mein, dein, sein, ihr, unser, euer, Ihr), і закінчення.', ru: 'Тест «Чей? mein, dein, sein, ihr…»: теперь нужно выбрать и само слово (mein, dein, sein, ihr, unser, euer, Ihr), и окончание.' },
+                { course: 'de', uk: 'Новий лайфхак: «Ihr з великої = Ваш».', ru: 'Новый лайфхак: «Ihr с большой = Ваш».' }
+            ] },
+            { v: '47', date: '02.12.2026', items: [
+                { course: 'de', uk: 'Новий тест «sein: bin, bist, ist…» — форми дієслова «бути» і минуле war.', ru: 'Новый тест «sein: bin, bist, ist…» — формы глагола «быть» и прошедшее war.' },
+                { course: 'de', uk: '10 нових лайфхаків: сполучна -e-, сильні дієслова, sein, коли артикля немає, es gibt + einen.', ru: '10 новых лайфхаков: соединительная -e-, сильные глаголы, sein, когда артикля нет, es gibt + einen.' },
+                { course: 'de', uk: 'Новий порядок тестів у «Тестуванні».', ru: 'Новый порядок тестов в «Тестировании».' }
+            ] },
             { v: '46', date: '02.12.2026', items: [
                 { uk: 'Після сесії з’явилася кнопка «На головну».', ru: 'После сессии появилась кнопка «На главную».' },
                 { uk: 'Якщо сесію завершено, додаток відкривається на екрані «Що вивчаємо?»; незавершена сесія, як і раніше, продовжується.', ru: 'Если сессия завершена, приложение открывается на экране «Что изучаем?»; незавершённая сессия, как и раньше, продолжается.' }
@@ -8696,7 +8774,7 @@ V:verlassen|Er verlässt um acht das Haus.|Він виходить з дому �
             document.getElementById('whatsnew-modal').addEventListener('click', e => { if (e.target.id === 'whatsnew-modal') closeWhatsNew(); });
             const menuVer = document.getElementById('menu-version');
             menuVer.style.cursor = 'pointer';
-            menuVer.addEventListener('click', () => { closeSheet('menu-modal'); renderWhatsNew(whatsNewEntries('0', 10), 0); });
+            menuVer.addEventListener('click', () => { closeSheet('menu-modal'); renderWhatsNew(whatsNewEntries('0', 30), 0); });
             // Лайфхак: тап по фону — як «Почати»
             document.getElementById('hack-modal').addEventListener('click', e => { if (e.target.id === 'hack-modal') closeLifehack(true); });
             // Легенда кольорів
