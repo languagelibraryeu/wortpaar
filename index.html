@@ -915,7 +915,7 @@
                     </div>
                 </div>
             </button>
-            <div class="app-version text-center text-[11px] font-semibold text-slate-500 mt-4 mb-1" id="level-version">WortPaar Beta · v51</div>
+            <div class="app-version text-center text-[11px] font-semibold text-slate-500 mt-4 mb-1" id="level-version">WortPaar Beta · v53</div>
         </div>
     </div>
 
@@ -1310,7 +1310,7 @@
                     <span class="flex-1 text-left"><span class="block" id="menu-motion-label">Менше анімацій</span><span class="block text-[12px] font-semibold text-slate-400" id="menu-motion-hint">Економить батарею</span></span><span class="switch" id="motion-switch"></span>
                 </button>
             </div>
-            <div class="app-version text-center text-[11px] font-semibold text-slate-500 mt-4" id="menu-version">WortPaar Beta · v51</div>
+            <div class="app-version text-center text-[11px] font-semibold text-slate-500 mt-4" id="menu-version">WortPaar Beta · v53</div>
         </div>
     </div>
 
@@ -1337,8 +1337,8 @@ EN_DATA.sectionMeta = {
         // ======================= КУРС: німецька або англійська =======================
         // Курс зберігається окремо; у кожного курсу свій прогрес. Перемикання — перезавантаження сторінки.
         // Версія застосунку: збільшувати при кожному оновленні й так само міняти ?v= в адресі Mini App у BotFather
-        const APP_VERSION = '51';
-        const APP_BUILD_DATE = '02.12.2026';
+        const APP_VERSION = '53';
+        const APP_BUILD_DATE = '03.12.2026';
         const COURSE = (() => { try { return localStorage.getItem('wortpaar_course') === 'en' ? 'en' : 'de'; } catch (e) { return 'de'; } })();
         const IS_EN = COURSE === 'en';
         function switchCourse(c) {
@@ -1652,6 +1652,31 @@ O;;weiß;білий;белый
 O;;schwarz;чорний;черный
 O;;rot;червоний;красный
 P;;auf Wiedersehen;до побачення;до свидания
+G;;es gibt;є, існує (у наявності);есть, имеется
+O;;da;тут / там (на місці);здесь / там (на месте)
+O;;wieder;знову;снова
+O;;offen;відчинений;открытый
+O;;allein;сам, один (без нікого);один (без никого)
+O;;weit;далеко, далекий;далеко, далёкий
+O;;ziemlich;досить, доволі;довольно
+O;;besser;краще;лучше
+O;;lieb;любий, милий;милый, дорогой
+V;;sich freuen;радіти;радоваться
+V;;anmelden;реєструвати, записувати;регистрировать, записывать
+V;;hängen;висіти;висеть
+V;;regnen;іти (про дощ);идти (о дожде)
+N;der;Anruf;дзвінок (телефонний);звонок (телефонный)
+P;;auf Wiederhören;до побачення (по телефону);до свидания (по телефону)
+N;die;Krankenkasse;лікарняна каса (медстрахування);больничная касса (медстраховка)
+O;;geschieden;розлучений;разведённый
+O;;verwandt;родич (споріднений);родственник (родственный)
+O;;sauber;чистий;чистый
+O;;dick;товстий;толстый
+O;;kühl;прохолодний;прохладный
+N;die;Luft;повітря;воздух
+N;die;Station;станція;станция
+N;der;Turm;вежа;башня
+P;;Halt!;стій!;стой!
 N;der;Sonntag;неділя;воскресенье
 N;das;Wochenende;вихідні;выходные
 N;die;Uhr;годинник / година;часы / час
@@ -2225,6 +2250,7 @@ O;;zusammen;разом;вместе
 O;;getrennt;окремо;раздельно
 P;;Guten Appetit!;смачного!;приятного аппетита!
 P;;Stimmt so.;решти не треба;сдачи не надо
+N;das;Wechselgeld;решта (гроші);сдача (деньги)
 N;der;Schrank;шафа;шкаф
 N;das;Dorf;село;деревня
 N;der;Flughafen;аеропорт;аэропорт
@@ -2391,6 +2417,8 @@ N;das;Geschenk;подарунок;подарок
 N;die;Geschenke;подарунки;подарки;pl:Geschenk
 N;die;Abfahrt;відправлення;отправление
 N;der;Abflug;виліт;вылет
+N;die;Abreise;від'їзд, вибуття;отъезд, выезд
+N;die;Abmeldung;зняття з реєстрації;снятие с регистрации
 V;;feiern;святкувати;праздновать
 V;;gratulieren;вітати;поздравлять
 O;;zwischen;між;между
@@ -3593,6 +3621,32 @@ N:die Einladung|Danke für die Einladung!|Дякую за запрошення!|
 N:das Geschenk|Das Geschenk ist für dich.|Подарунок для тебе.|Подарок для тебя.
 N:die Abfahrt|Die Abfahrt ist um acht.|Відправлення о восьмій.|Отправление в восемь.
 N:der Abflug|Der Abflug ist um zehn.|Виліт о десятій.|Вылет в десять.
+N:die Abreise|Die Abreise ist am Sonntag.|Від'їзд у неділю.|Отъезд в воскресенье.
+N:die Abmeldung|Für die Abmeldung brauchen Sie Ihren Ausweis.|Для зняття з реєстрації Вам потрібне посвідчення.|Для снятия с регистрации Вам нужно удостоверение.
+N:das Wechselgeld|Hier ist Ihr Wechselgeld.|Ось Ваша решта.|Вот Ваша сдача.
+G:es gibt|Hier gibt es einen Park.|Тут є парк.|Здесь есть парк.
+O:da|Ist Anna da?|Анна тут?|Анна здесь?
+O:wieder|Ich bin wieder zu Hause.|Я знову вдома.|Я снова дома.
+O:offen|Die Bank ist heute offen.|Банк сьогодні відчинений.|Банк сегодня открыт.
+O:allein|Ich wohne allein.|Я живу сам.|Я живу один.
+O:weit|Ist der Bahnhof weit?|Вокзал далеко?|Вокзал далеко?
+O:ziemlich|Es ist ziemlich kalt.|Досить холодно.|Довольно холодно.
+O:besser|Heute geht es mir besser.|Сьогодні мені краще.|Сегодня мне лучше.
+O:lieb|Das ist lieb von dir.|Це мило з твого боку.|Это мило с твоей стороны.
+V:sich freuen|Ich freue mich sehr!|Я дуже радий!|Я очень рад!
+V:anmelden|Ich melde mich zum Kurs an.|Я записуюся на курс.|Я записываюсь на курс.
+V:hängen|Das Bild hängt an der Wand.|Картина висить на стіні.|Картина висит на стене.
+V:regnen|Heute regnet es.|Сьогодні йде дощ.|Сегодня идёт дождь.
+N:der Anruf|Danke für Ihren Anruf.|Дякую за Ваш дзвінок.|Спасибо за Ваш звонок.
+N:die Krankenkasse|Bei welcher Krankenkasse sind Sie?|У якій лікарняній касі Ви застраховані?|В какой больничной кассе Вы застрахованы?
+O:geschieden|Er ist geschieden.|Він розлучений.|Он разведён.
+O:verwandt|Wir sind nicht verwandt.|Ми не родичі.|Мы не родственники.
+O:sauber|Das Zimmer ist sauber.|Кімната чиста.|Комната чистая.
+O:dick|Das Buch ist sehr dick.|Книжка дуже товста.|Книга очень толстая.
+O:kühl|Heute ist es kühl.|Сьогодні прохолодно.|Сегодня прохладно.
+N:die Luft|Die Luft ist hier frisch.|Повітря тут свіже.|Воздух здесь свежий.
+N:die Station|Steigen Sie an der nächsten Station aus.|Виходьте на наступній станції.|Выходите на следующей станции.
+N:der Turm|Der Turm ist sehr alt.|Вежа дуже стара.|Башня очень старая.
 V:feiern|Wir feiern Geburtstag.|Ми святкуємо день народження.|Мы празднуем день рождения.
 V:gratulieren|Ich gratuliere dir!|Вітаю тебе!|Поздравляю тебя!
 O:zwischen|Ich sitze zwischen Anna und Tom.|Я сиджу між Анною і Томом.|Я сижу между Анной и Томом.
@@ -4728,28 +4782,28 @@ V:verlassen|Er verlässt um acht das Haus.|Він виходить з дому �
             { uk: { t: "-chen = das", x: "Усе на -chen — {das}, навіть {das Mädchen}.", ex: "Дівчинка сміється." }, ru: { t: "-chen = das", x: "Всё на -chen — {das}, даже {das Mädchen}.", ex: "Девочка смеётся." }, de: "Das Mädchen lacht." },
             { uk: { t: "Дієслово стало іменником → das", x: "essen (їсти) → {das Essen} (їжа). Такий іменник завжди {das}.", ex: "Їжа готова." }, ru: { t: "Глагол стал существительным → das", x: "essen (есть) → {das Essen} (еда). Такое существительное всегда {das}.", ex: "Еда готова." }, de: "Das Essen ist fertig." },
             { uk: { t: "-um, -ment = das", x: "Слова на -um і -ment — {das}.", ex: "Центр поруч." }, ru: { t: "-um, -ment = das", x: "Слова на -um и -ment — {das}.", ex: "Центр рядом." }, de: "Das Zentrum ist nah." },
-            { uk: { t: "-er, -ist = der", x: "Слова на -er та -ist — часто {der}.", ex: "Журналіст тут." }, ru: { t: "-er, -ist = der", x: "Слова на -er и -ist — часто {der}.", ex: "Журналист здесь." }, de: "Der Journalist ist hier." },
+            { uk: { t: "-er, -ist = der", x: "Люди й прилади на -er та люди на -ist — {der}: {der Lehrer}, {der Computer}, {der Journalist}.", ex: "Журналіст тут." }, ru: { t: "-er, -ist = der", x: "Люди и приборы на -er и люди на -ist — {der}: {der Lehrer}, {der Computer}, {der Journalist}.", ex: "Журналист здесь." }, de: "Der Journalist ist hier." },
             { uk: { t: "Складне слово", x: "Рід дає остання частина: {die Haustür}.", ex: "Вхідні двері відчинені." }, ru: { t: "Сложное слово", x: "Род даёт последняя часть: {die Haustür}.", ex: "Входная дверь открыта." }, de: "Die Haustür ist offen." },
             { uk: { t: "Множина — завжди die", x: "У множині артикль завжди {pl:die}.", ex: "Книги нові." }, ru: { t: "Множественное — всегда die", x: "Во множественном числе артикль всегда {pl:die}.", ex: "Книги новые." }, de: "{pl:Die Bücher} sind neu." },
             { uk: { t: "Множина на -e", x: "Часто додаємо -e: Tisch → {pl:Tische}.", ex: "Столи нові." }, ru: { t: "Множественное на -e", x: "Часто добавляем -e: Tisch → {pl:Tische}.", ex: "Столы новые." }, de: "{pl:Die Tische} sind neu." },
             { uk: { t: "Множина на -er", x: "Часто -er з умлаутом: Buch → {pl:Bücher}.", ex: "Діти граються." }, ru: { t: "Множественное на -er", x: "Часто -er с умлаутом: Buch → {pl:Bücher}.", ex: "Дети играют." }, de: "{pl:Die Kinder} spielen." },
             { uk: { t: "Множина на -(e)n", x: "Жіночий рід часто додає -n: Frau → {pl:Frauen}.", ex: "Жінки сміються." }, ru: { t: "Множественное на -(e)n", x: "Женский род часто добавляет -n: Frau → {pl:Frauen}.", ex: "Женщины смеются." }, de: "{pl:Die Frauen} lachen." },
             { uk: { t: "Множина на -s", x: "Іншомовні слова додають -s: Auto → {pl:Autos}.", ex: "Автомобілі дорогі." }, ru: { t: "Множественное на -s", x: "Иностранные слова добавляют -s: Auto → {pl:Autos}.", ex: "Машины дорогие." }, de: "{pl:Die Autos} sind teuer." },
-            { uk: { t: "Множина без змін", x: "Слова на -er і -chen не змінюються: {pl:die Lehrer}.", ex: "Дівчата співають." }, ru: { t: "Множественное без изменений", x: "Слова на -er и -chen не меняются: {pl:die Lehrer}.", ex: "Девочки поют." }, de: "{pl:Die Mädchen} singen." },
+            { uk: { t: "Множина без змін", x: "Слова на -er, -el і -chen у множині не змінюються — міняється лише артикль: {der Lehrer} → {pl:die Lehrer}.", ex: "Дівчата співають." }, ru: { t: "Множественное без изменений", x: "Слова на -er, -el и -chen во множественном числе не меняются — меняется только артикль: {der Lehrer} → {pl:die Lehrer}.", ex: "Девочки поют." }, de: "{pl:Die Mädchen} singen." },
             { uk: { t: "Вчи парою", x: "Запам'ятовуй слово одразу з множиною.", ex: "Яблуко – яблука." }, ru: { t: "Учи парой", x: "Запоминай слово сразу с множественным.", ex: "Яблоко – яблоки." }, de: "Der Apfel – {pl:die Äpfel}." },
             { uk: { t: "Коли артикля немає", x: "Без артикля: професія після sein — {Ich bin Student}, місто й країна — {in Berlin}, речовина — {Ich trinke Milch}.", ex: "Я живу в Німеччині." }, ru: { t: "Когда артикля нет", x: "Без артикля: профессия после sein — {Ich bin Student}, город и страна — {in Berlin}, вещество — {Ich trinke Milch}.", ex: "Я живу в Германии." }, de: "Ich wohne in Deutschland." },
             { uk: { t: "es gibt + einen", x: "Після «es gibt» (є, існує) — Akkusativ: {Es gibt einen Park}.", ex: "Тут є супермаркет." }, ru: { t: "es gibt + einen", x: "После «es gibt» (есть, имеется) — Akkusativ: {Es gibt einen Park}.", ex: "Здесь есть супермаркет." }, de: "Hier gibt es einen Supermarkt." },
             { uk: { t: "Ihr з великої = Ваш", x: "З великої літери {Ihr} — це ввічливе «Ваш» (до Sie). З малої {ihr} — «її» або «їхній».", ex: "Це Ваша машина?" }, ru: { t: "Ihr с большой = Ваш", x: "С большой буквы {Ihr} — это вежливое «Ваш» (к Sie). С маленькой {ihr} — «её» или «их».", ex: "Это Ваша машина?" }, de: "Ist das Ihr Auto?" },
-            { uk: { t: "Akkusativ: der → den", x: "В Akkusativ змінюється тільки {der} → {den}.", ex: "Я бачу чоловіка." }, ru: { t: "Akkusativ: der → den", x: "В Akkusativ меняется только {der} → {den}.", ex: "Я вижу мужчину." }, de: "Ich sehe den Mann." },
-            { uk: { t: "Кого? Що? — Akkusativ", x: "На кого чи що спрямована дія — Akkusativ.", ex: "Я купую стіл." }, ru: { t: "Кого? Что? — Akkusativ", x: "На кого или что направлено действие — Akkusativ.", ex: "Я покупаю стол." }, de: "Ich kaufe einen Tisch." },
-            { uk: { t: "Кому? — Dativ", x: "Кому даєш чи допомагаєш — Dativ.", ex: "Я допомагаю чоловікові." }, ru: { t: "Кому? — Dativ", x: "Кому даёшь или помогаешь — Dativ.", ex: "Я помогаю мужчине." }, de: "Ich helfe dem Mann." },
+            { uk: { t: "Akkusativ: der → den", x: "В Akkusativ змінюється лише чоловічий рід: {der} → {den}, {ein} → {einen}. Жіночий, середній рід і множина — без змін.", ex: "Я бачу чоловіка." }, ru: { t: "Akkusativ: der → den", x: "В Akkusativ меняется только мужской род: {der} → {den}, {ein} → {einen}. Женский, средний род и множественное число — без изменений.", ex: "Я вижу мужчину." }, de: "Ich sehe den Mann." },
+            { uk: { t: "Wen? Was? — Akkusativ", x: "Питання «кого? що?» — це Akkusativ: предмет, на який спрямована дія. Купую (що?) {einen Tisch}.", ex: "Я купую стіл." }, ru: { t: "Wen? Was? — Akkusativ", x: "Вопрос «кого? что?» — это Akkusativ: предмет, на который направлено действие. Покупаю (что?) {einen Tisch}.", ex: "Я покупаю стол." }, de: "Ich kaufe einen Tisch." },
+            { uk: { t: "Wem? — Dativ", x: "Питання «кому?» — це Dativ: кому допомагаєш, даєш, дякуєш. {der Mann} → {dem Mann}, {die Frau} → {der Frau}.", ex: "Я допомагаю чоловікові." }, ru: { t: "Wem? — Dativ", x: "Вопрос «кому?» — это Dativ: кому помогаешь, даёшь, благодаришь. {der Mann} → {dem Mann}, {die Frau} → {der Frau}.", ex: "Я помогаю мужчине." }, de: "Ich helfe dem Mann." },
             { uk: { t: "Dativ: dem", x: "{der} і {das} у Dativ стають {dem}.", ex: "Я даю дитині книжку." }, ru: { t: "Dativ: dem", x: "{der} и {das} в Dativ становятся {dem}.", ex: "Я даю ребёнку книгу." }, de: "Ich gebe dem Kind ein Buch." },
             { uk: { t: "Dativ: der", x: "{die} у Dativ стає {der}.", ex: "Я дякую мамі." }, ru: { t: "Dativ: der", x: "{die} в Dativ становится {der}.", ex: "Я благодарю маму." }, de: "Ich danke der Mutter." },
             { uk: { t: "Завжди Dativ", x: "aus, bei, mit, nach, seit, von, zu → Dativ.", ex: "Я їду автобусом." }, ru: { t: "Всегда Dativ", x: "aus, bei, mit, nach, seit, von, zu → Dativ.", ex: "Я еду на автобусе." }, de: "Ich fahre mit dem Bus." },
             { uk: { t: "Завжди Akkusativ", x: "durch, für, gegen, ohne, um → Akkusativ.", ex: "Це для тата." }, ru: { t: "Всегда Akkusativ", x: "durch, für, gegen, ohne, um → Akkusativ.", ex: "Это для папы." }, de: "Das ist für den Vater." },
-            { uk: { t: "Де? — Dativ", x: "in, auf, an… + «де?» → Dativ.", ex: "Я в школі." }, ru: { t: "Где? — Dativ", x: "in, auf, an… + «где?» → Dativ.", ex: "Я в школе." }, de: "Ich bin in der Schule." },
-            { uk: { t: "Куди? — Akkusativ", x: "in, auf, an… + «куди?» → Akkusativ.", ex: "Я йду до школи." }, ru: { t: "Куда? — Akkusativ", x: "in, auf, an… + «куда?» → Akkusativ.", ex: "Я иду в школу." }, de: "Ich gehe in die Schule." },
-            { uk: { t: "Дієслово — друге", x: "У реченні дієслово стоїть на 2-му місці.", ex: "Я вчу німецьку." }, ru: { t: "Глагол — второй", x: "В предложении глагол стоит на 2-м месте.", ex: "Я учу немецкий." }, de: "Ich lerne Deutsch." },
+            { uk: { t: "Wo? (де?) — Dativ", x: "Місце без руху, питання «де?»: in, auf, an + Dativ → {in der Schule}.", ex: "Я в школі." }, ru: { t: "Wo? (где?) — Dativ", x: "Место без движения, вопрос «где?»: in, auf, an + Dativ → {in der Schule}.", ex: "Я в школе." }, de: "Ich bin in der Schule." },
+            { uk: { t: "Wohin? (куди?) — Akkusativ", x: "Рух кудись, питання «куди?»: in, auf, an + Akkusativ → {in die Schule}.", ex: "Я йду до школи." }, ru: { t: "Wohin? (куда?) — Akkusativ", x: "Движение куда-то, вопрос «куда?»: in, auf, an + Akkusativ → {in die Schule}.", ex: "Я иду в школу." }, de: "Ich gehe in die Schule." },
+            { uk: { t: "Дієслово — на 2-му місці", x: "У звичайному реченні дієслово завжди друге. Перше місце може зайняти підмет, час чи інше слово.", ex: "Я вчу німецьку." }, ru: { t: "Глагол — на 2-м месте", x: "В обычном предложении глагол всегда второй. Первое место может занять подлежащее, время или другое слово.", ex: "Я учу немецкий." }, de: "Ich lerne Deutsch." },
             { uk: { t: "Закінчення: ich -e", x: "Від інфінітива відкинь -en. ich → -e: mach-en → {ich mache}.", ex: "Я роблю домашнє завдання." }, ru: { t: "Окончания: ich -e", x: "От инфинитива отбрось -en. ich → -e: mach-en → {ich mache}.", ex: "Я делаю домашнее задание." }, de: "Ich mache Hausaufgaben." },
             { uk: { t: "Закінчення: du -st", x: "du → -st: {du machst}, {du wohnst}.", ex: "Ти живеш у Берліні?" }, ru: { t: "Окончания: du -st", x: "du → -st: {du machst}, {du wohnst}.", ex: "Ты живёшь в Берлине?" }, de: "Wohnst du in Berlin?" },
             { uk: { t: "Закінчення: er, sie, es -t", x: "er / sie / es → -t: {er macht}, {sie wohnt}.", ex: "Вона працює в банку." }, ru: { t: "Окончания: er, sie, es -t", x: "er / sie / es → -t: {er macht}, {sie wohnt}.", ex: "Она работает в банке." }, de: "Sie arbeitet in einer Bank." },
@@ -4763,18 +4817,41 @@ V:verlassen|Er verlässt um acht das Haus.|Він виходить з дому �
             { uk: { t: "Сильні дієслова: a → ä, au → äu", x: "Теж лише du та er/sie/es: {du fährst}, {er schläft}, {sie läuft}. В ich, wir, ihr, sie — без змін.", ex: "Він їде до Берліна." }, ru: { t: "Сильные глаголы: a → ä, au → äu", x: "Тоже только du и er/sie/es: {du fährst}, {er schläft}, {sie läuft}. В ich, wir, ihr, sie — без изменений.", ex: "Он едет в Берлин." }, de: "Er fährt nach Berlin." },
             { uk: { t: "sein: два рядки", x: "Вчи як два рядки: {bin → bist → ist} і {sind → seid → sind}.", ex: "Я втомлений." }, ru: { t: "sein: две строчки", x: "Учи как две строчки: {bin → bist → ist} и {sind → seid → sind}.", ex: "Я устал." }, de: "Ich bin müde." },
             { uk: { t: "Не пропускай sein", x: "Українською — «я втомлений», а німецькою обов'язково з sein: ❌ Ich müde → ✅ {Ich bin müde}.", ex: "Він хворий." }, ru: { t: "Не пропускай sein", x: "По-русски — «я устал», а по-немецки обязательно с sein: ❌ Ich müde → ✅ {Ich bin müde}.", ex: "Он болен." }, de: "Er ist krank." },
-            { uk: { t: "Почни з часу", x: "Heute чи Morgen на початку — дієслово все одно друге.", ex: "Завтра я вчу німецьку." }, ru: { t: "Начни со времени", x: "Heute или Morgen в начале — глагол всё равно второй.", ex: "Завтра я учу немецкий." }, de: "Morgen lerne ich Deutsch." },
-            { uk: { t: "Питання «так чи ні»", x: "Постав дієслово на перше місце.", ex: "Ти вчиш німецьку?" }, ru: { t: "Вопрос «да или нет»", x: "Поставь глагол на первое место.", ex: "Ты учишь немецкий?" }, de: "Lernst du Deutsch?" },
+            { uk: { t: "Почни з часу", x: "Якщо {Heute} чи {Morgen} стоїть на початку, дієслово лишається другим, а підмет іде одразу після нього: {Heute lerne ich}.", ex: "Завтра я вчу німецьку." }, ru: { t: "Начни со времени", x: "Если {Heute} или {Morgen} стоит в начале, глагол остаётся вторым, а подлежащее идёт сразу после него: {Heute lerne ich}.", ex: "Завтра я учу немецкий." }, de: "Morgen lerne ich Deutsch." },
+            { uk: { t: "Питання «так чи ні»", x: "Без питального слова дієслово стає на 1-ше місце, а підмет — одразу за ним: {Lernst du…?}", ex: "Ти вчиш німецьку?" }, ru: { t: "Вопрос «да или нет»", x: "Без вопросительного слова глагол встаёт на 1-е место, а подлежащее — сразу за ним: {Lernst du…?}", ex: "Ты учишь немецкий?" }, de: "Lernst du Deutsch?" },
             { uk: { t: "Префікс — у кінець", x: "aufstehen: префікс «auf» іде в кінець речення.", ex: "Я встаю о сьомій." }, ru: { t: "Приставка — в конец", x: "aufstehen: приставка «auf» уходит в конец предложения.", ex: "Я встаю в семь." }, de: "Ich stehe um sieben Uhr auf." },
-            { uk: { t: "kein — для предмета", x: "Немає предмета — kein.", ex: "У мене немає машини." }, ru: { t: "kein — для предмета", x: "Нет предмета — kein.", ex: "У меня нет машины." }, de: "Ich habe kein Auto." },
-            { uk: { t: "nicht — для дії", x: "Не роблю, не такий, не там — nicht.", ex: "Я сьогодні не прийду." }, ru: { t: "nicht — для действия", x: "Не делаю, не такой, не там — nicht.", ex: "Я сегодня не приду." }, de: "Ich komme heute nicht." },
+            { uk: { t: "kein = «жодний»", x: "kein заперечує іменник. Ставимо його замість {ein} / {eine} або там, де артикля немає: {ein Auto} → {kein Auto}, {Zeit} → {keine Zeit}.", ex: "У мене немає машини." }, ru: { t: "kein = «никакой»", x: "kein отрицает существительное. Ставим его вместо {ein} / {eine} или там, где артикля нет: {ein Auto} → {kein Auto}, {Zeit} → {keine Zeit}.", ex: "У меня нет машины." }, de: "Ich habe kein Auto." },
+            { uk: { t: "nicht — для всього іншого", x: "nicht заперечує дію ({nicht kommen}), ознаку ({nicht gut}), місце чи час ({nicht in Berlin}), ім'я і предмет з der/die/das ({das Auto nicht}).", ex: "Я сьогодні не прийду." }, ru: { t: "nicht — для всего остального", x: "nicht отрицает действие ({nicht kommen}), признак ({nicht gut}), место или время ({nicht in Berlin}), имя и предмет с der/die/das ({das Auto nicht}).", ex: "Я сегодня не приду." }, de: "Ich komme heute nicht." },
             { uk: { t: "Модальне + інфінітив", x: "Після können, müssen… друге дієслово — в кінець.", ex: "Я вмію добре плавати." }, ru: { t: "Модальный + инфинитив", x: "После können, müssen… второй глагол — в конец.", ex: "Я умею хорошо плавать." }, de: "Ich kann gut schwimmen." },
-            { uk: { t: "Perfekt: ge-", x: "У Perfekt дієслово зазвичай отримує ge-: gemacht.", ex: "Ми приготували піцу." }, ru: { t: "Perfekt: ge-", x: "В Perfekt глагол обычно получает ge-: gemacht.", ex: "Мы приготовили пиццу." }, de: "Wir haben Pizza gemacht." },
-            { uk: { t: "Perfekt без ge-", x: "be-, ver-, er- — без ge-: besucht.", ex: "Я відвідав бабусю." }, ru: { t: "Perfekt без ge-", x: "be-, ver-, er- — без ge-: besucht.", ex: "Я навестил бабушку." }, de: "Ich habe Oma besucht." },
+            { uk: { t: "Perfekt: ge- + основа + -t", x: "Правильне дієслово: ge- + mach + -t = {gemacht}. haben стоїть на 2-му місці, Partizip — у самому кінці.", ex: "Ми приготували піцу." }, ru: { t: "Perfekt: ge- + основа + -t", x: "Правильный глагол: ge- + mach + -t = {gemacht}. haben стоит на 2-м месте, Partizip — в самом конце.", ex: "Мы приготовили пиццу." }, de: "Wir haben Pizza gemacht." },
+            { uk: { t: "Perfekt без ge-", x: "Префікси be-, emp-, ent-, er-, ge-, miss-, ver-, zer- не відділяються і не беруть ge-: {besucht}, {verkauft}, {erzählt}.", ex: "Я відвідав бабусю." }, ru: { t: "Perfekt без ge-", x: "Приставки be-, emp-, ent-, er-, ge-, miss-, ver-, zer- не отделяются и не получают ge-: {besucht}, {verkauft}, {erzählt}.", ex: "Я навестил бабушку." }, de: "Ich habe Oma besucht." },
             { uk: { t: "Perfekt: -t чи -en", x: "Правильні закінчуються на -t: {gemacht}. Неправильні — на -en: {gefahren}.", ex: "Ми їздили до Берліна." }, ru: { t: "Perfekt: -t или -en", x: "Правильные заканчиваются на -t: {gemacht}. Неправильные — на -en: {gefahren}.", ex: "Мы ездили в Берлин." }, de: "Wir sind nach Berlin gefahren." },
             { uk: { t: "Майбутнє = Präsens", x: "Для майбутнього досить Präsens і слова часу.", ex: "Завтра я піду до лікаря." }, ru: { t: "Будущее = Präsens", x: "Для будущего достаточно Präsens и слова времени.", ex: "Завтра я пойду к врачу." }, de: "Morgen gehe ich zum Arzt." },
             { uk: { t: "weil — дієслово в кінець", x: "Після weil дієслово йде в самий кінець.", ex: "Я вчуся, бо живу тут." }, ru: { t: "weil — глагол в конец", x: "После weil глагол уходит в самый конец.", ex: "Я учусь, потому что живу здесь." }, de: "Ich lerne, weil ich hier wohne." },
-            { uk: { t: "Іменники — з великої", x: "Усі іменники пишуться з великої літери.", ex: "Автомобіль новий." }, ru: { t: "Существительные — с большой", x: "Все существительные пишутся с большой буквы.", ex: "Машина новая." }, de: "Das Auto ist neu." }
+            { uk: { t: "Іменники — з великої", x: "Усі іменники пишуться з великої літери.", ex: "Автомобіль новий." }, ru: { t: "Существительные — с большой", x: "Все существительные пишутся с большой буквы.", ex: "Машина новая." }, de: "Das Auto ist neu." },
+            { uk: { t: "kein, keine, keinen", x: "kein змінюється, як ein: {kein} — der і das, {keine} — die і множина, {keinen} — чоловічий рід в Akkusativ.", ex: "У мене немає брата." }, ru: { t: "kein, keine, keinen", x: "kein меняется, как ein: {kein} — der и das, {keine} — die и множественное, {keinen} — мужской род в Akkusativ.", ex: "У меня нет брата." }, de: "Ich habe keinen Bruder." },
+            { uk: { t: "kein чи nicht: спершу спитай", x: "Що я заперечую? Іменник без der/die/das → kein. Дію, ознаку, місце, час, ім'я → nicht.", ex: "Це не проблема. Я цього не розумію." }, ru: { t: "kein или nicht: сначала спроси", x: "Что я отрицаю? Существительное без der/die/das → kein. Действие, признак, место, время, имя → nicht.", ex: "Это не проблема. Я этого не понимаю." }, de: "Das ist kein Problem. Ich verstehe das nicht." },
+            { uk: { t: "nicht у Perfekt", x: "У Perfekt nicht стоїть перед Partizip, тобто перед останнім словом: {Ich habe das nicht gemacht}.", ex: "Ми вчора не працювали." }, ru: { t: "nicht в Perfekt", x: "В Perfekt nicht стоит перед Partizip, то есть перед последним словом: {Ich habe das nicht gemacht}.", ex: "Мы вчера не работали." }, de: "Wir haben gestern nicht gearbeitet." },
+            { uk: { t: "Perfekt із sein", x: "sein беремо, коли є рух з точки А в точку Б ({gegangen}, {gefahren}) або зміна стану ({aufgewacht}). Решта дієслів — з haben.", ex: "Я пішов додому." }, ru: { t: "Perfekt с sein", x: "sein берём, когда есть движение из точки А в точку Б ({gegangen}, {gefahren}) или смена состояния ({aufgewacht}). Остальные глаголы — с haben.", ex: "Я пошёл домой." }, de: "Ich bin nach Hause gegangen." },
+            { uk: { t: "sein, bleiben, passieren", x: "Ці три дієслова без руху теж беруть sein у Perfekt: {ist gewesen}, {ist geblieben}, {ist passiert}.", ex: "Я залишився вдома." }, ru: { t: "sein, bleiben, passieren", x: "Эти три глагола без движения тоже берут sein в Perfekt: {ist gewesen}, {ist geblieben}, {ist passiert}.", ex: "Я остался дома." }, de: "Ich bin zu Hause geblieben." },
+            { uk: { t: "fahren: sein чи haben", x: "Їду сам — {bin gefahren}. Везу когось чи щось — {habe gefahren}.", ex: "Я відвіз дружину до Берліна." }, ru: { t: "fahren: sein или haben", x: "Еду сам — {bin gefahren}. Везу кого-то или что-то — {habe gefahren}.", ex: "Я отвёз жену в Берлин." }, de: "Ich habe meine Frau nach Berlin gefahren." },
+            { uk: { t: "ge- всередині", x: "У відокремлюваних дієсловах ge- стоїть між префіксом і основою: ein + ge + kauft = {eingekauft}.", ex: "Я вчора зробив покупки." }, ru: { t: "ge- внутри", x: "В отделяемых глаголах ge- стоит между приставкой и основой: ein + ge + kauft = {eingekauft}.", ex: "Я вчера сделал покупки." }, de: "Ich habe gestern eingekauft." },
+            { uk: { t: "-ieren — без ge-", x: "Дієслова на -ieren у Perfekt не беруть ge-, лише -t: {studiert}, {telefoniert}, {repariert}.", ex: "Він відремонтував машину." }, ru: { t: "-ieren — без ge-", x: "Глаголы на -ieren в Perfekt не получают ge-, только -t: {studiert}, {telefoniert}, {repariert}.", ex: "Он отремонтировал машину." }, de: "Er hat das Auto repariert." },
+            { uk: { t: "Питання в Perfekt", x: "Так/ні — haben чи sein на 1-ше місце: {Hast du das gelesen?} З питальним словом — на 2-ге: {Was hast du gemacht?} Partizip — у кінці.", ex: "Що ти вчора робив?" }, ru: { t: "Вопрос в Perfekt", x: "Да/нет — haben или sein на 1-е место: {Hast du das gelesen?} С вопросительным словом — на 2-е: {Was hast du gemacht?} Partizip — в конце.", ex: "Что ты вчера делал?" }, de: "Was hast du gestern gemacht?" },
+            { uk: { t: "W-питання: 1 · 2 · 3", x: "Питальне слово — 1-ше місце, дієслово — 2-ге, підмет — 3-тє: {Wo wohnst du?}", ex: "Звідки Ви?" }, ru: { t: "W-вопрос: 1 · 2 · 3", x: "Вопросительное слово — 1-е место, глагол — 2-е, подлежащее — 3-е: {Wo wohnst du?}", ex: "Откуда Вы?" }, de: "Woher kommen Sie?" },
+            { uk: { t: "du heißt — без s", x: "Основа закінчується на -s, -ß, -z — у формі du додаємо лише -t: {du heißt}, {du tanzt}.", ex: "Як тебе звати?" }, ru: { t: "du heißt — без s", x: "Основа заканчивается на -s, -ß, -z — в форме du добавляем только -t: {du heißt}, {du tanzt}.", ex: "Как тебя зовут?" }, de: "Wie heißt du?" },
+            { uk: { t: "Dativ множини: +n", x: "У Dativ множини артикль {den}, а іменник отримує -n: {die Kinder} → {den Kindern}.", ex: "Я допомагаю дітям." }, ru: { t: "Dativ множественного: +n", x: "В Dativ множественного числа артикль {den}, а существительное получает -n: {die Kinder} → {den Kindern}.", ex: "Я помогаю детям." }, de: "Ich helfe den Kindern." },
+            { uk: { t: "im, am, zum, zur, ins", x: "Прийменник зливається з артиклем: in dem → {im}, an dem → {am}, zu dem → {zum}, zu der → {zur}, in das → {ins}.", ex: "Я йду до лікаря, а потім у кіно." }, ru: { t: "im, am, zum, zur, ins", x: "Предлог сливается с артиклем: in dem → {im}, an dem → {am}, zu dem → {zum}, zu der → {zur}, in das → {ins}.", ex: "Я иду к врачу, а потом в кино." }, de: "Ich gehe zum Arzt und dann ins Kino." },
+            { uk: { t: "Час — перед місцем", x: "«Коли?» стоїть раніше, ніж «де?» чи «куди?»: {Ich fahre morgen nach Berlin}.", ex: "Ми сьогодні вчимося в школі." }, ru: { t: "Время — перед местом", x: "«Когда?» стоит раньше, чем «где?» или «куда?»: {Ich fahre morgen nach Berlin}.", ex: "Мы сегодня учимся в школе." }, de: "Wir lernen heute in der Schule." },
+            { uk: { t: "Рядки відмінків", x: "Вчи як рядки (Nominativ → Akkusativ → Dativ): {der → den → dem}, {die → die → der}, {das → das → dem}.", ex: "Чоловік бачить собаку й допомагає дитині." }, ru: { t: "Строки падежей", x: "Учи как строки (Nominativ → Akkusativ → Dativ): {der → den → dem}, {die → die → der}, {das → das → dem}.", ex: "Мужчина видит собаку и помогает ребёнку." }, de: "Der Mann sieht den Hund und hilft dem Kind." },
+            { uk: { t: "sein у минулому — war", x: "Минуле від sein: {ich war}, {du warst}, {er war}, {wir waren}. У розмові це звучить природніше, ніж Perfekt.", ex: "Учора я був хворий." }, ru: { t: "sein в прошлом — war", x: "Прошедшее от sein: {ich war}, {du warst}, {er war}, {wir waren}. В разговоре это звучит естественнее, чем Perfekt.", ex: "Вчера я был болен." }, de: "Gestern war ich krank." },
+            { uk: { t: "Читання: ei та ie", x: "Читай другу літеру: {ei} → [ай] (mein, nein), {ie} → [і:] (sie, Liebe).", ex: "Ні, її тут немає." }, ru: { t: "Чтение: ei и ie", x: "Читай вторую букву: {ei} → [ай] (mein, nein), {ie} → [и:] (sie, Liebe).", ex: "Нет, её здесь нет." }, de: "Nein, sie ist nicht hier." },
+            { uk: { t: "Читання: eu та äu", x: "{eu} і {äu} читаються як [ой]: neu, Deutsch, Häuser.", ex: "Будинки нові." }, ru: { t: "Чтение: eu и äu", x: "{eu} и {äu} читаются как [ой]: neu, Deutsch, Häuser.", ex: "Дома новые." }, de: "{pl:Die Häuser} sind neu." },
+            { uk: { t: "Читання: st та sp", x: "На початку слова {st} → [шт], {sp} → [шп]: Stadt [штадт], Sport [шпорт].", ex: "Ми займаємося спортом у місті." }, ru: { t: "Чтение: st и sp", x: "В начале слова {st} → [шт], {sp} → [шп]: Stadt [штадт], Sport [шпорт].", ex: "Мы занимаемся спортом в городе." }, de: "Wir spielen in der Stadt Sport." },
+            { uk: { t: "Читання: sch, tsch, ch", x: "{sch} → [ш], {tsch} → [ч], {ch} → [х]: schnell, Tschüss, machen.", ex: "Бувай, до завтра!" }, ru: { t: "Чтение: sch, tsch, ch", x: "{sch} → [ш], {tsch} → [ч], {ch} → [х]: schnell, Tschüss, machen.", ex: "Пока, до завтра!" }, de: "Tschüss, bis morgen!" },
+            { uk: { t: "Читання: z та v", x: "{z} завжди [ц]: Zimmer. {v} у німецьких словах — [ф]: Vater, viel.", ex: "Мій тато в кімнаті." }, ru: { t: "Чтение: z и v", x: "{z} всегда [ц]: Zimmer. {v} в немецких словах — [ф]: Vater, viel.", ex: "Мой папа в комнате." }, de: "Mein Vater ist im Zimmer." },
+            { uk: { t: "Читання: -er у кінці", x: "Наприкінці слова -er звучить як легке [а]: Zimmer [ціма], Mutter [мута].", ex: "Мама в кімнаті." }, ru: { t: "Чтение: -er в конце", x: "В конце слова -er звучит как лёгкое [а]: Zimmer [цима], Mutter [мута].", ex: "Мама в комнате." }, de: "Die Mutter ist im Zimmer." },
+            { uk: { t: "Читання: h після голосної", x: "h після голосної не читається, а лише подовжує її: sehen, wohnen, ihr.", ex: "Ми живемо в Берліні." }, ru: { t: "Чтение: h после гласной", x: "h после гласной не читается, а только удлиняет её: sehen, wohnen, ihr.", ex: "Мы живём в Берлине." }, de: "Wir wohnen in Berlin." }
         ];
 
         function lifehackHtml(text) {
@@ -7722,12 +7799,12 @@ V:verlassen|Er verlässt um acht das Haus.|Він виходить з дому �
             uk: {
                 der: 'чоловічий рід, Nominativ', den: 'чоловічий рід, Akkusativ', die: 'жіночий рід або множина', das: 'середній рід',
                 ein: 'чоловічий або середній рід', einen: 'чоловічий рід, Akkusativ', eine: 'жіночий рід',
-                nicht: 'для дієслів, прикметників, імен', kein: 'чоловічий або середній рід', keine: 'жіночий рід або множина', keinen: 'чоловічий рід, Akkusativ'
+                nicht: 'заперечує дію, ознаку, місце, час, ім\'я або предмет з der/die/das', kein: 'замінює ein: чоловічий рід (Nominativ) або середній рід', keine: 'замінює eine: жіночий рід, а також множина', keinen: 'замінює einen: лише чоловічий рід в Akkusativ'
             },
             ru: {
                 der: 'мужской род, Nominativ', den: 'мужской род, Akkusativ', die: 'женский род или множественное число', das: 'средний род',
                 ein: 'мужской или средний род', einen: 'мужской род, Akkusativ', eine: 'женский род',
-                nicht: 'для глаголов, прилагательных, имён', kein: 'мужской или средний род', keine: 'женский род или множественное число', keinen: 'мужской род, Akkusativ'
+                nicht: 'отрицает действие, признак, место, время, имя или предмет с der/die/das', kein: 'заменяет ein: мужской род (Nominativ) или средний род', keine: 'заменяет eine: женский род, а также множественное число', keinen: 'заменяет einen: только мужской род в Akkusativ'
             }
         };
 
@@ -8240,21 +8317,30 @@ V:verlassen|Er verlässt um acht das Haus.|Він виходить з дому �
             } else {
                 const r = q.rule;
                 if (r === 'k') {
+                    // Заперечуємо іменник → kein; форма — як у ein/eine
+                    const EIN = { m: q.cs === 'akk' ? 'einen' : 'ein', f: 'eine', n: 'ein', pl: '' };
                     const lead = q.noArt
-                        ? (ru ? 'Существительное без артикля → kein.' : 'Іменник без артикля → kein.')
-                        : (ru ? 'Вместо ein/eine → kein.' : 'Замість ein/eine → kein.');
-                    const caseName = q.cs === 'nom' ? 'Nominativ' : 'Akkusativ';
-                    reason = `${lead} ${q.word} — ${G[q.g]}, ${caseName}: ${q.answer}.`;
+                        ? (ru ? `Отрицаем существительное «${q.word}» (артикля перед ним нет) → kein.` : `Заперечуємо іменник «${q.word}» (артикля перед ним немає) → kein.`)
+                        : (ru ? `Отрицаем существительное: «${EIN[q.g]} ${q.word}» → «${q.answer} ${q.word}».` : `Заперечуємо іменник: «${EIN[q.g]} ${q.word}» → «${q.answer} ${q.word}».`);
+                    const form = {
+                        m: q.cs === 'akk'
+                            ? (ru ? 'Мужской род в Akkusativ (кого? что?) → keinen, как einen.' : 'Чоловічий рід в Akkusativ (кого? що?) → keinen, як einen.')
+                            : (ru ? 'Мужской род, Nominativ (кто? что?) → kein, как ein.' : 'Чоловічий рід, Nominativ (хто? що?) → kein, як ein.'),
+                        f: ru ? 'Женский род → keine, как eine.' : 'Жіночий рід → keine, як eine.',
+                        n: ru ? 'Средний род → kein, как ein.' : 'Середній рід → kein, як ein.',
+                        pl: ru ? 'Множественное число → keine.' : 'Множина → keine.'
+                    }[q.g];
+                    reason = lead + ' ' + form;
                 } else if (r === 'v') {
-                    reason = ru ? `Отрицаем глагол «${q.word}» → nicht в конце.` : `Заперечуємо дієслово «${q.word}» → nicht у кінці.`;
+                    reason = ru ? `Отрицаем действие «${q.word}», а не предмет → nicht. Когда nicht отрицает всё действие, оно стоит в конце.` : `Заперечуємо дію «${q.word}», а не предмет → nicht. Коли nicht заперечує всю дію, воно стоїть у кінці.`;
                 } else if (r === 'a') {
-                    reason = ru ? `Отрицаем прилагательное «${q.word}» → nicht перед ним.` : `Заперечуємо прикметник «${q.word}» → nicht перед ним.`;
+                    reason = ru ? `Отрицаем признак «${q.word}» (какой?), а не предмет → nicht. Ставим прямо перед прилагательным: nicht ${q.word}.` : `Заперечуємо ознаку «${q.word}» (який?), а не предмет → nicht. Ставимо прямо перед прикметником: nicht ${q.word}.`;
                 } else if (r === 'd') {
-                    reason = ru ? `«${q.word}»: есть der/die/das или mein → nicht, не kein.` : `«${q.word}»: є der/die/das або mein → nicht, не kein.`;
+                    reason = ru ? `В «${q.word}» уже есть der/die/das или mein — это конкретный предмет. kein заменяет только ein/eine, поэтому здесь nicht.` : `У «${q.word}» уже є der/die/das або mein — це конкретний предмет. kein замінює лише ein/eine, тому тут nicht.`;
                 } else if (r === 'p') {
-                    reason = ru ? 'Имена отрицаем через nicht.' : 'Імена заперечуємо через nicht.';
+                    reason = ru ? `«${q.word}» — имя человека. С именами kein не бывает → nicht перед именем.` : `«${q.word}» — ім'я людини. З іменами kein не буває → nicht перед іменем.`;
                 } else {
-                    reason = ru ? `Отрицаем место/время («${q.word}») → nicht перед ним.` : `Заперечуємо місце/час («${q.word}») → nicht перед ним.`;
+                    reason = ru ? `Отрицаем место или время («${q.word}») → nicht прямо перед ним.` : `Заперечуємо місце чи час («${q.word}») → nicht прямо перед ним.`;
                 }
             }
             if (ok) return { ok, title: ru ? 'Правильно!' : 'Правильно!', text: reason };
@@ -8500,6 +8586,14 @@ V:verlassen|Er verlässt um acht das Haus.|Він виходить з дому �
         // ======================= ЩО НОВОГО =======================
         // Новий запис додається при кожному оновленні. course: 'de' / 'en' — лише для одного курсу.
         const CHANGELOG = [
+            { v: '53', date: '03.12.2026', items: [
+                { course: 'de', uk: 'До «Загальне» додано 25 базових слів рівня A1: es gibt, wieder, offen, allein, sich freuen, regnen, der Anruf, auf Wiederhören, die Krankenkasse та інші.', ru: 'В «Общее» добавлено 25 базовых слов уровня A1: es gibt, wieder, offen, allein, sich freuen, regnen, der Anruf, auf Wiederhören, die Krankenkasse и другие.' },
+                { course: 'de', uk: 'Тест «Kein oder Nicht»: зрозуміліші пояснення — що саме заперечуємо і чому саме kein, keine, keinen чи nicht.', ru: 'Тест «Kein oder Nicht»: понятнее объяснения — что именно отрицаем и почему именно kein, keine, keinen или nicht.' },
+                { course: 'de', uk: 'Лайфхаки переписано простіше, додано 23 нових: kein/nicht, Perfekt із sein, ge- у Partizip, питання, злиття im/zum/ins і правила читання (ei, ie, st, sp, sch, z, v).', ru: 'Лайфхаки переписаны проще, добавлено 23 новых: kein/nicht, Perfekt с sein, ge- в Partizip, вопросы, слияние im/zum/ins и правила чтения (ei, ie, st, sp, sch, z, v).' }
+            ] },
+            { v: '52', date: '03.12.2026', items: [
+                { course: 'de', uk: 'У «Загальне» додано слова das Wechselgeld (решта), die Abreise (від’їзд, вибуття) і die Abmeldung (зняття з реєстрації).', ru: 'В «Общее» добавлены слова das Wechselgeld (сдача), die Abreise (отъезд, выезд) и die Abmeldung (снятие с регистрации).' }
+            ] },
             { v: '51', date: '02.12.2026', items: [
                 { uk: 'На другому етапі сесії колонки міняються місцями: переклад ліворуч, слова праворуч — тренування в обидва боки.', ru: 'На втором этапе сессии колонки меняются местами: перевод слева, слова справа — тренировка в обе стороны.' }
             ] },
