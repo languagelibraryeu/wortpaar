@@ -431,6 +431,26 @@
         .beta-badge { font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px;
             color: #fff; background: linear-gradient(90deg, #f59e0b, #f43f5e); box-shadow: 0 4px 12px -4px rgba(244, 63, 94, 0.5); }
 
+        /* ===== v64: закриті переклади (замок + пазл, неонова м'ята) ===== */
+        .word-tile.tile-locked { position: relative; cursor: default; }
+        .lock-cover { position: absolute; inset: 0; border-radius: inherit; display: flex; align-items: center; justify-content: center; gap: 8px;
+            background: #04342C; border: 1.5px dashed #5DCAA5; color: #9FE1CB; pointer-events: none; z-index: 2; }
+        .lock-cover svg { width: 22px; height: 22px; flex-shrink: 0; }
+        .lock-cover .lk-puzzle { width: 18px; height: 18px; opacity: 0.75; }
+        body.light-study .lock-cover { background: #E1F5EE; border-color: #1D9E75; color: #085041; }
+        .tile-unlocking .lk-lock { animation: lockTurn 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+        .tile-unlocking .lock-cover { animation: coverFade 0.3s ease 0.28s forwards; }
+        .tile-unlocking > span { animation: wordPop 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s both; }
+        @keyframes lockTurn { 0% { transform: none; } 60% { transform: rotate(-22deg) scale(1.3); } 100% { transform: rotate(-30deg) scale(0.4); opacity: 0; } }
+        @keyframes coverFade { to { opacity: 0; transform: scale(1.06); } }
+        @keyframes wordPop { 0% { transform: scale(0.6); opacity: 0; } 100% { transform: none; opacity: 1; } }
+        .tile-lock-shake { animation: tileShake 0.36s ease-in-out; }
+        #lock-hint { position: fixed; z-index: 80; pointer-events: none; padding: 7px 12px; border-radius: 12px; font-size: 13px; font-weight: 800;
+            background: #04342C; color: #9FE1CB; border: 1px solid #5DCAA5; box-shadow: 0 8px 20px rgba(2, 6, 23, 0.4);
+            transform: translate(-50%, -100%); transition: opacity 0.2s ease; opacity: 0; white-space: nowrap; }
+        #lock-hint.show { opacity: 1; }
+        body.light-study #lock-hint { background: #E1F5EE; color: #085041; border-color: #1D9E75; }
+
         /* ===== Менше анімацій ===== */
         body.reduce-motion *, body.reduce-motion *::before, body.reduce-motion *::after {
             animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important;
@@ -1339,7 +1359,7 @@ EN_DATA.sectionMeta = {
         // ======================= КУРС: німецька або англійська =======================
         // Курс зберігається окремо; у кожного курсу свій прогрес. Перемикання — перезавантаження сторінки.
         // Версія застосунку: збільшувати при кожному оновленні й так само міняти ?v= в адресі Mini App у BotFather
-        const APP_VERSION = '63';
+        const APP_VERSION = '64';
         const APP_BUILD_DATE = '04.12.2026';
         const COURSE = (() => { try { return localStorage.getItem('wortpaar_course') === 'en' ? 'en' : 'de'; } catch (e) { return 'de'; } })();
         const IS_EN = COURSE === 'en';
@@ -6988,7 +7008,7 @@ V:verlassen|Er verlässt um acht das Haus.|Він виходить з дому �
                 if (selectedTile && selectedSide) {
                     const oppositeCol = selectedSide === 'de' ? '#col-uk' : '#col-de';
                     const targetId = selectedTile.dataset.id;
-                    const pairTile = document.querySelector(`${oppositeCol} .word-tile[data-id="${targetId}"]:not(.tile-matched)`);
+                    const pairTile = document.querySelector(`${oppositeCol} .word-tile[data-id="${targetId}"]:not(.tile-matched):not(.tile-locked)`);
                     if (pairTile) {
                         pairTile.classList.add('tile-idle-hint');
                         return;
@@ -6996,7 +7016,8 @@ V:verlassen|Er verlässt um acht das Haus.|Він виходить з дому �
                 }
 
                 // Якщо ще нічого не обрано — обираємо випадкове нерозгадане слово і підсвічуємо ОБИДВІ картки пари (DE + UA/RU)
-                const availableDeTiles = Array.from(document.querySelectorAll('#col-de .word-tile:not(.tile-matched)'));
+                const availableDeTiles = Array.from(document.querySelectorAll('#col-de .word-tile:not(.tile-matched)'))
+                    .filter(d => !document.querySelector(`#col-uk .word-tile.tile-locked[data-id="${CSS.escape(d.dataset.id)}"]`));
                 if (availableDeTiles.length > 0) {
                     const randomDeTile = availableDeTiles[Math.floor(Math.random() * availableDeTiles.length)];
                     const targetId = randomDeTile.dataset.id;
@@ -7124,7 +7145,7 @@ V:verlassen|Er verlässt um acht das Haus.|Він виходить з дому �
             deItems.forEach(item => colDe.appendChild(createDeTile(item)));
 
             ukItems.forEach(item => colUk.appendChild(createUkTile(item)));
-
+            applyTileLocks(stageSlice);
             resetIdleHintTimer();
         }
 
@@ -7245,9 +7266,62 @@ V:verlassen|Er verlässt um acht das Haus.|Він виходить з дому �
         }
 
 
+        // ===== v64: закриті переклади =====
+        // Переклад слова ховається під замок, коли користувач уже двічі вгадав його без помилок (серія ≥ 2 у різних сесіях).
+        // Відкрити замок натисканням не можна — він знімається лише після правильно складеної пари.
+        const HIDE_AFTER_STREAK = 2;
+        const LOCK_SVG = '<svg class="lk-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><circle cx="12" cy="16" r="1.3" fill="currentColor"/></svg>';
+        const PUZZLE_SVG = '<svg class="lk-puzzle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h3a2 2 0 1 1 4 0h3v3a2 2 0 1 1 0 4v3h-3a2 2 0 1 0-4 0H4v-3a2 2 0 1 0 0-4z"/></svg>';
+        function minOpenTiles() { return appState.filter === 'sentences' ? 3 : 4; }
+        function lockTile(btn) {
+            btn.classList.add('tile-locked');
+            const cover = document.createElement('div');
+            cover.className = 'lock-cover';
+            cover.innerHTML = LOCK_SVG + PUZZLE_SVG;
+            btn.appendChild(cover);
+        }
+        function applyTileLocks(items) {
+            const hideable = items.filter(it => ((appState.wordStreaks && appState.wordStreaks[it.id]) || 0) >= HIDE_AFTER_STREAK);
+            const maxLocked = Math.max(0, items.length - minOpenTiles());
+            shuffleArray(hideable).slice(0, maxLocked).forEach(it => {
+                const btn = document.querySelector(`#col-uk .word-tile[data-id="${CSS.escape(it.id)}"]`);
+                if (btn) lockTile(btn);
+            });
+        }
+        function unlockTile(btn) {
+            if (!btn || !btn.classList.contains('tile-locked')) return;
+            const done = () => {
+                btn.classList.remove('tile-locked', 'tile-unlocking');
+                const c = btn.querySelector('.lock-cover');
+                if (c) c.remove();
+            };
+            if (reducedMotion()) { done(); return; }
+            btn.classList.add('tile-unlocking');
+            setTimeout(done, 760);
+        }
+        function unlockNextTile() {
+            const locked = Array.from(document.querySelectorAll('#col-uk .word-tile.tile-locked:not(.tile-matched):not(.tile-unlocking)'));
+            if (locked.length) unlockTile(locked[Math.floor(Math.random() * locked.length)]);
+        }
+        let lockHintTimer = null;
+        function showLockHint(btn) {
+            btn.classList.remove('tile-lock-shake'); void btn.offsetWidth; btn.classList.add('tile-lock-shake');
+            setTimeout(() => btn.classList.remove('tile-lock-shake'), 400);
+            let el = document.getElementById('lock-hint');
+            if (!el) { el = document.createElement('div'); el.id = 'lock-hint'; document.body.appendChild(el); }
+            el.textContent = appState.lang === 'ru' ? 'Сначала найди пару 🧩' : 'Спершу знайди пару 🧩';
+            const r = btn.getBoundingClientRect();
+            el.style.left = `${Math.min(window.innerWidth - 90, Math.max(90, r.left + r.width / 2))}px`;
+            el.style.top = `${Math.max(40, r.top - 6)}px`;
+            el.classList.add('show');
+            clearTimeout(lockHintTimer);
+            lockHintTimer = setTimeout(() => el.classList.remove('show'), 1400);
+        }
+
         // Універсальна обробка кліку на картку (підтримує обидва напрямки: DE -> UA/RU та UA/RU -> DE)
         function handleTileClick(tile, side) {
             if (isLocked || tile.classList.contains('tile-matched')) return;
+            if (tile.classList.contains('tile-locked')) { showLockHint(tile); return; }
             resetIdleHintTimer();
 
             if (side === 'de' && tile.dataset.speak) {
@@ -7307,6 +7381,7 @@ V:verlassen|Er verlässt um acht das Haus.|Він виходить з дому �
                 firstTile.classList.add('tile-success-flash');
                 secondTile.classList.add('tile-success-flash');
                 registerCorrect();
+                setTimeout(unlockNextTile, 200);
                 setTimeout(() => vanishPair(deTile, deTile === firstTile ? secondTile : firstTile), 160);
 
                 setTimeout(() => {
@@ -8949,6 +9024,9 @@ V:verlassen|Er verlässt um acht das Haus.|Він виходить з дому �
         // ======================= ЩО НОВОГО =======================
         // Новий запис додається при кожному оновленні. course: 'de' / 'en' — лише для одного курсу.
         const CHANGELOG = [
+            { v: '64', date: '04.12.2026', items: [
+                { uk: 'Складніше й корисніше: переклад слова, яке ви вже двічі вгадали без помилок, ховається під замок 🔒🧩. Замок відкривається лише після кожної правильно складеної пари — натиснути на нього не вийде. Кілька перекладів завжди лишаються відкритими.', ru: 'Сложнее и полезнее: перевод слова, которое вы уже дважды угадали без ошибок, прячется под замок 🔒🧩. Замок открывается только после каждой правильно составленной пары — нажать на него не получится. Несколько переводов всегда остаются открытыми.' }
+            ] },
             { v: '63', date: '04.12.2026', items: [
                 { uk: 'Лайфхаки тепер з’являються й після завершення сесії — у «Загальне» та в «Розділах».', ru: 'Лайфхаки теперь появляются и после завершения сессии — в «Общем» и в «Разделах».' },
                 { course: 'de', uk: 'Лайфхаки стали зрозумілішими: складні розбито на кілька, у прикладах дієслів спершу інфінітив (sprechen → du sprichst).', ru: 'Лайфхаки стали понятнее: сложные разбиты на несколько, в примерах глаголов сначала инфинитив (sprechen → du sprichst).' }
