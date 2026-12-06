@@ -1525,7 +1525,7 @@ EN_DATA.sectionMeta = {
         // ======================= КУРС: німецька або англійська =======================
         // Курс зберігається окремо; у кожного курсу свій прогрес. Перемикання — перезавантаження сторінки.
         // Версія застосунку: збільшувати при кожному оновленні й так само міняти ?v= в адресі Mini App у BotFather
-        const APP_VERSION = '73';
+        const APP_VERSION = '74';
         const APP_BUILD_DATE = '04.12.2026';
         const COURSE = (() => { try { return localStorage.getItem('wortpaar_course') === 'en' ? 'en' : 'de'; } catch (e) { return 'de'; } })();
         const IS_EN = COURSE === 'en';
@@ -9224,6 +9224,9 @@ V:verlassen|Er verlässt um acht das Haus.|Він виходить з дому �
         // ======================= ЩО НОВОГО =======================
         // Новий запис додається при кожному оновленні. course: 'de' / 'en' — лише для одного курсу.
         const CHANGELOG = [
+            { v: '74', date: '06.12.2026', items: [
+                { uk: 'Картки: слово з «Ще вчу» ще раз з\'являється в кінці цього ж набору (позначка «🔁 повтор», лічильник 20 не збільшується) і переходить у наступні набори, доки ви двічі поспіль не натиснете на ньому «Знаю».', ru: 'Карточки: слово с «Ещё учу» ещё раз появляется в конце этого же набора (отметка «🔁 повтор», счётчик 20 не увеличивается) и переходит в следующие наборы, пока вы дважды подряд не нажмёте на нём «Знаю».' }
+            ] },
             { v: '73', date: '06.12.2026', items: [
                 { uk: 'Картки: у наборі завжди 20 карток. «Ще вчу» більше не додає картку в поточний набір — слово переходить у наступний набір карток.', ru: 'Карточки: в наборе всегда 20 карточек. «Ещё учу» больше не добавляет карточку в текущий набор — слово переходит в следующий набор карточек.' }
             ] },
@@ -9588,6 +9591,7 @@ V:verlassen|Er verlässt um acht das Haus.|Він виходить з дому �
                 cards.queue = [...order(words.filter(w => isCardLearning(w.id))), ...order(words.filter(w => !isCardLearning(w.id)))];
                 cards.pos = 0;
                 cards.requeued = new Set();
+                cards.unique = cards.queue.length; // скільки різних карток у наборі (лічильник не росте від повторів)
                 cards.result = {};
                 document.getElementById('cards-summary').classList.add('hidden');
                 document.getElementById('cards-back-btn').style.visibility = '';
@@ -9627,8 +9631,11 @@ V:verlassen|Er verlässt um acht das Haus.|Він виходить з дому �
                 card.style.setProperty('--know', 0); card.style.setProperty('--again', 0);
                 void card.offsetWidth; card.classList.add('cd-enter');
                 cards.flipped = false;
-                document.getElementById('cards-count').textContent = `${Math.min(cards.pos + 1, total)} / ${total}`;
-                document.getElementById('cards-progress-bar').style.width = `${Math.round(cards.pos / total * 100)}%`;
+                const uniq = cards.unique || total;
+                document.getElementById('cards-count').textContent = cards.pos < uniq
+                    ? `${cards.pos + 1} / ${uniq}`
+                    : `🔁 ${L('повтор', 'повтор')} ${cards.pos - uniq + 1} / ${total - uniq}`;
+                document.getElementById('cards-progress-bar').style.width = `${Math.round(Math.min(cards.pos, uniq) / uniq * 100)}%`;
                 document.getElementById('cards-hint').textContent = L('Торкнись картки, щоб перевернути', 'Коснись карточки, чтобы перевернуть');
                 if (deFirst) speakGerman(cardSpeakText(w)); // автоозвучення іноземною мовою
             }
@@ -9652,7 +9659,12 @@ V:verlassen|Er verlässt um acht das Haus.|Він виходить з дому �
                     if (cardsLearn()[w.id] >= CARDS_KNOW_TO_CLEAR) delete cardsLearn()[w.id];
                 }
                 saveState();
-                // v73: «Ще вчу» не повертається в цьому наборі — слово переходить у наступний набір карток
+                // v74: «Ще вчу» — картка ще раз з'явиться в кінці цього набору (один раз)
+                // і переходитиме в наступні набори, доки на ній двічі поспіль не натиснуть «Знаю»
+                if (!know && !cards.requeued.has(w.id)) {
+                    cards.requeued.add(w.id);
+                    cards.queue.push(w);
+                }
                 const card = document.getElementById('cards-card');
                 const next = () => { cards.busy = false; cards.pos++; renderCard(); };
                 cards.busy = true;
@@ -9666,13 +9678,14 @@ V:verlassen|Er verlässt um acht das Haus.|Він виходить з дому �
             }
             function showCardsSummary() {
                 const vals = Object.values(cards.result);
-                const know = vals.filter(v => v === 'know').length;
-                const again = vals.filter(v => v === 'again').length;
+                // «Ще вчу» — усі слова, на яких хоч раз свайпнули вліво: вони перейдуть у наступний набір
+                const again = cards.requeued.size;
+                const know = Math.max(0, vals.length - again);
                 document.getElementById('cards-sum-know').textContent = know;
                 document.getElementById('cards-sum-again').textContent = again;
                 document.getElementById('cards-back-btn').style.visibility = 'hidden';
                 document.getElementById('cards-progress-bar').style.width = '100%';
-                document.getElementById('cards-count').textContent = `${cards.queue.length} / ${cards.queue.length}`;
+                document.getElementById('cards-count').textContent = `${cards.unique} / ${cards.unique}`;
                 ['cards-stage', 'cards-actions', 'cards-hint'].forEach(id => document.getElementById(id).style.display = 'none');
                 document.querySelector('#cards-screen .cd-opts').style.display = 'none';
                 document.getElementById('cards-summary').classList.remove('hidden');
