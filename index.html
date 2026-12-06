@@ -1525,7 +1525,7 @@ EN_DATA.sectionMeta = {
         // ======================= КУРС: німецька або англійська =======================
         // Курс зберігається окремо; у кожного курсу свій прогрес. Перемикання — перезавантаження сторінки.
         // Версія застосунку: збільшувати при кожному оновленні й так само міняти ?v= в адресі Mini App у BotFather
-        const APP_VERSION = '70';
+        const APP_VERSION = '71';
         const APP_BUILD_DATE = '04.12.2026';
         const COURSE = (() => { try { return localStorage.getItem('wortpaar_course') === 'en' ? 'en' : 'de'; } catch (e) { return 'de'; } })();
         const IS_EN = COURSE === 'en';
@@ -9224,6 +9224,9 @@ V:verlassen|Er verlässt um acht das Haus.|Він виходить з дому �
         // ======================= ЩО НОВОГО =======================
         // Новий запис додається при кожному оновленні. course: 'de' / 'en' — лише для одного курсу.
         const CHANGELOG = [
+            { v: '71', date: '06.12.2026', items: [
+                { uk: 'Виправлено: у деяких користувачів після натискання «Загальне» не з\'являвся вибір «Слова ∞ речення / Картки».', ru: 'Исправлено: у некоторых пользователей после нажатия «Общее» не появлялся выбор «Слова ∞ предложения / Карточки».' }
+            ] },
             { v: '70', date: '05.12.2026', items: [
                 { uk: 'Підсумок карток: «Пройти ще раз», «Продовжити вивчення» (новий набір із наступних 20 слів) і «На головну».', ru: 'Итог карточек: «Пройти ещё раз», «Продолжить изучение» (новый набор из следующих 20 слов) и «На главную».' }
             ] },
@@ -9810,9 +9813,11 @@ V:verlassen|Er verlässt um acht das Haus.|Він виходить з дому �
                     updateArticleLegend();
                     updateFilterBadge();
                     // v67: «Загальне» — спершу вибір: «Слова ∞ речення» або «Картки»
-                    if (appState.filter === 'all' && !(appState.corePlan && appState.corePlan.hard) && !window.__wpSkipCoreChoice) { openCoreChoice(); return; }
-                    window.__wpSkipCoreChoice = false;
-                    if (appState.filter === 'all' && !(appState.corePlan && appState.corePlan.hard)) maybeShowLifehack(showMainGame);
+                    if (appState.filter === 'all') {
+                        // v71: незавершена сесія «Найскладніші слова» (режим прибрано у v65) більше не блокує вибір карток
+                        if (appState.corePlan && appState.corePlan.hard) { appState.corePlan = appState.savedCorePlan || null; appState.savedCorePlan = null; saveState(); }
+                        openCoreChoice(); return;
+                    }
                     else showMainGame();
                 });
             });
