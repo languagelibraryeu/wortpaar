@@ -451,6 +451,107 @@
         #lock-hint.show { opacity: 1; }
         body.light-study #lock-hint { background: #E1F5EE; color: #085041; border-color: #1D9E75; }
 
+        /* ===== v67: вибір режиму та картки ===== */
+        .cc-opt { width: 100%; display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 20px; text-align: left;
+            background: rgba(30, 41, 75, 0.7); border: 1px solid rgba(129, 140, 248, 0.3); transition: transform 0.15s; }
+        .cc-opt:active { transform: scale(0.98); }
+        .cc-ico { width: 46px; height: 46px; border-radius: 15px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 24px; font-weight: 800; color: #fff; }
+        .cc-ico-words { background: linear-gradient(135deg, #635bff, #00e5ff); font-size: 28px; }
+        .cc-ico-cards { background: linear-gradient(135deg, #f59e0b, #ec4899); }
+        .cc-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+        .cc-t { font-weight: 800; font-size: 16px; color: #F1F5F9; }
+        .cc-d { font-size: 12px; color: #94A3B8; margin-top: 2px; }
+        .cc-arr { color: #67E8F9; font-size: 20px; }
+        body.light-study .cc-opt { background: #F5F7FC; border-color: #E2E8F0; }
+        body.light-study .cc-t { color: #0F172A; }
+        body.light-study .cc-d { color: #64748B; }
+        body.light-study .cc-arr { color: #0891B2; }
+
+        #cards-screen { overflow: hidden; }
+        .cd-wrap { width: 100%; max-width: 440px; height: 100%; display: flex; flex-direction: column; }
+        .cd-top { display: flex; align-items: center; gap: 10px; }
+        .cd-title { flex: 1; display: flex; align-items: baseline; justify-content: flex-end; gap: 10px; font-weight: 800; font-size: 20px; color: #F1F5F9; }
+        .cd-count { font-size: 14px; color: #94A3B8; font-variant-numeric: tabular-nums; }
+        .cd-progress { height: 6px; border-radius: 99px; background: rgba(148, 163, 184, 0.2); margin: 12px 0 10px; overflow: hidden; }
+        #cards-progress-bar { height: 100%; width: 0; border-radius: 99px; background: linear-gradient(90deg, #635bff, #00e5ff); transition: width 0.3s ease; }
+        .cd-opts { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+        .cd-chip { padding: 6px 12px; border-radius: 99px; font-size: 12px; font-weight: 800; color: #C4B5FD; background: rgba(13, 19, 43, 0.8); border: 1px solid rgba(129, 140, 248, 0.3); }
+        .cd-chip.off { opacity: 0.55; }
+        .cd-stage { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 14px 2px; perspective: 1200px; }
+        .cd-card { position: relative; width: 100%; height: 100%; max-height: 430px; touch-action: pan-y; cursor: pointer; user-select: none; -webkit-user-select: none; will-change: transform; }
+        .cd-card.cd-fly { transition: transform 0.32s ease, opacity 0.32s ease; }
+        .cd-card.cd-return { transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        .cd-card.cd-enter { animation: cdEnter 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+        @keyframes cdEnter { from { transform: translateY(18px) scale(0.94); opacity: 0; } to { transform: none; opacity: 1; } }
+        .cd-inner { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+        .cd-card.flipped .cd-inner { transform: rotateY(180deg); }
+        .cd-face { position: absolute; inset: 0; border-radius: 28px; backface-visibility: hidden; -webkit-backface-visibility: hidden; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; text-align: center; padding: 24px 20px; gap: 12px; overflow: hidden;
+            background: linear-gradient(160deg, #18214a, #0d132b); border: 1.5px solid rgba(129, 140, 248, 0.35); box-shadow: 0 24px 50px -24px rgba(2, 6, 23, 0.8); }
+        .cd-back { transform: rotateY(180deg); background: linear-gradient(160deg, #0f2a3d, #0d132b); border-color: rgba(34, 211, 238, 0.35); }
+        .cd-badge { padding: 4px 12px; border-radius: 10px; font-weight: 800; font-size: 15px; }
+        .cd-word { font-weight: 800; font-size: 34px; line-height: 1.15; color: #F8FAFC; hyphens: auto; -webkit-hyphens: auto; max-width: 100%; }
+        .cd-word.cd-long { font-size: 27px; }
+        .cd-word.cd-xlong { font-size: 22px; }
+        .cd-tr { font-weight: 800; font-size: 28px; line-height: 1.2; color: #F8FAFC; max-width: 100%; }
+        .cd-ex { margin-top: 6px; padding: 12px 14px; border-radius: 18px; background: rgba(148, 163, 184, 0.1); max-width: 100%; }
+        .cd-ex-de { font-weight: 700; font-size: 16px; color: #E2E8F0; }
+        .cd-ex-tr { font-size: 13px; color: #94A3B8; margin-top: 4px; }
+        .cd-learn-tag { position: absolute; top: 12px; right: 14px; padding: 4px 10px; border-radius: 99px; font-size: 11px; font-weight: 800;
+            background: rgba(251, 146, 60, 0.16); color: #FDBA74; border: 1px solid rgba(251, 146, 60, 0.4); }
+        body.light-study .cd-learn-tag { background: #FFF7ED; color: #C2410C; border-color: #FDBA74; }
+        .cd-side { position: absolute; top: 16px; left: 18px; font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #64748B; }
+        .cd-say { width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 22px;
+            background: rgba(99, 102, 241, 0.2); border: 1px solid rgba(129, 140, 248, 0.4); }
+        .cd-say:active { transform: scale(0.92); }
+        /* v69: свайп — картка світиться зеленим («Знаю») або червоним («Ще вчу») */
+        .cd-card { --know: 0; --again: 0; }
+        .cd-glow { position: absolute; inset: 0; border-radius: 28px; pointer-events: none; z-index: 3; }
+        .cd-glow-know { opacity: var(--know); background: linear-gradient(160deg, rgba(52, 211, 153, 0.30), rgba(16, 185, 129, 0.16));
+            border: 2.5px solid rgba(52, 211, 153, 0.95); box-shadow: 0 0 34px 4px rgba(52, 211, 153, 0.55), inset 0 0 40px rgba(52, 211, 153, 0.25); }
+        .cd-glow-again { opacity: var(--again); background: linear-gradient(160deg, rgba(251, 113, 133, 0.30), rgba(244, 63, 94, 0.16));
+            border: 2.5px solid rgba(251, 113, 133, 0.95); box-shadow: 0 0 34px 4px rgba(251, 113, 133, 0.55), inset 0 0 40px rgba(251, 113, 133, 0.25); }
+        .cd-mark { position: absolute; top: 26px; z-index: 4; pointer-events: none; padding: 8px 16px; border-radius: 16px; font-size: 20px; font-weight: 900;
+            letter-spacing: 0.02em; background: rgba(255, 255, 255, 0.92); box-shadow: 0 10px 24px -10px rgba(2, 6, 23, 0.5); white-space: nowrap; }
+        .cd-mark-know { left: 22px; color: #047857; border: 2.5px solid #34D399; opacity: var(--know); transform: rotate(-12deg) scale(calc(0.7 + var(--know) * 0.3)); }
+        .cd-mark-again { right: 22px; color: #BE123C; border: 2.5px solid #FB7185; opacity: var(--again); transform: rotate(12deg) scale(calc(0.7 + var(--again) * 0.3)); }
+        .cd-swipe-guide { display: flex; justify-content: space-between; padding: 0 6px 8px; font-size: 13px; font-weight: 800; }
+        .cd-guide-again { color: #FDA4AF; opacity: 0.85; pointer-events: none; }
+        .cd-guide-know { color: #6EE7B7; opacity: 0.85; pointer-events: none; }
+        body.light-study .cd-guide-again { color: #E11D48; }
+        body.light-study .cd-guide-know { color: #059669; }
+        .cd-hint { text-align: center; font-size: 12px; color: #94A3B8; margin-bottom: 10px; min-height: 16px; }
+        .cd-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding-bottom: 6px; }
+        .cd-btn { padding: 14px 10px; border-radius: 20px; font-weight: 800; font-size: 16px; transition: transform 0.15s; }
+        .cd-btn:active { transform: scale(0.97); }
+        .cd-btn-again { background: rgba(251, 146, 60, 0.16); color: #FDBA74; border: 1px solid rgba(251, 146, 60, 0.45); }
+        .cd-btn-know { background: linear-gradient(135deg, #10b981, #06b6d4); color: #fff; }
+        .cd-btn-plain { background: rgba(30, 41, 75, 0.7); color: #C7D2FE; border: 1px solid rgba(129, 140, 248, 0.3); }
+        .cd-summary { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 10px 6px; }
+        .cd-summary.hidden { display: none; }
+        .cd-sum-title { font-size: 24px; font-weight: 800; color: #F1F5F9; margin-bottom: 16px; }
+        .cd-sum-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; margin-bottom: 18px; }
+        .cd-sum-box { padding: 16px 10px; border-radius: 20px; }
+        .cd-sum-know { background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.4); color: #34D399; }
+        .cd-sum-again { background: rgba(251, 146, 60, 0.14); border: 1px solid rgba(251, 146, 60, 0.4); color: #FDBA74; }
+        .cd-sum-n { font-size: 34px; font-weight: 800; line-height: 1; }
+        .cd-sum-l { font-size: 13px; font-weight: 700; margin-top: 6px; }
+
+        body.light-study .cd-title, body.light-study .cd-sum-title { color: #0F172A; }
+        body.light-study .cd-chip { background: #FFFFFF; border-color: #E2E8F0; color: #6D28D9; }
+        body.light-study .cd-face { background: linear-gradient(160deg, #FFFFFF, #F3F5FD); border-color: #DDE3F3; box-shadow: 0 24px 50px -28px rgba(30, 41, 59, 0.45); }
+        body.light-study .cd-back { background: linear-gradient(160deg, #FFFFFF, #ECFAFD); border-color: #BAE6FD; }
+        body.light-study .cd-word, body.light-study .cd-tr { color: #0F172A; }
+        body.light-study .cd-ex { background: #F1F5F9; }
+        body.light-study .cd-ex-de { color: #1E293B; }
+        body.light-study .cd-ex-tr { color: #64748B; }
+        body.light-study .cd-say { background: #EEF2FF; border-color: #C7D2FE; }
+        body.light-study .cd-btn-again { background: #FFF7ED; color: #C2410C; border-color: #FDBA74; }
+        body.light-study .cd-btn-plain { background: #F5F7FC; color: #4338CA; border-color: #E2E8F0; }
+        body.light-study .cd-sum-know { background: #ECFDF5; color: #047857; border-color: #A7F3D0; }
+        body.light-study .cd-sum-again { background: #FFF7ED; color: #C2410C; border-color: #FED7AA; }
+        body.reduce-motion .cd-inner { transition: none; }
+
         /* ===== Менше анімацій ===== */
         body.reduce-motion *, body.reduce-motion *::before, body.reduce-motion *::after {
             animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important;
@@ -1080,6 +1181,73 @@
         </div>
     </div>
 
+    <!-- v67: вибір режиму «Загальне» -->
+    <div id="core-choice-modal" class="sheet-wrap fixed inset-0 bg-slate-950/75 backdrop-blur-sm hidden items-end sm:items-center justify-center sm:p-4 z-50">
+        <div class="sheet bg-[#0d132b]/97 border border-indigo-400/30 rounded-t-3xl sm:rounded-3xl p-5 max-w-md w-full shadow-2xl">
+            <div class="sheet-handle"></div>
+            <h2 class="text-lg font-extrabold text-white font-display mb-1 text-center" id="core-choice-title">Як будемо вчити?</h2>
+            <p class="text-xs text-slate-400 mb-4 text-center" id="core-choice-desc">20 слів поточної сесії</p>
+            <div class="flex flex-col gap-2.5">
+                <button id="core-choice-words" type="button" class="cc-opt">
+                    <span class="cc-ico cc-ico-words">∞</span>
+                    <span class="cc-txt"><span class="cc-t" id="cc-words-t">Слова ∞ речення</span><span class="cc-d" id="cc-words-d">Гра в пари — прогрес і статистика</span></span>
+                    <span class="cc-arr">→</span>
+                </button>
+                <button id="core-choice-cards" type="button" class="cc-opt">
+                    <span class="cc-ico cc-ico-cards">🃏</span>
+                    <span class="cc-txt"><span class="cc-t" id="cc-cards-t">Картки</span><span class="cc-d" id="cc-cards-d">Переверни картку й запам'ятай слово</span></span>
+                    <span class="cc-arr">→</span>
+                </button>
+                <button id="core-choice-cancel" type="button" class="w-full py-2.5 rounded-2xl text-slate-400 hover:text-white font-semibold text-xs transition">Скасувати</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- v67: картки -->
+    <div id="cards-screen" class="scr fixed inset-0 z-40 hidden flex-col items-center p-4 safe-screen">
+        <div class="cd-wrap">
+            <div class="cd-top">
+                <button id="cards-back-btn" type="button" class="nav-back" aria-label="Назад"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></svg><span class="nav-back-label">Назад</span></button>
+                <div class="cd-title"><span id="cards-title">Картки</span><span class="cd-count" id="cards-count">1 / 20</span></div>
+            </div>
+            <div class="cd-progress"><div id="cards-progress-bar"></div></div>
+            <div class="cd-opts">
+                <button id="cards-front-btn" type="button" class="cd-chip">🔄 <span id="cards-front-label">Спершу: Deutsch</span></button>
+                <button id="cards-shuffle-btn" type="button" class="cd-chip">🔀 <span id="cards-shuffle-label">Перемішати</span></button>
+            </div>
+            <div id="cards-stage" class="cd-stage">
+                <div id="cards-card" class="cd-card">
+                    <div class="cd-inner">
+                        <div class="cd-face cd-front" id="cards-front"></div>
+                        <div class="cd-face cd-back" id="cards-back"></div>
+                    </div>
+                    <div class="cd-glow cd-glow-know"></div>
+                    <div class="cd-glow cd-glow-again"></div>
+                    <div class="cd-mark cd-mark-know" id="cards-mark-know">✅ <span id="cards-mark-know-l">Знаю</span></div>
+                    <div class="cd-mark cd-mark-again" id="cards-mark-again">🔁 <span id="cards-mark-again-l">Ще вчу</span></div>
+                </div>
+            </div>
+            <div class="cd-hint" id="cards-hint">Торкнись картки, щоб перевернути</div>
+            <div class="cd-swipe-guide" id="cards-actions">
+                <span class="cd-guide-again">← 🔁 <span id="cards-again-label">Ще вчу</span></span>
+                <span class="cd-guide-know"><span id="cards-know-label">Знаю</span> ✅ →</span>
+            </div>
+            <div id="cards-summary" class="cd-summary hidden">
+                <div class="text-4xl mb-2">🎉</div>
+                <h2 class="cd-sum-title" id="cards-sum-title">Набір пройдено!</h2>
+                <div class="cd-sum-grid">
+                    <div class="cd-sum-box cd-sum-know"><div class="cd-sum-n" id="cards-sum-know">0</div><div class="cd-sum-l" id="cards-sum-know-l">Знаю</div></div>
+                    <div class="cd-sum-box cd-sum-again"><div class="cd-sum-n" id="cards-sum-again">0</div><div class="cd-sum-l" id="cards-sum-again-l">Ще вчу</div></div>
+                </div>
+                <div class="flex flex-col gap-2.5 w-full">
+                    <button id="cards-repeat-all-btn" type="button" class="cd-btn cd-btn-plain w-full">🔁 <span id="cards-repeat-all-label">Пройти ще раз</span></button>
+                    <button id="cards-continue-btn" type="button" class="cd-btn cd-btn-know w-full">▶ <span id="cards-continue-label">Продовжити вивчення</span></button>
+                    <button id="cards-home-btn" type="button" class="cd-btn cd-btn-plain w-full">🏠 <span id="cards-home-label">На головну</span></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Модальне вікно статистики та активності -->
     <div id="stats-modal" class="sheet-wrap fixed inset-0 bg-slate-950/75 backdrop-blur-sm hidden items-end sm:items-center justify-center sm:p-4 z-50">
         <div class="sheet bg-[#0d132b]/97 border border-indigo-400/30 rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 max-w-md w-full shadow-2xl">
@@ -1357,7 +1525,7 @@ EN_DATA.sectionMeta = {
         // ======================= КУРС: німецька або англійська =======================
         // Курс зберігається окремо; у кожного курсу свій прогрес. Перемикання — перезавантаження сторінки.
         // Версія застосунку: збільшувати при кожному оновленні й так само міняти ?v= в адресі Mini App у BotFather
-        const APP_VERSION = '66';
+        const APP_VERSION = '70';
         const APP_BUILD_DATE = '04.12.2026';
         const COURSE = (() => { try { return localStorage.getItem('wortpaar_course') === 'en' ? 'en' : 'de'; } catch (e) { return 'de'; } })();
         const IS_EN = COURSE === 'en';
@@ -9042,7 +9210,7 @@ V:verlassen|Er verlässt um acht das Haus.|Він виходить з дому �
 
         function showOverlay(id) {
             applyTheme();
-            ['language-welcome-screen', 'course-welcome-screen', 'level-welcome-screen', 'sections-screen', 'tests-screen', 'test-run-screen', 'app-main-container'].forEach(sid => {
+            ['language-welcome-screen', 'course-welcome-screen', 'level-welcome-screen', 'sections-screen', 'tests-screen', 'test-run-screen', 'app-main-container', 'cards-screen'].forEach(sid => {
                 const el = document.getElementById(sid);
                 if (!el) return;
                 const on = sid === id;
@@ -9056,6 +9224,19 @@ V:verlassen|Er verlässt um acht das Haus.|Він виходить з дому �
         // ======================= ЩО НОВОГО =======================
         // Новий запис додається при кожному оновленні. course: 'de' / 'en' — лише для одного курсу.
         const CHANGELOG = [
+            { v: '70', date: '05.12.2026', items: [
+                { uk: 'Підсумок карток: «Пройти ще раз», «Продовжити вивчення» (новий набір із наступних 20 слів) і «На головну».', ru: 'Итог карточек: «Пройти ещё раз», «Продолжить изучение» (новый набор из следующих 20 слов) и «На главную».' }
+            ] },
+            { v: '69', date: '05.12.2026', items: [
+                { uk: 'Картки без кнопок: просто свайпайте. Вправо — картка світиться зеленим «✅ Знаю», вліво — червоним «🔁 Ще вчу».', ru: 'Карточки без кнопок: просто свайпайте. Вправо — карточка светится зелёным «✅ Знаю», влево — красным «🔁 Ещё учу».' }
+            ] },
+            { v: '68', date: '05.12.2026', items: [
+                { uk: 'Картки пам\'ятають «Ще вчу» 🔁: такі слова з\'являються першими в наступних наборах карток (навіть після переходу до нових 20 слів), доки ви двічі поспіль не натиснете на них «Знаю».', ru: 'Карточки помнят «Ещё учу» 🔁: такие слова появляются первыми в следующих наборах карточек (даже после перехода к новым 20 словам), пока вы дважды подряд не нажмёте на них «Знаю».' }
+            ] },
+            { v: '67', date: '05.12.2026', items: [
+                { uk: 'Нове: картки 🃏 у «Загальному». Після натискання «Загальне» оберіть «Слова ∞ речення» (гра в пари) або «Картки». На картці слово з артиклем і озвученням, на звороті — переклад і коротке речення. Свайп вправо — «Знаю», вліво — «Ще вчу» (картка повернеться пізніше).', ru: 'Новое: карточки 🃏 в «Общем». После нажатия «Общее» выберите «Слова ∞ предложения» (игра в пары) или «Карточки». На карточке слово с артиклем и озвучкой, на обороте — перевод и короткое предложение. Свайп вправо — «Знаю», влево — «Ещё учу» (карточка вернётся позже).' },
+                { uk: 'Картки — для запам\'ятовування: вони не змінюють статистику й прогрес слів. Перевірити себе можна в грі в пари.', ru: 'Карточки — для запоминания: они не меняют статистику и прогресс слов. Проверить себя можно в игре в пары.' }
+            ] },
             { v: '66', date: '05.12.2026', items: [
                 { uk: 'Довгі слова тепер завжди видно повністю: вони переносяться за правилами мови (Bus-haltestelle), а якщо й так не вміщаються — шрифт у плитці трохи зменшується.', ru: 'Длинные слова теперь всегда видно полностью: они переносятся по правилам языка (Bus-haltestelle), а если и так не помещаются — шрифт в плитке немного уменьшается.' },
                 { uk: 'На екрані «Що вивчаємо?» замість перемикача Deutsch / English — кнопка «Статистика». Курс можна змінити через «← Змінити мову перекладу».', ru: 'На экране «Что изучаем?» вместо переключателя Deutsch / English — кнопка «Статистика». Курс можно сменить через «← Сменить язык перевода».' }
@@ -9287,6 +9468,262 @@ V:verlassen|Er verlässt um acht das Haus.|Він виходить з дому �
             window.addEventListener('resize', () => { clearTimeout(window.__lvFitT); window.__lvFitT = setTimeout(fitLevelScreen, 150); });
             if (tg && tg.onEvent) try { tg.onEvent('viewportChanged', () => setTimeout(fitLevelScreen, 50)); } catch (e) {}
 
+            // ======================= v67: КАРТКИ =======================
+            // Картки — лише для перегляду й запам'ятовування: «Знаю» / «Ще вчу» НЕ впливають на статистику, замки 🔒 і засвоєння слів.
+            const L = (uk, ru) => appState.lang === 'ru' ? ru : uk;
+            function openCoreChoice() {
+                document.getElementById('core-choice-title').textContent = L('Як будемо вчити?', 'Как будем учить?');
+                const carried = Object.keys(appState.cardsLearning || {}).length;
+                document.getElementById('core-choice-desc').textContent = L('20 слів поточної сесії', '20 слов текущей сессии');
+                document.getElementById('cc-cards-d').dataset.carried = carried;
+                document.getElementById('cc-words-t').textContent = L('Слова ∞ речення', 'Слова ∞ предложения');
+                document.getElementById('cc-words-d').textContent = L('Гра в пари — прогрес і статистика', 'Игра в пары — прогресс и статистика');
+                document.getElementById('cc-cards-t').textContent = L('Картки', 'Карточки');
+                document.getElementById('cc-cards-d').textContent = carried
+                    ? L(`Переверни картку й запам'ятай слово · 🔁 ще вчу: ${carried}`, `Переверни карточку и запомни слово · 🔁 ещё учу: ${carried}`)
+                    : L("Переверни картку й запам'ятай слово", 'Переверни карточку и запомни слово');
+                document.getElementById('core-choice-cancel').textContent = L('Скасувати', 'Отмена');
+                openSheet('core-choice-modal');
+            }
+            function startCoreWordsGame() {
+                closeSheet('core-choice-modal');
+                appState.filter = 'all';
+                maybeShowLifehack(showMainGame);
+            }
+            document.getElementById('core-choice-words').addEventListener('click', startCoreWordsGame);
+            document.getElementById('core-choice-cards').addEventListener('click', () => { closeSheet('core-choice-modal'); openCards(); });
+            document.getElementById('core-choice-cancel').addEventListener('click', () => closeSheet('core-choice-modal'));
+            document.getElementById('core-choice-modal').addEventListener('click', e => { if (e.target.id === 'core-choice-modal') closeSheet('core-choice-modal'); });
+
+            const cards = { all: [], queue: [], pos: 0, requeued: new Set(), result: {}, flipped: false, busy: false };
+            const cardTr = w => (appState.lang === 'ru' ? w.ru : w.uk) || w.uk || '';
+            const cardArt = w => (w.pl ? 'die' : (w.art && w.art !== 'Verb' && w.art !== 'Satz' ? w.art : ''));
+            function cardSpeakText(w) { const a = cardArt(w); return (a ? a + ' ' : '') + w.de; }
+            function escHtml(t) { return String(t || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+
+            function cardsLabels() {
+                document.getElementById('cards-title').textContent = L('Картки', 'Карточки');
+                document.getElementById('cards-front-label').textContent = (appState.cardsFront === 'tr')
+                    ? L('Спершу: переклад', 'Сначала: перевод')
+                    : L('Спершу: ', 'Сначала: ') + (IS_EN ? 'English' : 'Deutsch');
+                document.getElementById('cards-shuffle-label').textContent = L('Перемішати', 'Перемешать');
+                document.getElementById('cards-shuffle-btn').classList.toggle('off', appState.cardsShuffle === false);
+                document.getElementById('cards-again-label').textContent = L('Ще вчу', 'Ещё учу');
+                document.getElementById('cards-know-label').textContent = L('Знаю', 'Знаю');
+                document.getElementById('cards-mark-know-l').textContent = L('Знаю', 'Знаю');
+                document.getElementById('cards-mark-again-l').textContent = L('Ще вчу', 'Ещё учу');
+                document.getElementById('cards-sum-title').textContent = L('Набір пройдено!', 'Набор пройден!');
+                document.getElementById('cards-sum-know-l').textContent = L('Знаю', 'Знаю');
+                document.getElementById('cards-sum-again-l').textContent = L('Ще вчу', 'Ещё учу');
+                document.getElementById('cards-repeat-all-label').textContent = L('Пройти ще раз', 'Пройти ещё раз');
+                document.getElementById('cards-continue-label').textContent = L('Продовжити вивчення', 'Продолжить изучение');
+                document.getElementById('cards-home-label').textContent = L('На головну', 'На главную');
+                const back = document.querySelector('#cards-back-btn .nav-back-label'); if (back) back.textContent = L('Назад', 'Назад');
+            }
+
+            // «Ще вчу» запам'ятовується: такі слова з'являються на початку наступних наборів карток,
+            // доки на них двічі поспіль не натиснуть «Знаю». На гру в пари та статистику це не впливає.
+            const CARDS_KNOW_TO_CLEAR = 2;
+            const cardsLearn = () => (appState.cardsLearning = appState.cardsLearning || {});
+            const isCardLearning = id => Object.prototype.hasOwnProperty.call(cardsLearn(), id);
+            function carriedCardWords(plan) {
+                const inPlan = new Set(plan.map(w => w.id));
+                const byId = {};
+                getCoreWords().forEach(w => { byId[w.id] = w; });
+                Object.keys(cardsLearn()).forEach(id => { if (!byId[id]) delete cardsLearn()[id]; }); // слово прибрали з бібліотеки
+                return Object.keys(cardsLearn()).filter(id => !inPlan.has(id)).map(id => byId[id]);
+            }
+            function openCards() {
+                appState.filter = 'all';
+                saveState();
+                const plan = (getOrCreateCorePlan() || []).filter(w => w && w.de);
+                cards.chainIds = new Set(plan.map(w => w.id)); // слова, вже показані в цьому ланцюжку наборів
+                cards.all = [...carriedCardWords(plan), ...plan];
+                cardsLabels();
+                showOverlay('cards-screen');
+                startCardsRound(cards.all);
+                track(['cards_open', { words: cards.all.length }]);
+            }
+            function startCardsRound(words) {
+                // спершу — слова з «Ще вчу», потім решта
+                const order = list => appState.cardsShuffle === false ? list.slice() : shuffleArray(list.slice());
+                cards.queue = [...order(words.filter(w => isCardLearning(w.id))), ...order(words.filter(w => !isCardLearning(w.id)))];
+                cards.pos = 0;
+                cards.requeued = new Set();
+                cards.result = {};
+                document.getElementById('cards-summary').classList.add('hidden');
+                document.getElementById('cards-back-btn').style.visibility = '';
+                ['cards-stage', 'cards-actions', 'cards-hint'].forEach(id => document.getElementById(id).style.display = '');
+                document.querySelector('#cards-screen .cd-opts').style.display = '';
+                renderCard();
+            }
+            function sideHtml(w, side) {
+                const tr = cardTr(w);
+                if (side === 'de') {
+                    const a = cardArt(w);
+                    const len = w.de.length;
+                    const cls = len > 16 ? 'cd-word cd-xlong' : len > 11 ? 'cd-word cd-long' : 'cd-word';
+                    const badge = a ? `<span class="cd-badge art-${a}">${escHtml(a)}</span>` : (w.art === 'Verb' ? '<span class="cd-badge art-verb">Verb</span>' : '');
+                    const tag = isCardLearning(w.id) ? `<span class="cd-learn-tag">🔁 ${L('Ще вчу', 'Ещё учу')}</span>` : '';
+                    return `<span class="cd-side">${IS_EN ? 'English' : 'Deutsch'}</span>${tag}${badge}<div class="${cls}" lang="${IS_EN ? 'en' : 'de'}">${escHtml(w.de)}</div>
+                        <button type="button" class="cd-say" data-say="1" aria-label="🔊">🔊</button>`;
+                }
+                const tag = isCardLearning(w.id) ? `<span class="cd-learn-tag">🔁 ${L('Ще вчу', 'Ещё учу')}</span>` : '';
+                return `<span class="cd-side">${L('Переклад', 'Перевод')}</span>${tag}<div class="cd-tr">${escHtml(tr)}</div>`;
+            }
+            function exampleHtml(w) {
+                const ex = sentenceFor(w.id);
+                if (!ex) return '';
+                return `<div class="cd-ex"><div class="cd-ex-de" lang="${IS_EN ? 'en' : 'de'}">${escHtml(ex.de)}</div><div class="cd-ex-tr">${escHtml(appState.lang === 'ru' ? ex.ru : ex.uk)}</div></div>`;
+            }
+            function renderCard() {
+                const total = cards.queue.length;
+                if (cards.pos >= total) return showCardsSummary();
+                const w = cards.queue[cards.pos];
+                const deFirst = appState.cardsFront !== 'tr';
+                document.getElementById('cards-front').innerHTML = sideHtml(w, deFirst ? 'de' : 'tr');
+                document.getElementById('cards-back').innerHTML = sideHtml(w, deFirst ? 'tr' : 'de') + exampleHtml(w);
+                const card = document.getElementById('cards-card');
+                card.classList.remove('flipped', 'cd-fly', 'cd-return', 'cd-enter');
+                card.style.transform = ''; card.style.opacity = '';
+                card.style.setProperty('--know', 0); card.style.setProperty('--again', 0);
+                void card.offsetWidth; card.classList.add('cd-enter');
+                cards.flipped = false;
+                document.getElementById('cards-count').textContent = `${Math.min(cards.pos + 1, total)} / ${total}`;
+                document.getElementById('cards-progress-bar').style.width = `${Math.round(cards.pos / total * 100)}%`;
+                document.getElementById('cards-hint').textContent = L('Торкнись картки, щоб перевернути', 'Коснись карточки, чтобы перевернуть');
+                if (deFirst) speakGerman(cardSpeakText(w)); // автоозвучення іноземною мовою
+            }
+            function flipCard() {
+                const card = document.getElementById('cards-card');
+                cards.flipped = !cards.flipped;
+                card.classList.toggle('flipped', cards.flipped);
+                const w = cards.queue[cards.pos];
+                if (cards.flipped) {
+                    document.getElementById('cards-hint').textContent = L('Тепер свайпни картку', 'Теперь свайпни карточку');
+                    if (appState.cardsFront === 'tr') speakGerman(cardSpeakText(w));
+                }
+            }
+            function answerCard(know) {
+                if (cards.busy || cards.pos >= cards.queue.length) return;
+                const w = cards.queue[cards.pos];
+                cards.result[w.id] = know ? 'know' : 'again';
+                if (!know) cardsLearn()[w.id] = 0;
+                else if (isCardLearning(w.id)) {
+                    cardsLearn()[w.id] = (cardsLearn()[w.id] || 0) + 1;
+                    if (cardsLearn()[w.id] >= CARDS_KNOW_TO_CLEAR) delete cardsLearn()[w.id];
+                }
+                saveState();
+                // «Ще вчу» — картка повернеться пізніше в цьому ж наборі (один раз за прохід)
+                if (!know && !cards.requeued.has(w.id)) {
+                    cards.requeued.add(w.id);
+                    const at = Math.min(cards.queue.length, cards.pos + 4);
+                    cards.queue.splice(at, 0, w);
+                }
+                const card = document.getElementById('cards-card');
+                const next = () => { cards.busy = false; cards.pos++; renderCard(); };
+                cards.busy = true;
+                if (reducedMotion()) { card.style.setProperty('--know', know ? 1 : 0); card.style.setProperty('--again', know ? 0 : 1); setTimeout(next, 220); return; }
+                card.classList.remove('cd-return', 'cd-enter');
+                card.style.setProperty('--know', know ? 1 : 0); card.style.setProperty('--again', know ? 0 : 1);
+                card.classList.add('cd-fly');
+                card.style.transform = `translateX(${know ? 130 : -130}%) rotate(${know ? 16 : -16}deg)`;
+                card.style.opacity = '0';
+                setTimeout(next, 300);
+            }
+            function showCardsSummary() {
+                const vals = Object.values(cards.result);
+                const know = vals.filter(v => v === 'know').length;
+                const again = vals.filter(v => v === 'again').length;
+                document.getElementById('cards-sum-know').textContent = know;
+                document.getElementById('cards-sum-again').textContent = again;
+                document.getElementById('cards-back-btn').style.visibility = 'hidden';
+                document.getElementById('cards-progress-bar').style.width = '100%';
+                document.getElementById('cards-count').textContent = `${cards.queue.length} / ${cards.queue.length}`;
+                ['cards-stage', 'cards-actions', 'cards-hint'].forEach(id => document.getElementById(id).style.display = 'none');
+                document.querySelector('#cards-screen .cd-opts').style.display = 'none';
+                document.getElementById('cards-summary').classList.remove('hidden');
+                track(['cards_round', { words: vals.length, know, again }]);
+            }
+            function closeCards() { try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {} showLevelScreen(); }
+
+            // Свайпи та дотик
+            (function initCardGestures() {
+                const card = document.getElementById('cards-card');
+                let sx = 0, sy = 0, dx = 0, dragging = false, moved = false, onSay = false;
+                const glow = (k, a) => { card.style.setProperty('--know', k); card.style.setProperty('--again', a); };
+                card.addEventListener('pointerdown', e => {
+                    if (cards.busy) return;
+                    onSay = !!e.target.closest('[data-say]'); // свайп можна почати й з кнопки 🔊
+                    dragging = true; moved = false; sx = e.clientX; sy = e.clientY; dx = 0;
+                    card.classList.remove('cd-return', 'cd-enter');
+                    try { card.setPointerCapture(e.pointerId); } catch (err) {}
+                });
+                card.addEventListener('pointermove', e => {
+                    if (!dragging) return;
+                    dx = e.clientX - sx;
+                    if (!moved && Math.abs(dx) < 8) return;
+                    if (!moved && Math.abs(e.clientY - sy) > Math.abs(dx)) { dragging = false; return; }
+                    moved = true;
+                    card.style.transform = `translateX(${dx}px) rotate(${dx / 18}deg)`;
+                    glow(dx > 0 ? Math.min(1, dx / 90) : 0, dx < 0 ? Math.min(1, -dx / 90) : 0);
+                });
+                const end = () => {
+                    if (!dragging) return;
+                    dragging = false;
+                    if (!moved) {
+                        glow(0, 0);
+                        if (onSay) { const w = cards.queue[cards.pos]; if (w) speakGerman(cardSpeakText(w)); }
+                        else flipCard();
+                        return;
+                    }
+                    if (Math.abs(dx) > 90) { answerCard(dx > 0); return; }
+                    glow(0, 0);
+                    card.classList.add('cd-return'); card.style.transform = '';
+                };
+                card.addEventListener('pointerup', end);
+                card.addEventListener('pointercancel', () => { if (dragging) { dragging = false; moved = true; card.classList.add('cd-return'); card.style.transform = ''; glow(0, 0); } });
+
+            })();
+            window.__wpCards = { cards, answerCard }; // для автотестів
+            // «Продовжити вивчення» — новий набір карток: наступні 20 слів курсу (на гру в пари та статистику не впливає)
+            function continueCards() {
+                const used = new Set(cards.chainIds || []);
+                const texts = new Set();
+                let next = pickNewCoreWords(SESSION_SIZE, used, texts);
+                if (next.length < SESSION_SIZE) {
+                    const introduced = getCoreWords().filter(w => isIntroduced(w.id));
+                    next = next.concat(pickReviewWords(introduced, SESSION_SIZE - next.length, used, texts));
+                }
+                if (!next.length) { // усі слова вже були — починаємо ланцюжок спочатку
+                    cards.chainIds = new Set();
+                    return continueCards();
+                }
+                next.forEach(w => cards.chainIds.add(w.id));
+                cards.all = [...carriedCardWords(next), ...next];
+                startCardsRound(cards.all);
+                track(['cards_continue', { words: next.length }]);
+            }
+            document.getElementById('cards-continue-btn').addEventListener('click', continueCards);
+            document.getElementById('cards-back-btn').addEventListener('click', closeCards);
+            document.getElementById('cards-home-btn').addEventListener('click', closeCards);
+            document.getElementById('cards-repeat-all-btn').addEventListener('click', () => startCardsRound(cards.all));
+            document.getElementById('cards-front-btn').addEventListener('click', () => {
+                appState.cardsFront = appState.cardsFront === 'tr' ? 'de' : 'tr';
+                saveState(); cardsLabels(); renderCard();
+            });
+            document.getElementById('cards-shuffle-btn').addEventListener('click', () => {
+                appState.cardsShuffle = appState.cardsShuffle === false;
+                saveState(); cardsLabels(); startCardsRound(cards.all);
+            });
+            document.addEventListener('keydown', e => {
+                const scr = document.getElementById('cards-screen');
+                if (scr.classList.contains('hidden') || !document.getElementById('cards-summary').classList.contains('hidden')) return;
+                if (e.key === 'ArrowRight') answerCard(true);
+                else if (e.key === 'ArrowLeft') answerCard(false);
+                else if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); flipCard(); }
+            });
+
             function showMainGame() {
                 applyTranslations();
                 gameWasShown = true;
@@ -9372,7 +9809,9 @@ V:verlassen|Er verlässt um acht das Haus.|Він виходить з дому �
                     saveState();
                     updateArticleLegend();
                     updateFilterBadge();
-                    // перед сесією «Загальне» — лайфхак (крім «Найскладніших слів»)
+                    // v67: «Загальне» — спершу вибір: «Слова ∞ речення» або «Картки»
+                    if (appState.filter === 'all' && !(appState.corePlan && appState.corePlan.hard) && !window.__wpSkipCoreChoice) { openCoreChoice(); return; }
+                    window.__wpSkipCoreChoice = false;
                     if (appState.filter === 'all' && !(appState.corePlan && appState.corePlan.hard)) maybeShowLifehack(showMainGame);
                     else showMainGame();
                 });
@@ -9465,6 +9904,8 @@ V:verlassen|Er verlässt um acht das Haus.|Він виходить з дому �
                 if (isOpen('hacks-list-modal')) return setNativeBack(() => closeSheet('hacks-list-modal'));
                 if (isOpen('hack-modal')) return setNativeBack(() => closeLifehack(false));
                 if (isOpen('stage-modal') || isOpen('win-modal') || isOpen('course-modal')) return setNativeBack(null);
+                if (isOpen('core-choice-modal')) return setNativeBack(() => closeSheet('core-choice-modal'));
+                if (isOpen('cards-screen')) return setNativeBack(closeCards);
                 if (isOpen('test-run-screen')) return setNativeBack(closeTestRun);
                 if (isOpen('tests-screen')) return setNativeBack(showLevelScreen);
                 if (isOpen('sections-screen')) return setNativeBack(showLevelScreen);
@@ -9476,7 +9917,7 @@ V:verlassen|Er verlässt um acht das Haus.|Він виходить з дому �
             if (tgBack) {
                 const mo = new MutationObserver(refreshBack);
                 ['language-welcome-screen', 'course-welcome-screen', 'level-welcome-screen', 'sections-screen', 'tests-screen', 'test-run-screen', 'app-main-container',
-                 'whatsnew-modal', 'menu-modal', 'skip-modal', 'stats-modal', 'stage-modal', 'win-modal', 'course-modal', 'hack-modal', 'hacks-list-modal'].forEach(id => {
+                 'whatsnew-modal', 'menu-modal', 'skip-modal', 'stats-modal', 'core-choice-modal', 'cards-screen', 'stage-modal', 'win-modal', 'course-modal', 'hack-modal', 'hacks-list-modal'].forEach(id => {
                     const el = document.getElementById(id);
                     if (el) mo.observe(el, { attributes: true, attributeFilter: ['class'] });
                 });
