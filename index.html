@@ -1525,7 +1525,7 @@ EN_DATA.sectionMeta = {
         // ======================= КУРС: німецька або англійська =======================
         // Курс зберігається окремо; у кожного курсу свій прогрес. Перемикання — перезавантаження сторінки.
         // Версія застосунку: збільшувати при кожному оновленні й так само міняти ?v= в адресі Mini App у BotFather
-        const APP_VERSION = '72';
+        const APP_VERSION = '73';
         const APP_BUILD_DATE = '04.12.2026';
         const COURSE = (() => { try { return localStorage.getItem('wortpaar_course') === 'en' ? 'en' : 'de'; } catch (e) { return 'de'; } })();
         const IS_EN = COURSE === 'en';
@@ -9224,6 +9224,9 @@ V:verlassen|Er verlässt um acht das Haus.|Він виходить з дому �
         // ======================= ЩО НОВОГО =======================
         // Новий запис додається при кожному оновленні. course: 'de' / 'en' — лише для одного курсу.
         const CHANGELOG = [
+            { v: '73', date: '06.12.2026', items: [
+                { uk: 'Картки: у наборі завжди 20 карток. «Ще вчу» більше не додає картку в поточний набір — слово переходить у наступний набір карток.', ru: 'Карточки: в наборе всегда 20 карточек. «Ещё учу» больше не добавляет карточку в текущий набор — слово переходит в следующий набор карточек.' }
+            ] },
             { v: '72', date: '06.12.2026', items: [
                 { uk: 'Картки йдуть від простих слів до складніших: спершу короткі базові слова, далі довші, складені, з умлаутами та ті, в яких ви помилялися. «Продовжити вивчення» бере наступні найпростіші слова. Перемішати можна кнопкою 📈/🔀.', ru: 'Карточки идут от простых слов к более сложным: сначала короткие базовые слова, затем длиннее, составные, с умлаутами и те, в которых вы ошибались. «Продолжить изучение» берёт следующие самые простые слова. Перемешать можно кнопкой 📈/🔀.' }
             ] },
@@ -9540,12 +9543,20 @@ V:verlassen|Er verlässt um acht das Haus.|Він виходить з дому �
                 Object.keys(cardsLearn()).forEach(id => { if (!byId[id]) delete cardsLearn()[id]; }); // слово прибрали з бібліотеки
                 return Object.keys(cardsLearn()).filter(id => !inPlan.has(id)).map(id => byId[id]);
             }
+            // Набір завжди рівно 20 карток: спершу слова з «Ще вчу» (до 10), решта — нові слова
+            const CARDS_CARRY_MAX = 10;
+            function composeCardSet(fresh) {
+                const carried = byDifficulty(carriedCardWords([])).slice(0, CARDS_CARRY_MAX);
+                const ids = new Set(carried.map(w => w.id));
+                const rest = fresh.filter(w => !ids.has(w.id)).slice(0, Math.max(0, SESSION_SIZE - carried.length));
+                return [...carried, ...rest];
+            }
             function openCards() {
                 appState.filter = 'all';
                 saveState();
                 const plan = (getOrCreateCorePlan() || []).filter(w => w && w.de);
                 cards.chainIds = new Set(plan.map(w => w.id)); // слова, вже показані в цьому ланцюжку наборів
-                cards.all = [...carriedCardWords(plan), ...plan];
+                cards.all = composeCardSet(plan);
                 cardsLabels();
                 showOverlay('cards-screen');
                 startCardsRound(cards.all);
@@ -9641,12 +9652,7 @@ V:verlassen|Er verlässt um acht das Haus.|Він виходить з дому �
                     if (cardsLearn()[w.id] >= CARDS_KNOW_TO_CLEAR) delete cardsLearn()[w.id];
                 }
                 saveState();
-                // «Ще вчу» — картка повернеться пізніше в цьому ж наборі (один раз за прохід)
-                if (!know && !cards.requeued.has(w.id)) {
-                    cards.requeued.add(w.id);
-                    const at = Math.min(cards.queue.length, cards.pos + 4);
-                    cards.queue.splice(at, 0, w);
-                }
+                // v73: «Ще вчу» не повертається в цьому наборі — слово переходить у наступний набір карток
                 const card = document.getElementById('cards-card');
                 const next = () => { cards.busy = false; cards.pos++; renderCard(); };
                 cards.busy = true;
@@ -9733,7 +9739,7 @@ V:verlassen|Er verlässt um acht das Haus.|Він виходить з дому �
                     return continueCards();
                 }
                 next.forEach(w => cards.chainIds.add(w.id));
-                cards.all = [...carriedCardWords(next), ...next];
+                cards.all = composeCardSet(next);
                 startCardsRound(cards.all);
                 track(['cards_continue', { words: next.length }]);
             }
