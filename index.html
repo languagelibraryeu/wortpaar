@@ -1545,7 +1545,7 @@ EN_DATA.sectionMeta = {
         // ======================= КУРС: німецька або англійська =======================
         // Курс зберігається окремо; у кожного курсу свій прогрес. Перемикання — перезавантаження сторінки.
         // Версія застосунку: збільшувати при кожному оновленні й так само міняти ?v= в адресі Mini App у BotFather
-        const APP_VERSION = '75';
+        const APP_VERSION = '79';
         const APP_BUILD_DATE = '04.12.2026';
         const COURSE = (() => { try { return localStorage.getItem('wortpaar_course') === 'en' ? 'en' : 'de'; } catch (e) { return 'de'; } })();
         const IS_EN = COURSE === 'en';
@@ -2218,6 +2218,69 @@ N;der;Opa;дідусь;дедушка
 V;;antworten;відповідати;отвечать
 V;;sagen;казати;сказать
 O;;billig;дешевий;дешевый
+N;der;Punkt;крапка, пункт;точка, пункт
+N;die;Sachbearbeiterin;співробітниця відомства;сотрудница ведомства
+N;die;Studentin;студентка;студентка
+O;;Österreich;Австрія;Австрия
+N;die;Schweiz;Швейцарія;Швейцария
+N;der;Österreicher;австрієць;австриец
+N;der;Schweizer;швейцарець;швейцарец
+N;das;Blatt;аркуш (паперу);лист (бумаги)
+N;die;Liste;список;список
+O;;Russisch;російська (мова);русский (язык)
+P;;Glück haben;пощастити;повезти
+N;die;Tastatur;клавіатура;клавиатура
+O;;morgens;вранці;утром
+O;;vormittags;до обіду;до полудня
+O;;nachmittags;після обіду;после полудня
+N;der;Kassierer;касир;кассир
+N;die;Arzthelferin;помічниця лікаря;помощница врача
+N;die;Ziffer;цифра;цифра
+N;das;Komma;кома;запятая
+O;;belegt;з начинкою (про булочку);с начинкой (о булочке)
+N;die;Wohngemeinschaft;спільна квартира (WG);квартира на несколько жильцов (WG)
+N;die;Vermieterin;орендодавиця;арендодательница
+N;das;Rad;колесо, велосипед;колесо, велосипед
+N;das;Frühjahr;весна;весна
+N;die;Garderobe;вішалка, гардероб;вешалка, гардероб
+N;der;Geschmack;смак;вкус
+N;das;Gold;золото;золото
+N;die;Möglichkeit;можливість;возможность
+N;der;Mülleimer;відро для сміття;мусорное ведро
+N;die;Region;регіон;регион
+N;der;Wagen;машина, візок;машина, повозка
+N;der;Wasserhahn;водопровідний кран;водопроводный кран
+O;;frisch;свіжий;свежий
+N;der;Blumenkohl;цвітна капуста;цветная капуста
+N;der;Fahrstuhl;ліфт;лифт
+P;;ich hätte gern;мені, будь ласка;мне, пожалуйста
+N;die;Paprika;солодкий перець;сладкий перец
+N;das;Produkt;продукт, товар;продукт, товар
+N;der;Speck;сало, бекон;сало, бекон
+N;die;Tüte;пакет;пакет
+P;;was für ein;що за, який;что за, какой
+O;;lange;довго;долго
+O;;doch;так (заперечуючи «ні»);да (возражая на «нет»)
+V;;nennen;називати;называть
+N;die;Pommes frites;картопля фрі;картофель фри
+O;;bitter;гіркий;горький
+O;;vegetarisch;вегетаріанський;вегетарианский
+O;;sondern;а (після «не»);а (после «не»)
+O;;klar;ясно, звісно;ясно, конечно
+N;der;Glühwein;глінтвейн;глинтвейн
+N;der;Schnaps;шнапс;шнапс
+N;das;Huhn;курка;курица
+N;das;Menü;комплексний обід;комплексный обед
+N;der;Orangensaft;апельсиновий сік;апельсиновый сок
+O;;Spanisch;іспанська (мова);испанский (язык)
+N;die;Gleitzeit;гнучкий графік;гибкий график
+P;;ich muss los;мені пора;мне пора
+N;die;Mahlzeit;прийом їжі;приём пищи
+N;die;Schrift;шрифт, почерк;шрифт, почерк
+N;die;Hausordnung;правила будинку;правила дома
+N;die;Nachbarin;сусідка;соседка
+N;die;Mülltonne;сміттєвий бак;мусорный бак
+N;die;Biotonne;бак для біовідходів;бак для биоотходов
 O;;warm;теплий;теплый
 O;;kalt;холодний;холодный
 O;;viel;багато;много
@@ -2628,6 +2691,237 @@ N;der;Koffer;валіза;чемодан
 N;das;Gepäck;багаж;багаж
 N;der;Zoll;митниця;таможня
 N;der;Urlaub;відпустка;отпуск
+V;;einpacken;пакувати;упаковывать
+V;;auspacken;розпаковувати;распаковывать
+N;die;Kette;ланцюжок;цепочка
+N;der;Ring;каблучка;кольцо
+N;das;Parfüm;парфуми;духи
+N;die;Rose;троянда;роза
+N;die;Pflanze;рослина;растение
+N;die;Süßigkeiten;солодощі;сладости
+N;die;Kosmetik;косметика;косметика
+N;die;Creme;крем;крем
+N;der;Vorschlag;пропозиція;предложение
+N;die;Überraschung;сюрприз;сюрприз
+N;das;Paket;посилка;посылка
+N;der;Flohmarkt;блошиний ринок;блошиный рынок
+N;die;Sache;річ, справа;вещь, дело
+N;der;Fan;фанат;фанат
+N;der;Krimi;детектив;детектив
+O;;bunt;барвистий;пёстрый
+O;;praktisch;практичний;практичный
+O;;nützlich;корисний;полезный
+O;;preiswert;недорогий;недорогой
+O;;witzig;дотепний;остроумный
+O;;egal;байдуже;всё равно
+N;die;Gepäckaufbewahrung;камера схову;камера хранения
+N;der;Strauß;букет;букет
+N;der;Cousin;двоюрідний брат;двоюродный брат
+N;die;Cousine;двоюрідна сестра;двоюродная сестра
+N;der;Ehepartner;чоловік (подружжя);супруг
+N;das;Paar;пара;пара
+N;der;Rentner;пенсіонер;пенсионер
+N;die;Rentnerin;пенсіонерка;пенсионерка
+N;die;Schülerin;школярка;школьница
+N;die;Person;особа, людина;человек, лицо
+N;das;Gesicht;обличчя;лицо
+O;;dünn;худий, тонкий;худой, тонкий
+O;;komisch;дивний;странный
+O;;intelligent;розумний;умный
+O;;streng;суворий;строгий
+O;;froh;радісний;радостный
+O;;berühmt;відомий;знаменитый
+N;der;Babysitter;няня;няня
+O;;hübsch;гарненький;миловидный
+O;;irgendwann;колись;когда-нибудь
+O;;irgendwo;десь;где-то
+O;;irgendwer;хтось;кто-то
+V;;verreisen;їхати в подорож;уезжать в поездку
+V;;packen;пакувати речі;собирать вещи
+N;die;Unterkunft;житло (в подорожі);жильё (в поездке)
+N;das;Zelt;намет;палатка
+N;die;Landschaft;краєвид;пейзаж
+N;das;Schloss;замок, палац;замок, дворец
+N;der;Rundgang;обхід, екскурсія;обход, экскурсия
+O;;sonnig;сонячний;солнечный
+O;;bewölkt;хмарний;облачный
+O;;windig;вітряний;ветреный
+O;;nass;мокрий;мокрый
+N;der;Spaziergang;прогулянка;прогулка
+V;;reiten;їздити верхи;ездить верхом
+N;der;Unfall;аварія, нещасний випадок;авария, несчастный случай
+N;die;Geldbörse;гаманець;кошелёк
+N;das;Fundbüro;бюро знахідок;бюро находок
+O;;spannend;захопливий;увлекательный
+O;;aufregend;хвилюючий;волнующий
+O;;schrecklich;жахливий;ужасный
+O;;zuerst;спочатку;сначала
+O;;zuletzt;наостанок;напоследок
+N;die;Aprikose;абрикос;абрикос
+N;die;Altstadt;старе місто;старый город
+V;;einschlafen;засинати;засыпать
+V;;filmen;знімати відео;снимать видео
+V;;reservieren;бронювати;бронировать
+N;die;Brücke;міст;мост
+N;die;Baustelle;будівництво, ремонт дороги;стройка, ремонт дороги
+N;der;Verkehr;рух транспорту;движение транспорта
+N;das;Verkehrsmittel;вид транспорту;вид транспорта
+N;das;Einkaufszentrum;торговий центр;торговый центр
+N;der;Sportplatz;спортмайданчик;спортплощадка
+N;die;Reinigung;хімчистка;химчистка
+O;;drüben;на тому боці;на той стороне
+O;;überall;скрізь;везде
+O;;nirgends;ніде;нигде
+O;;vorne;попереду;впереди
+N;die;Nähe;близькість, поруч;близость, рядом
+O;;direkt;прямо, безпосередньо;прямо, напрямую
+N;die;Sprechstunde;прийомні години;приёмные часы
+V;;vereinbaren;домовлятися;договариваться
+V;;verschieben;переносити;переносить
+P;;unterwegs sein;бути в дорозі;быть в пути
+O;;vorbei;повз, минуло;мимо, позади
+N;die;Ermäßigung;знижка, пільга;скидка, льгота
+N;die;Linie;лінія, маршрут;линия, маршрут
+N;die;Fahrt;поїздка;поездка
+N;der;Umzug;переїзд;переезд
+V;;einziehen;в'їжджати;въезжать
+V;;ausziehen;виїжджати;съезжать
+N;das;Stockwerk;поверх;этаж
+N;die;Wand;стіна;стена
+N;der;Boden;підлога;пол
+N;die;Kiste;ящик;ящик
+N;das;Poster;постер;постер
+N;das;Handtuch;рушник;полотенце
+V;;setzen;садити, ставити;сажать, ставить
+V;;stecken;вставляти, бути всередині;вставлять, находиться внутри
+V;;renovieren;робити ремонт;делать ремонт
+O;;drinnen;всередині;внутри
+O;;nebenan;по сусідству;по соседству
+O;;leer;порожній;пустой
+O;;voll;повний;полный
+O;;eng;тісний, вузький;тесный, узкий
+O;;bequem;зручний;удобный
+O;;schmutzig;брудний;грязный
+N;der;Müll;сміття;мусор
+O;;dorthin;туди;туда
+O;;hierher;сюди;сюда
+N;der;Karton;картонна коробка;картонная коробка
+V;;landen;приземлятися;приземляться
+V;;sich ärgern;злитися;злиться
+V;;sich bedanken;дякувати;благодарить
+V;;sich beeilen;поспішати;спешить
+V;;sich entschuldigen;вибачатися;извиняться
+V;;sich setzen;сідати;садиться
+V;;sich unterhalten;розмовляти;разговаривать
+V;;sich verletzen;поранитися;пораниться
+V;;sich verlieben;закохатися;влюбиться
+V;;sich ändern;змінюватися;меняться
+V;;wecken;будити;будить
+N;die;Seife;мило;мыло
+O;;furchtbar;жахливий;ужасный
+O;;sauer;кислий, злий;кислый, злой
+O;;stressig;напружений;напряжённый
+P;;fertig sein;бути готовим;быть готовым
+P;;verabredet sein;мати домовлену зустріч;иметь договорённость о встрече
+N;der;Föhn;фен;фен
+N;der;Lippenstift;губна помада;губная помада
+P;;erkältet sein;бути застудженим;быть простуженным
+N;die;Grippe;грип;грипп
+V;;husten;кашляти;кашлять
+N;der;Schmerz;біль;боль
+N;das;Mittel;засіб;средство
+V;;untersuchen;обстежувати;обследовать
+N;die;Gesundheit;здоров'я;здоровье
+O;;schlimm;поганий, тяжкий;плохой, тяжёлый
+V;;braten;смажити;жарить
+N;die;Nudel;локшина, макарони;лапша, макароны
+N;das;Gericht;страва;блюдо
+N;die;Portion;порція;порция
+O;;scharf;гострий;острый
+V;;lassen;залишати, дозволяти;оставлять, позволять
+O;;unbedingt;обов'язково;обязательно
+O;;krankgeschrieben;на лікарняному;на больничном
+V;;schauen;дивитися;смотреть
+V;;zurückrufen;передзвонювати;перезванивать
+O;;ob;чи;ли
+V;;sich bewerben;подавати заявку (на роботу);подавать заявку (на работу)
+N;die;Kenntnisse;знання;знания
+N;das;Gehalt;зарплата;зарплата
+N;der;Vertrag;договір;договор
+N;das;Fach;предмет (шкільний);предмет (школьный)
+N;die;Note;оцінка;оценка
+N;das;Team;команда;команда
+N;das;Projekt;проєкт;проект
+N;die;Mitarbeiterin;співробітниця;сотрудница
+N;das;Interview;інтерв'ю;интервью
+O;;schriftlich;письмово;письменно
+V;;begründen;обґрунтовувати;обосновывать
+N;der;Kontakt;контакт;контакт
+V;;organisieren;організовувати;организовывать
+V;;schaffen;впоратися;справиться
+V;;klappen;вдаватися;получаться
+N;die;Situation;ситуація;ситуация
+P;;recht haben;мати рацію;быть правым
+O;;wahrscheinlich;мабуть, імовірно;вероятно
+O;;eigentlich;взагалі-то;вообще-то
+O;;schwierig;складний;трудный
+V;;sich informieren;дізнаватися, інформуватися;узнавать, информироваться
+V;;bestehen;скласти (іспит);сдать (экзамен)
+N;das;Interesse;інтерес;интерес
+N;das;Abitur;атестат (випускні іспити);аттестат (выпускные экзамены)
+N;die;Wissenschaft;наука;наука
+N;der;Arbeitgeber;роботодавець;работодатель
+N;der;Arbeitnehmer;працівник (за наймом);работник (по найму)
+N;der;Azubi;учень на профнавчанні;ученик на профобучении
+N;der;Buchhalter;бухгалтер;бухгалтер
+O;;darum;тому;поэтому
+N;die;Informatik;інформатика;информатика
+N;die;Stellenanzeige;оголошення про вакансію;объявление о вакансии
+N;die;Mode;мода;мода
+N;die;Qualität;якість;качество
+V;;beraten;консультувати;консультировать
+V;;umtauschen;обміняти (товар);обменять (товар)
+V;;wählen;обирати;выбирать
+O;;weich;м'який;мягкий
+O;;stark;сильний, міцний;сильный, крепкий
+O;;sportlich;спортивний;спортивный
+O;;echt;справжній;настоящий
+O;;rund;круглий;круглый
+N;die;Kundin;покупниця;покупательница
+N;die;Wäsche;білизна, прання;бельё, стирка
+N;der;Schirm;парасолька;зонт
+O;;aktiv;активний;активный
+O;;schwach;слабкий;слабый
+O;;toll;класний;классный
+O;;beige;бежевий;бежевый
+O;;lila;бузковий;сиреневый
+O;;rosa;рожевий;розовый
+O;;prima;чудово;отлично
+N;der;Bekannte;знайомий;знакомый
+P;;nichts Besonderes;нічого особливого;ничего особенного
+N;das;Kostüm;жіночий костюм;женский костюм
+O;;solcher;такий;такой
+O;;anders;інакше;иначе
+O;;sogar;навіть;даже
+N;das;Gegenteil;протилежність;противоположность
+O;;typisch;типовий;типичный
+O;;eigen;власний;собственный
+V;;teilen;ділити;делить
+O;;modern;сучасний;современный
+N;die;Kultur;культура;культура
+O;;beliebt;популярний;популярный
+O;;trocken;сухий;сухой
+O;;neblig;туманний;туманный
+O;;außerhalb;за межами;за пределами
+N;der;Ski;лижа;лыжа
+O;;ganz;зовсім, цілий;совсем, целый
+O;;wenigstens;принаймні;по крайней мере
+O;;super;супер;супер
+O;;fantastisch;фантастичний;фантастический
+O;;hart;твердий, жорсткий;твёрдый, жёсткий
+O;;doppelt;подвійний;двойной
+N;die;Freude;радість;радость
+O;;genauso;так само;так же
 N;der;Ausflug;екскурсія, прогулянка;экскурсия, прогулка
 V;;sitzen;сидіти;сидеть
 V;;glauben;вірити, вважати;верить, полагать
@@ -5178,7 +5472,37 @@ V:verlassen|Er verlässt um acht das Haus.|Він виходить з дому �
             { uk: { t: "er → ihn → ihm", x: "Займенники змінюються як артиклі: der → den → dem, так і er → {ihn} → {ihm}; die → die → der, так і sie → sie → {ihr}.", ex: "Я бачу його і допомагаю йому." }, ru: { t: "er → ihn → ihm", x: "Местоимения меняются как артикли: der → den → dem, так и er → {ihn} → {ihm}; die → die → der, так и sie → sie → {ihr}.", ex: "Я вижу его и помогаю ему." }, de: "Ich sehe ihn und helfe ihm." },
             { uk: { t: "ihnen / Ihnen: Dativ з -n", x: "У Dativ множини завжди є -n: {ihnen} (їм), {Ihnen} (Вам).", ex: "Дякую Вам." }, ru: { t: "ihnen / Ihnen: Dativ с -n", x: "В Dativ множественного числа всегда есть -n: {ihnen} (им), {Ihnen} (Вам).", ex: "Спасибо Вам." }, de: "Ich danke Ihnen." },
             { uk: { t: "Genitiv: чий?", x: "Genitiv відповідає на «чий? кого? чого?». der і das → {des} + -s: das Auto {des Mannes}. die і множина → {der}: die Tasche {der Frau}.", ex: "Це машина мого тата." }, ru: { t: "Genitiv: чей?", x: "Genitiv отвечает на «чей? кого? чего?». der и das → {des} + -s: das Auto {des Mannes}. die и множественное → {der}: die Tasche {der Frau}.", ex: "Это машина моего папы." }, de: "Das ist das Auto meines Vaters." },
-            { uk: { t: "Genitiv у розмові", x: "Після wegen, während, trotz, statt — Genitiv. А «чий?» у розмові часто кажуть через von + Dativ: das Auto meines Vaters = das Auto von meinem Vater.", ex: "Через дощ ми залишаємося вдома." }, ru: { t: "Genitiv в разговоре", x: "После wegen, während, trotz, statt — Genitiv. А «чей?» в разговоре часто говорят через von + Dativ: das Auto meines Vaters = das Auto von meinem Vater.", ex: "Из-за дождя мы остаёмся дома." }, de: "Wegen des Regens bleiben wir zu Hause." }
+            { uk: { t: "Genitiv у розмові", x: "Після wegen, während, trotz, statt — Genitiv. А «чий?» у розмові часто кажуть через von + Dativ: das Auto meines Vaters = das Auto von meinem Vater.", ex: "Через дощ ми залишаємося вдома." }, ru: { t: "Genitiv в разговоре", x: "После wegen, während, trotz, statt — Genitiv. А «чей?» в разговоре часто говорят через von + Dativ: das Auto meines Vaters = das Auto von meinem Vater.", ex: "Из-за дождя мы остаёмся дома." }, de: "Wegen des Regens bleiben wir zu Hause." },
+            { uk: { t: "sich — «себе»", x: "Зворотне дієслово має {sich}, а він змінюється з особою: {ich freue mich}, {du freust dich}, {er freut sich}.", ex: "Я радію." }, ru: { t: "sich — «себя»", x: "Возвратный глагол имеет {sich}, и он меняется по лицам: {ich freue mich}, {du freust dich}, {er freut sich}.", ex: "Я радуюсь." }, de: "Ich freue mich." },
+            { uk: { t: "-ся ≠ завжди sich", x: "Не кожне «-ся» = {sich}: «вчитися» — {lernen}, «сміятися» — {lachen}. А «відпочивати» — навпаки {sich ausruhen}.", ex: "Я відпочиваю." }, ru: { t: "-ся ≠ всегда sich", x: "Не каждое «-ся» = {sich}: «учиться» — {lernen}, «смеяться» — {lachen}. А «отдыхать» — наоборот {sich ausruhen}.", ex: "Я отдыхаю." }, de: "Ich ruhe mich aus." },
+            { uk: { t: "stellen чи stehen", x: "{stellen} — ставлю (куди? → Akk.), {stehen} — стоїть (де? → Dat.). Так само {legen}/{liegen}, {hängen}.", ex: "Я ставлю вазу на стіл. Ваза стоїть на столі." }, ru: { t: "stellen или stehen", x: "{stellen} — ставлю (куда? → Akk.), {stehen} — стоит (где? → Dat.). Так же {legen}/{liegen}, {hängen}.", ex: "Я ставлю вазу на стол. Ваза стоит на столе." }, de: "Ich stelle die Vase auf den Tisch. Die Vase steht auf dem Tisch." },
+            { uk: { t: "gern → lieber → am liebsten", x: "Подобається: {gern} — {lieber} (більше) — {am liebsten} (найбільше).", ex: "Я люблю чай, каву ще більше, а найбільше — какао." }, ru: { t: "gern → lieber → am liebsten", x: "Нравится: {gern} — {lieber} (больше) — {am liebsten} (больше всего).", ex: "Я люблю чай, кофе ещё больше, а больше всего — какао." }, de: "Ich trinke gern Tee, lieber Kaffee und am liebsten Kakao." },
+            { uk: { t: "Порівняння: -er als", x: "Порівняння: прикметник + {-er} + {als}: {klein → kleiner als}. Часто з умлаутом: {alt → älter}.", ex: "Мій брат старший за мене." }, ru: { t: "Сравнение: -er als", x: "Сравнение: прилагательное + {-er} + {als}: {klein → kleiner als}. Часто с умлаутом: {alt → älter}.", ex: "Мой брат старше меня." }, de: "Mein Bruder ist älter als ich." },
+            { uk: { t: "Найвищий ступінь: am -sten", x: "Найбільше: {am} + прикметник + {-sten}: {am schnellsten}. Винятки: {gut → besser → am besten}, {viel → mehr → am meisten}.", ex: "Цей поїзд найшвидший." }, ru: { t: "Превосходная: am -sten", x: "Больше всего: {am} + прилагательное + {-sten}: {am schnellsten}. Исключения: {gut → besser → am besten}, {viel → mehr → am meisten}.", ex: "Этот поезд самый быстрый." }, de: "Dieser Zug ist am schnellsten." },
+            { uk: { t: "Прикметник після der", x: "Після {der/die/das} прикметник отримує {-e}, а в Akk. чоловічого роду, Dativ і множині — {-en}.", ex: "Червона сукня гарна." }, ru: { t: "Прилагательное после der", x: "После {der/die/das} прилагательное получает {-e}, а в Akk. мужского рода, Dativ и множественном — {-en}.", ex: "Красное платье красивое." }, de: "Das rote Kleid ist schön." },
+            { uk: { t: "Прикметник після ein", x: "Після {ein} прикметник «показує» рід: {ein großer Tisch}, {ein kleines Kind}, {eine neue Lampe}.", ex: "У мене є великий стіл." }, ru: { t: "Прилагательное после ein", x: "После {ein} прилагательное «показывает» род: {ein großer Tisch}, {ein kleines Kind}, {eine neue Lampe}.", ex: "У меня есть большой стол." }, de: "Ich habe einen großen Tisch." },
+            { uk: { t: "dass, ob, wenn — дієслово в кінець", x: "Як і після {weil}: після {dass}, {ob}, {wenn} дієслово йде в самий кінець.", ex: "Я не знаю, чи він прийде." }, ru: { t: "dass, ob, wenn — глагол в конец", x: "Как и после {weil}: после {dass}, {ob}, {wenn} глагол уходит в самый конец.", ex: "Я не знаю, придёт ли он." }, de: "Ich weiß nicht, ob er kommt." },
+            { uk: { t: "ob = «чи» в середині речення", x: "«Чи» в непрямому питанні — {ob}, не {wenn}. {wenn} — це «якщо / коли».", ex: "Запитай, чи є місце." }, ru: { t: "ob = «ли» в косвенном вопросе", x: "«Ли» в косвенном вопросе — {ob}, не {wenn}. {wenn} — это «если / когда».", ex: "Спроси, есть ли место." }, de: "Frag, ob noch ein Platz frei ist." },
+            { uk: { t: "aber чи sondern", x: "Після заперечення «не …, а …» — {sondern}. {aber} — просто «але».", ex: "Це не чай, а кава." }, ru: { t: "aber или sondern", x: "После отрицания «не …, а …» — {sondern}. {aber} — просто «но».", ex: "Это не чай, а кофе." }, de: "Das ist nicht Tee, sondern Kaffee." },
+            { uk: { t: "doch — «ні, так!»", x: "На заперечне питання відповідай {doch}, якщо не згоден: «Ти не прийдеш?» — {Doch!} (прийду).", ex: "Ти не голодний? — Та ні, голодний!" }, ru: { t: "doch — «нет, да!»", x: "На отрицательный вопрос отвечай {doch}, если не согласен: «Ты не придёшь?» — {Doch!} (приду).", ex: "Ты не голоден? — Да нет, голоден!" }, de: "Hast du keinen Hunger? — Doch!" },
+            { uk: { t: "dieser та welcher", x: "{dieser} (цей) і {welcher} (який?) мають закінчення як {der}: {dieser Mann}, {diese Frau}, {dieses Kind}.", ex: "Яку сукню ти береш? Цю." }, ru: { t: "dieser и welcher", x: "{dieser} (этот) и {welcher} (какой?) имеют окончания как {der}: {dieser Mann}, {diese Frau}, {dieses Kind}.", ex: "Какое платье ты берёшь? Это." }, de: "Welches Kleid nimmst du? Dieses." },
+            { uk: { t: "halb drei = 2:30", x: "{halb} показує половину до наступної години: {halb drei} — це 2:30, а не 3:30.", ex: "Зустрічаємося о пів на третю." }, ru: { t: "halb drei = 2:30", x: "{halb} показывает половину до следующего часа: {halb drei} — это 2:30, а не 3:30.", ex: "Встречаемся в полтретьего." }, de: "Wir treffen uns um halb drei." },
+            { uk: { t: "Хибний друг: der Dom", x: "{der Dom} — це собор, а не дім. Дім — {das Haus}.", ex: "Собор дуже старий." }, ru: { t: "Ложный друг: der Dom", x: "{der Dom} — это собор, а не дом. Дом — {das Haus}.", ex: "Собор очень старый." }, de: "Der Dom ist sehr alt." },
+            { uk: { t: "Хибний друг: die Familie", x: "{die Familie} — сім’я. Прізвище — {der Familienname} або {der Nachname}.", ex: "Моя сім’я велика." }, ru: { t: "Ложный друг: die Familie", x: "{die Familie} — семья. Фамилия — {der Familienname} или {der Nachname}.", ex: "Моя семья большая." }, de: "Meine Familie ist groß." },
+            { uk: { t: "Хибний друг: der Keks", x: "{der Keks} — печиво, а не кекс. Кекс — {der Kuchen}.", ex: "Хочеш печиво?" }, ru: { t: "Ложный друг: der Keks", x: "{der Keks} — печенье, а не кекс. Кекс — {der Kuchen}.", ex: "Хочешь печенье?" }, de: "Möchtest du einen Keks?" },
+            { uk: { t: "Хибний друг: das Klavier", x: "{das Klavier} — піаніно. Клавіатура — {die Tastatur}.", ex: "Вона грає на піаніно." }, ru: { t: "Ложный друг: das Klavier", x: "{das Klavier} — пианино. Клавиатура — {die Tastatur}.", ex: "Она играет на пианино." }, de: "Sie spielt Klavier." },
+            { uk: { t: "Хибний друг: die Marmelade", x: "{die Marmelade} — варення, джем. Мармелад-цукерки — {das Fruchtgummi}.", ex: "Хліб із варенням." }, ru: { t: "Ложный друг: die Marmelade", x: "{die Marmelade} — варенье, джем. Мармелад-конфеты — {das Fruchtgummi}.", ex: "Хлеб с вареньем." }, de: "Brot mit Marmelade." },
+            { uk: { t: "Хибний друг: das Menü", x: "{das Menü} — комплексний обід. Меню (список страв) — {die Speisekarte}.", ex: "Можна меню, будь ласка?" }, ru: { t: "Ложный друг: das Menü", x: "{das Menü} — комплексный обед. Меню (список блюд) — {die Speisekarte}.", ex: "Можно меню, пожалуйста?" }, de: "Die Speisekarte, bitte!" },
+            { uk: { t: "Хибний друг: die Nummer", x: "{die Nummer} — номер (телефону, будинку). Номер у готелі — {das Zimmer}.", ex: "У мене номер на другому поверсі." }, ru: { t: "Ложный друг: die Nummer", x: "{die Nummer} — номер (телефона, дома). Номер в гостинице — {das Zimmer}.", ex: "У меня номер на втором этаже." }, de: "Mein Zimmer ist im zweiten Stock." },
+            { uk: { t: "Хибний друг: die Pension", x: "{die Pension} — маленький готель. Пенсія — {die Rente}.", ex: "Мій тато на пенсії." }, ru: { t: "Ложный друг: die Pension", x: "{die Pension} — маленькая гостиница. Пенсия — {die Rente}.", ex: "Мой папа на пенсии." }, de: "Mein Vater ist in Rente." },
+            { uk: { t: "Хибний друг: die Produkte", x: "{die Produkte} — товари, продукція. Продукти харчування — {die Lebensmittel}.", ex: "Я купую продукти." }, ru: { t: "Ложный друг: die Produkte", x: "{die Produkte} — товары, продукция. Продукты питания — {die Lebensmittel}.", ex: "Я покупаю продукты." }, de: "Ich kaufe Lebensmittel." },
+            { uk: { t: "Хибний друг: der Termin", x: "{der Termin} — запис, призначена зустріч (до лікаря, у відомство). Не «термін».", ex: "У мене запис до лікаря." }, ru: { t: "Ложный друг: der Termin", x: "{der Termin} — запись, назначенная встреча (к врачу, в ведомство). Не «термин».", ex: "У меня запись к врачу." }, de: "Ich habe einen Termin beim Arzt." },
+            { uk: { t: "Хибний друг: die Praxis", x: "{die Praxis} — кабінет лікаря. Практика (стажування) — {das Praktikum}.", ex: "Кабінет лікаря відкритий до 18:00." }, ru: { t: "Ложный друг: die Praxis", x: "{die Praxis} — кабинет врача. Практика (стажировка) — {das Praktikum}.", ex: "Кабинет врача открыт до 18:00." }, de: "Die Praxis ist bis 18 Uhr geöffnet." },
+            { uk: { t: "Хибний друг: das Kostüm", x: "{das Kostüm} — жіночий костюм або карнавальний. Чоловічий костюм — {der Anzug}.", ex: "Він купив новий костюм." }, ru: { t: "Ложный друг: das Kostüm", x: "{das Kostüm} — женский или карнавальный костюм. Мужской костюм — {der Anzug}.", ex: "Он купил новый костюм." }, de: "Er hat einen neuen Anzug gekauft." },
+            { uk: { t: "Хибний друг: der Mantel", x: "{der Mantel} — пальто, а не мантія.", ex: "Надінь пальто!" }, ru: { t: "Ложный друг: der Mantel", x: "{der Mantel} — пальто, а не мантия.", ex: "Надень пальто!" }, de: "Zieh deinen Mantel an!" },
+            { uk: { t: "Хибний друг: komisch", x: "{komisch} — найчастіше «дивний». Смішний, веселий — {lustig}.", ex: "Це дивно." }, ru: { t: "Ложный друг: komisch", x: "{komisch} — чаще всего «странный». Смешной, весёлый — {lustig}.", ex: "Это странно." }, de: "Das ist komisch." },
+            { uk: { t: "Хибний друг: der Kran", x: "{der Kran} — підйомний кран. Кран на кухні — {der Wasserhahn}.", ex: "Кран капає." }, ru: { t: "Ложный друг: der Kran", x: "{der Kran} — подъёмный кран. Кран на кухне — {der Wasserhahn}.", ex: "Кран капает." }, de: "Der Wasserhahn tropft." },
+            { uk: { t: "Хибний друг: die Liste", x: "{die Liste} — список. Аркуш паперу — {das Blatt}.", ex: "Дай мені аркуш паперу." }, ru: { t: "Ложный друг: die Liste", x: "{die Liste} — список. Лист бумаги — {das Blatt}.", ex: "Дай мне лист бумаги." }, de: "Gib mir ein Blatt Papier." },
         ];
 
         function lifehackHtml(text) {
@@ -8715,7 +9039,7 @@ V:verlassen|Er verlässt um acht das Haus.|Він виходить з дому �
         // Готуємо 20 питань: спочатку Nominativ, потім Akkusativ (для «Kein oder Nicht» — спочатку kein у Nominativ)
         // Англійські тести: універсальний формат {items: [речення, uk, ru, відповідь, правило, варіанти?]}
         // Німецькі тести на загальному рушії (як англійські)
-        const DE_GEN_TESTS = [{"id": "sein", "accent": "emerald", "glyph": "bin<br>ist", "title": {"uk": "sein: bin, bist, ist…", "ru": "sein: bin, bist, ist…"}, "desc": {"uk": "Форми дієслова «бути»: ich bin, du bist, er ist… і минуле war", "ru": "Формы глагола «быть»: ich bin, du bist, er ist… и прошедшее war"}, "chip": {"uk": "дієслово sein", "ru": "глагол sein"}, "options": ["bin", "bist", "ist", "sind", "seid"], "rules": {"ich": {"uk": "ich → bin (я є). Запам'ятай: bin → bist → ist.", "ru": "ich → bin (я есть). Запомни: bin → bist → ist."}, "du": {"uk": "du → bist (ти є).", "ru": "du → bist (ты есть)."}, "er": {"uk": "er / sie / es, а також іменник в однині (das Wetter) → ist.", "ru": "er / sie / es, а также существительное в единственном числе (das Wetter) → ist."}, "wir": {"uk": "wir → sind. Запам'ятай: sind → seid → sind.", "ru": "wir → sind. Запомни: sind → seid → sind."}, "ihr": {"uk": "ihr (ви — кілька друзів) → seid.", "ru": "ihr (вы — несколько друзей) → seid."}, "sie": {"uk": "sie (вони), Sie (Ви ввічливо) та іменник у множині → sind.", "ru": "sie (они), Sie (Вы вежливо) и существительное во множественном числе → sind."}, "war": {"uk": "Минулий час: ich/er war, du warst, wir/sie waren, ihr wart.", "ru": "Прошедшее время: ich/er war, du warst, wir/sie waren, ihr wart."}}, "usage": {"bin": {"uk": "форма для ich", "ru": "форма для ich"}, "bist": {"uk": "форма для du", "ru": "форма для du"}, "ist": {"uk": "форма для er / sie / es", "ru": "форма для er / sie / es"}, "sind": {"uk": "форма для wir, sie (вони) і Sie", "ru": "форма для wir, sie (они) и Sie"}, "seid": {"uk": "форма для ihr", "ru": "форма для ihr"}, "war": {"uk": "минулий для ich / er / sie / es", "ru": "прошедшее для ich / er / sie / es"}, "warst": {"uk": "минулий для du", "ru": "прошедшее для du"}, "waren": {"uk": "минулий для wir / sie / Sie", "ru": "прошедшее для wir / sie / Sie"}, "wart": {"uk": "минулий для ihr", "ru": "прошедшее для ihr"}}, "items": [["Ich ___ müde.", "Я втомлений.", "Я устал.", "bin", "ich"], ["Ich ___ aus der Ukraine.", "Я з України.", "Я из Украины.", "bin", "ich"], ["Ich ___ 30 Jahre alt.", "Мені 30 років.", "Мне 30 лет.", "bin", "ich"], ["Ich ___ zu Hause.", "Я вдома.", "Я дома.", "bin", "ich"], ["Wo ___ du?", "Де ти?", "Где ты?", "bist", "du"], ["Wer ___ du?", "Хто ти?", "Кто ты?", "bist", "du"], ["___ du verheiratet?", "Ти одружений?", "Ты женат?", "bist", "du"], ["Du ___ sehr nett.", "Ти дуже милий.", "Ты очень милый.", "bist", "du"], ["Er ___ krank.", "Він хворий.", "Он болен.", "ist", "er"], ["Wie ___ das Wetter?", "Яка погода?", "Какая погода?", "ist", "er"], ["Sie ___ Lehrerin.", "Вона вчителька.", "Она учительница.", "ist", "er"], ["Heute ___ es kalt.", "Сьогодні холодно.", "Сегодня холодно.", "ist", "er"], ["Wir ___ im Park.", "Ми в парку.", "Мы в парке.", "sind", "wir"], ["Wir ___ aus Deutschland.", "Ми з Німеччини.", "Мы из Германии.", "sind", "wir"], ["Wir ___ Freunde.", "Ми друзі.", "Мы друзья.", "sind", "wir"], ["Ihr ___ sehr laut.", "Ви дуже гучні.", "Вы очень шумные.", "seid", "ihr"], ["Wo ___ ihr?", "Де ви?", "Где вы?", "seid", "ihr"], ["___ ihr müde?", "Ви втомилися?", "Вы устали?", "seid", "ihr"], ["Die Kinder ___ in der Schule.", "Діти в школі.", "Дети в школе.", "sind", "sie"], ["Meine Eltern ___ zu Hause.", "Мої батьки вдома.", "Мои родители дома.", "sind", "sie"], ["Woher ___ Sie, Frau Weber?", "Звідки Ви, пані Вебер?", "Откуда Вы, госпожа Вебер?", "sind", "sie"], ["Gestern ___ ich krank.", "Учора я був хворий.", "Вчера я был болен.", "war", "war", ["war", "warst", "waren", "wart"]], ["Wo ___ du gestern?", "Де ти був учора?", "Где ты был вчера?", "warst", "war", ["war", "warst", "waren", "wart"]], ["Wir ___ im Kino.", "Ми були в кіно.", "Мы были в кино.", "waren", "war", ["war", "warst", "waren", "wart"]], ["Das Wetter ___ schön.", "Погода була гарна.", "Погода была хорошая.", "war", "war", ["war", "warst", "waren", "wart"]], ["___ ihr in Berlin?", "Ви були в Берліні?", "Вы были в Берлине?", "wart", "war", ["war", "warst", "waren", "wart"]]]}];
+        const DE_GEN_TESTS = [{"id": "sein", "accent": "emerald", "glyph": "bin<br>ist", "title": {"uk": "sein: bin, bist, ist…", "ru": "sein: bin, bist, ist…"}, "desc": {"uk": "Форми дієслова «бути»: ich bin, du bist, er ist… і минуле war", "ru": "Формы глагола «быть»: ich bin, du bist, er ist… и прошедшее war"}, "chip": {"uk": "дієслово sein", "ru": "глагол sein"}, "options": ["bin", "bist", "ist", "sind", "seid"], "rules": {"ich": {"uk": "ich → bin (я є). Запам'ятай: bin → bist → ist.", "ru": "ich → bin (я есть). Запомни: bin → bist → ist."}, "du": {"uk": "du → bist (ти є).", "ru": "du → bist (ты есть)."}, "er": {"uk": "er / sie / es, а також іменник в однині (das Wetter) → ist.", "ru": "er / sie / es, а также существительное в единственном числе (das Wetter) → ist."}, "wir": {"uk": "wir → sind. Запам'ятай: sind → seid → sind.", "ru": "wir → sind. Запомни: sind → seid → sind."}, "ihr": {"uk": "ihr (ви — кілька друзів) → seid.", "ru": "ihr (вы — несколько друзей) → seid."}, "sie": {"uk": "sie (вони), Sie (Ви ввічливо) та іменник у множині → sind.", "ru": "sie (они), Sie (Вы вежливо) и существительное во множественном числе → sind."}, "war": {"uk": "Минулий час: ich/er war, du warst, wir/sie waren, ihr wart.", "ru": "Прошедшее время: ich/er war, du warst, wir/sie waren, ihr wart."}}, "usage": {"bin": {"uk": "форма для ich", "ru": "форма для ich"}, "bist": {"uk": "форма для du", "ru": "форма для du"}, "ist": {"uk": "форма для er / sie / es", "ru": "форма для er / sie / es"}, "sind": {"uk": "форма для wir, sie (вони) і Sie", "ru": "форма для wir, sie (они) и Sie"}, "seid": {"uk": "форма для ihr", "ru": "форма для ihr"}, "war": {"uk": "минулий для ich / er / sie / es", "ru": "прошедшее для ich / er / sie / es"}, "warst": {"uk": "минулий для du", "ru": "прошедшее для du"}, "waren": {"uk": "минулий для wir / sie / Sie", "ru": "прошедшее для wir / sie / Sie"}, "wart": {"uk": "минулий для ihr", "ru": "прошедшее для ihr"}}, "items": [["Ich ___ müde.", "Я втомлений.", "Я устал.", "bin", "ich"], ["Ich ___ aus der Ukraine.", "Я з України.", "Я из Украины.", "bin", "ich"], ["Ich ___ 30 Jahre alt.", "Мені 30 років.", "Мне 30 лет.", "bin", "ich"], ["Ich ___ zu Hause.", "Я вдома.", "Я дома.", "bin", "ich"], ["Wo ___ du?", "Де ти?", "Где ты?", "bist", "du"], ["Wer ___ du?", "Хто ти?", "Кто ты?", "bist", "du"], ["___ du verheiratet?", "Ти одружений?", "Ты женат?", "bist", "du"], ["Du ___ sehr nett.", "Ти дуже милий.", "Ты очень милый.", "bist", "du"], ["Er ___ krank.", "Він хворий.", "Он болен.", "ist", "er"], ["Wie ___ das Wetter?", "Яка погода?", "Какая погода?", "ist", "er"], ["Sie ___ Lehrerin.", "Вона вчителька.", "Она учительница.", "ist", "er"], ["Heute ___ es kalt.", "Сьогодні холодно.", "Сегодня холодно.", "ist", "er"], ["Wir ___ im Park.", "Ми в парку.", "Мы в парке.", "sind", "wir"], ["Wir ___ aus Deutschland.", "Ми з Німеччини.", "Мы из Германии.", "sind", "wir"], ["Wir ___ Freunde.", "Ми друзі.", "Мы друзья.", "sind", "wir"], ["Ihr ___ sehr laut.", "Ви дуже гучні.", "Вы очень шумные.", "seid", "ihr"], ["Wo ___ ihr?", "Де ви?", "Где вы?", "seid", "ihr"], ["___ ihr müde?", "Ви втомилися?", "Вы устали?", "seid", "ihr"], ["Die Kinder ___ in der Schule.", "Діти в школі.", "Дети в школе.", "sind", "sie"], ["Meine Eltern ___ zu Hause.", "Мої батьки вдома.", "Мои родители дома.", "sind", "sie"], ["Woher ___ Sie, Frau Weber?", "Звідки Ви, пані Вебер?", "Откуда Вы, госпожа Вебер?", "sind", "sie"], ["Gestern ___ ich krank.", "Учора я був хворий.", "Вчера я был болен.", "war", "war", ["war", "warst", "waren", "wart"]], ["Wo ___ du gestern?", "Де ти був учора?", "Где ты был вчера?", "warst", "war", ["war", "warst", "waren", "wart"]], ["Wir ___ im Kino.", "Ми були в кіно.", "Мы были в кино.", "waren", "war", ["war", "warst", "waren", "wart"]], ["Das Wetter ___ schön.", "Погода була гарна.", "Погода была хорошая.", "war", "war", ["war", "warst", "waren", "wart"]], ["___ ihr in Berlin?", "Ви були в Берліні?", "Вы были в Берлине?", "wart", "war", ["war", "warst", "waren", "wart"]]]}, {"id": "adj", "accent": "amber", "glyph": "-e<br>-en", "title": {"uk": "Закінчення прикметників", "ru": "Окончания прилагательных"}, "desc": {"uk": "der neue · ein neuer · den neuen — коли -e, -en, -er, -es", "ru": "der neue · ein neuer · den neuen — когда -e, -en, -er, -es"}, "chip": {"uk": "закінчення прикметника", "ru": "окончание прилагательного"}, "options": ["-e", "-en", "-er", "-es"], "rules": {"def_e": {"uk": "Після der / die / das (Nominativ), а також після die / das в Akkusativ прикметник закінчується на -e: der neue Mantel, die rote Jacke, das kleine Kind.", "ru": "После der / die / das (Nominativ), а также после die / das в Akkusativ прилагательное оканчивается на -e: der neue Mantel, die rote Jacke, das kleine Kind."}, "def_en": {"uk": "Після den (Akk., чоловічий рід), dem / der (Dativ) і die (множина) — завжди -en: den warmen Mantel, dem alten Mann, die neuen Schuhe.", "ru": "После den (Akk., мужской род), dem / der (Dativ) и die (множественное число) — всегда -en: den warmen Mantel, dem alten Mann, die neuen Schuhe."}, "ein_er": {"uk": "Чоловічий рід після ein / kein / mein (Nominativ): артикль не показує рід, тому його показує прикметник — -er (як у der): ein großer Tisch.", "ru": "Мужской род после ein / kein / mein (Nominativ): артикль не показывает род, поэтому его показывает прилагательное — -er (как в der): ein großer Tisch."}, "ein_es": {"uk": "Середній рід після ein / kein / mein (Nominativ і Akkusativ) — -es (як у das): ein neues Auto.", "ru": "Средний род после ein / kein / mein (Nominativ и Akkusativ) — -es (как в das): ein neues Auto."}, "eine_e": {"uk": "Жіночий рід після eine / keine / meine (Nominativ і Akkusativ) — -e: eine gute Idee.", "ru": "Женский род после eine / keine / meine (Nominativ и Akkusativ) — -e: eine gute Idee."}, "ein_en": {"uk": "Після einen (Akk., чоловічий рід) та einem / einer (Dativ) — -en: einen guten Job, in einer kleinen Stadt.", "ru": "После einen (Akk., мужской род) и einem / einer (Dativ) — -en: einen guten Job, in einer kleinen Stadt."}}, "items": [["Der ___ Mantel ist teuer.", "Нове пальто дороге.", "Новое пальто дорогое.", "neue", "def_e", ["neue", "neuen", "neuer", "neues"]], ["Die ___ Jacke gefällt mir.", "Червона куртка мені подобається.", "Красная куртка мне нравится.", "rote", "def_e", ["rote", "roten", "roter", "rotes"]], ["Das ___ Kind schläft.", "Маленька дитина спить.", "Маленький ребёнок спит.", "kleine", "def_e", ["kleine", "kleinen", "kleiner", "kleines"]], ["Ich kaufe die ___ Hose.", "Я купую чорні штани.", "Я покупаю чёрные брюки.", "schwarze", "def_e", ["schwarze", "schwarzen", "schwarzer", "schwarzes"]], ["Wir nehmen das ___ Zimmer.", "Ми беремо велику кімнату.", "Мы берём большую комнату.", "große", "def_e", ["große", "großen", "großer", "großes"]], ["Der ___ Kaffee ist kalt.", "Чорна кава холодна.", "Чёрный кофе холодный.", "schwarze", "def_e", ["schwarze", "schwarzen", "schwarzer", "schwarzes"]], ["Die ___ Lehrerin heißt Anna.", "Нову вчительку звати Анна.", "Новую учительницу зовут Анна.", "neue", "def_e", ["neue", "neuen", "neuer", "neues"]], ["Siehst du das ___ Haus?", "Бачиш старий будинок?", "Видишь старый дом?", "alte", "def_e", ["alte", "alten", "alter", "altes"]], ["Ich kaufe den ___ Mantel.", "Я купую тепле пальто.", "Я покупаю тёплое пальто.", "warmen", "def_en", ["warme", "warmen", "warmer", "warmes"]], ["Ich helfe dem ___ Mann.", "Я допомагаю старому чоловікові.", "Я помогаю старому мужчине.", "alten", "def_en", ["alte", "alten", "alter", "altes"]], ["Wir sprechen mit der ___ Nachbarin.", "Ми розмовляємо з новою сусідкою.", "Мы разговариваем с новой соседкой.", "neuen", "def_en", ["neue", "neuen", "neuer", "neues"]], ["Die ___ Schuhe sind bequem.", "Нові черевики зручні.", "Новые ботинки удобные.", "neuen", "def_en", ["neue", "neuen", "neuer", "neues"]], ["Kennst du den ___ Lehrer?", "Ти знаєш нового вчителя?", "Ты знаешь нового учителя?", "neuen", "def_en", ["neue", "neuen", "neuer", "neues"]], ["Ich gebe dem ___ Kind ein Eis.", "Я даю маленькій дитині морозиво.", "Я даю маленькому ребёнку мороженое.", "kleinen", "def_en", ["kleine", "kleinen", "kleiner", "kleines"]], ["Wo sind die ___ Kartons?", "Де порожні коробки?", "Где пустые коробки?", "leeren", "def_en", ["leere", "leeren", "leerer", "leeres"]], ["Sie fährt mit dem ___ Bus.", "Вона їде жовтим автобусом.", "Она едет на жёлтом автобусе.", "gelben", "def_en", ["gelbe", "gelben", "gelber", "gelbes"]], ["Das ist ein ___ Tisch.", "Це великий стіл.", "Это большой стол.", "großer", "ein_er", ["große", "großen", "großer", "großes"]], ["Hier ist ein ___ Park.", "Тут гарний парк.", "Здесь красивый парк.", "schöner", "ein_er", ["schöne", "schönen", "schöner", "schönes"]], ["Mein ___ Hund heißt Max.", "Мого маленького пса звати Макс.", "Мою маленькую собаку зовут Макс.", "kleiner", "ein_er", ["kleine", "kleinen", "kleiner", "kleines"]], ["Das ist kein ___ Film.", "Це не хороший фільм.", "Это не хороший фильм.", "guter", "ein_er", ["gute", "guten", "guter", "gutes"]], ["Er ist ein ___ Koch.", "Він класний кухар.", "Он классный повар.", "toller", "ein_er", ["tolle", "tollen", "toller", "tolles"]], ["Da steht ein ___ Mann.", "Там стоїть старий чоловік.", "Там стоит пожилой мужчина.", "alter", "ein_er", ["alte", "alten", "alter", "altes"]], ["Das ist ein ___ Auto.", "Це нова машина.", "Это новая машина.", "neues", "ein_es", ["neue", "neuen", "neuer", "neues"]], ["Ich habe ein ___ Problem.", "У мене невелика проблема.", "У меня небольшая проблема.", "kleines", "ein_es", ["kleine", "kleinen", "kleiner", "kleines"]], ["Wir suchen ein ___ Hotel.", "Ми шукаємо дешевий готель.", "Мы ищем дешёвую гостиницу.", "billiges", "ein_es", ["billige", "billigen", "billiger", "billiges"]], ["Sie trägt ein ___ Kleid.", "Вона в синій сукні.", "Она в синем платье.", "blaues", "ein_es", ["blaue", "blauen", "blauer", "blaues"]], ["Das ist mein ___ Fahrrad.", "Це мій старий велосипед.", "Это мой старый велосипед.", "altes", "ein_es", ["alte", "alten", "alter", "altes"]], ["Er hat ein ___ Zimmer.", "У нього світла кімната.", "У него светлая комната.", "helles", "ein_es", ["helle", "hellen", "heller", "helles"]], ["Das ist eine ___ Idee.", "Це гарна ідея.", "Это хорошая идея.", "gute", "eine_e", ["gute", "guten", "guter", "gutes"]], ["Ich habe eine ___ Frage.", "У мене коротке запитання.", "У меня короткий вопрос.", "kurze", "eine_e", ["kurze", "kurzen", "kurzer", "kurzes"]], ["Sie hat eine ___ Wohnung.", "У неї гарна квартира.", "У неё красивая квартира.", "schöne", "eine_e", ["schöne", "schönen", "schöner", "schönes"]], ["Meine ___ Schwester wohnt in Berlin.", "Моя молодша сестра живе в Берліні.", "Моя младшая сестра живёт в Берлине.", "kleine", "eine_e", ["kleine", "kleinen", "kleiner", "kleines"]], ["Wir brauchen eine ___ Lampe.", "Нам потрібна нова лампа.", "Нам нужна новая лампа.", "neue", "eine_e", ["neue", "neuen", "neuer", "neues"]], ["Das ist keine ___ Sache.", "Це не погана річ.", "Это неплохая вещь.", "schlechte", "eine_e", ["schlechte", "schlechten", "schlechter", "schlechtes"]], ["Ich suche einen ___ Job.", "Я шукаю хорошу роботу.", "Я ищу хорошую работу.", "guten", "ein_en", ["gute", "guten", "guter", "gutes"]], ["Er trinkt einen ___ Tee.", "Він п'є гарячий чай.", "Он пьёт горячий чай.", "heißen", "ein_en", ["heiße", "heißen", "heißer", "heißes"]], ["Wir wohnen in einer ___ Stadt.", "Ми живемо в маленькому місті.", "Мы живём в маленьком городе.", "kleinen", "ein_en", ["kleine", "kleinen", "kleiner", "kleines"]], ["Sie spricht mit einem ___ Kollegen.", "Вона розмовляє з новим колегою.", "Она разговаривает с новым коллегой.", "neuen", "ein_en", ["neue", "neuen", "neuer", "neues"]], ["Ich schreibe mit einem ___ Stift.", "Я пишу червоною ручкою.", "Я пишу красной ручкой.", "roten", "ein_en", ["rote", "roten", "roter", "rotes"]], ["Er wohnt bei einer ___ Familie.", "Він живе в милій родині.", "Он живёт у милой семьи.", "netten", "ein_en", ["nette", "netten", "netter", "nettes"]], ["Ich kaufe einen ___ Pullover.", "Я купую теплий светр.", "Я покупаю тёплый свитер.", "warmen", "ein_en", ["warme", "warmen", "warmer", "warmes"]]]}, {"id": "refl", "accent": "indigo", "glyph": "mich<br>sich", "title": {"uk": "Зворотні дієслова", "ru": "Возвратные глаголы"}, "desc": {"uk": "ich freue mich, du freust dich, er freut sich… — mich, dich, sich, uns, euch", "ru": "ich freue mich, du freust dich, er freut sich… — mich, dich, sich, uns, euch"}, "chip": {"uk": "зворотний займенник", "ru": "возвратное местоимение"}, "options": ["mich", "dich", "sich", "uns", "euch"], "rules": {"ich": {"uk": "ich → mich: ich freue mich. Запам'ятай пару: ich – mich, du – dich.", "ru": "ich → mich: ich freue mich. Запомни пару: ich – mich, du – dich."}, "du": {"uk": "du → dich: du freust dich. І в наказі: Setz dich!", "ru": "du → dich: du freust dich. И в повелительном: Setz dich!"}, "er": {"uk": "er / sie / es, man та будь-який іменник в однині → sich: er freut sich, das Wetter ändert sich.", "ru": "er / sie / es, man и любое существительное в единственном числе → sich: er freut sich, das Wetter ändert sich."}, "wir": {"uk": "wir → uns: wir freuen uns.", "ru": "wir → uns: wir freuen uns."}, "ihr": {"uk": "ihr → euch: ihr freut euch. І в наказі: Setzt euch!", "ru": "ihr → euch: ihr freut euch. И в повелительном: Setzt euch!"}, "sie": {"uk": "sie (вони), Sie (Ви ввічливо) та іменник у множині → sich: Setzen Sie sich!", "ru": "sie (они), Sie (Вы вежливо) и существительное во множественном числе → sich: Setzen Sie sich!"}, "dat": {"uk": "Якщо в реченні вже є інший додаток (die Hände, die Zähne, ein Handy) — займенник стає Dativ: mich → mir, dich → dir: Ich wasche mir die Hände.", "ru": "Если в предложении уже есть другое дополнение (die Hände, die Zähne, ein Handy) — местоимение становится Dativ: mich → mir, dich → dir: Ich wasche mir die Hände."}}, "usage": {"mich": {"uk": "форма для ich", "ru": "форма для ich"}, "dich": {"uk": "форма для du", "ru": "форма для du"}, "sich": {"uk": "форма для er / sie / es і sie / Sie", "ru": "форма для er / sie / es и sie / Sie"}, "uns": {"uk": "форма для wir", "ru": "форма для wir"}, "euch": {"uk": "форма для ihr", "ru": "форма для ihr"}, "mir": {"uk": "Dativ від ich — коли є ще один додаток", "ru": "Dativ от ich — когда есть ещё одно дополнение"}, "dir": {"uk": "Dativ від du — коли є ще один додаток", "ru": "Dativ от du — когда есть ещё одно дополнение"}}, "items": [["Ich freue ___ auf das Wochenende.", "Я радію вихідним.", "Я радуюсь выходным.", "mich", "ich", ["mich", "dich", "sich", "euch"]], ["Ich muss ___ beeilen.", "Мені треба поспішати.", "Мне нужно спешить.", "mich", "ich", ["mich", "dich", "sich", "uns"]], ["Ich entschuldige ___ für die Verspätung.", "Я перепрошую за запізнення.", "Я извиняюсь за опоздание.", "mich", "ich", ["mich", "dich", "sich", "euch"]], ["Ich interessiere ___ für Musik.", "Я цікавлюся музикою.", "Я интересуюсь музыкой.", "mich", "ich", ["mich", "dich", "sich", "uns"]], ["Ich setze ___ ans Fenster.", "Я сідаю біля вікна.", "Я сажусь у окна.", "mich", "ich", ["mich", "dich", "sich", "uns"]], ["Heute fühle ich ___ nicht gut.", "Сьогодні я почуваюся погано.", "Сегодня я чувствую себя плохо.", "mich", "ich", ["mich", "dich", "sich", "uns"]], ["Freust du ___ auf den Urlaub?", "Ти радієш відпустці?", "Ты радуешься отпуску?", "dich", "du", ["dich", "mich", "sich", "euch"]], ["Du musst ___ beeilen!", "Тобі треба поспішати!", "Тебе нужно спешить!", "dich", "du", ["dich", "mich", "sich", "uns"]], ["Erinnerst du ___ an mich?", "Ти мене пам'ятаєш?", "Ты меня помнишь?", "dich", "du", ["dich", "mich", "sich", "uns"]], ["Warum ärgerst du ___?", "Чому ти злишся?", "Почему ты злишься?", "dich", "du", ["dich", "mich", "sich", "uns"]], ["Setz ___ bitte!", "Сідай, будь ласка!", "Садись, пожалуйста!", "dich", "du", ["dich", "mich", "sich", "uns"]], ["Hast du ___ verletzt?", "Ти поранився?", "Ты поранился?", "dich", "du", ["dich", "mich", "sich", "euch"]], ["Er rasiert ___ jeden Morgen.", "Він голиться щоранку.", "Он бреется каждое утро.", "sich", "er", ["sich", "uns", "mich", "euch"]], ["Sie freut ___ über das Geschenk.", "Вона радіє подарунку.", "Она радуется подарку.", "sich", "er", ["sich", "uns", "mich", "dich"]], ["Das Wetter ändert ___ schnell.", "Погода швидко змінюється.", "Погода быстро меняется.", "sich", "er", ["sich", "uns", "mich", "dich"]], ["Mein Bruder verliebt ___ oft.", "Мій брат часто закохується.", "Мой брат часто влюбляется.", "sich", "er", ["sich", "uns", "mich", "dich"]], ["Anna bedankt ___ für die Hilfe.", "Анна дякує за допомогу.", "Анна благодарит за помощь.", "sich", "er", ["sich", "uns", "mich", "euch"]], ["Er hat ___ beim Sport verletzt.", "Він поранився під час спорту.", "Он поранился во время спорта.", "sich", "er", ["sich", "uns", "mich", "dich"]], ["Wir treffen ___ um acht.", "Ми зустрічаємося о восьмій.", "Мы встречаемся в восемь.", "uns", "wir", ["uns", "euch", "sich", "mich"]], ["Wir freuen ___ auf euren Besuch.", "Ми радіємо вашим відвідинам.", "Мы рады вашему визиту.", "uns", "wir", ["uns", "euch", "sich", "mich"]], ["Wir müssen ___ beeilen.", "Нам треба поспішати.", "Нам нужно спешить.", "uns", "wir", ["uns", "euch", "sich", "mich"]], ["Wir unterhalten ___ oft über Politik.", "Ми часто розмовляємо про політику.", "Мы часто разговариваем о политике.", "uns", "wir", ["uns", "euch", "sich", "dich"]], ["Wir setzen ___ in die erste Reihe.", "Ми сідаємо в перший ряд.", "Мы садимся в первый ряд.", "uns", "wir", ["uns", "euch", "sich", "mich"]], ["Wir haben ___ im Urlaub kennengelernt.", "Ми познайомилися у відпустці.", "Мы познакомились в отпуске.", "uns", "wir", ["uns", "euch", "sich", "mich"]], ["Freut ihr ___ auf die Party?", "Ви радієте вечірці?", "Вы рады вечеринке?", "euch", "ihr", ["euch", "uns", "sich", "mich"]], ["Beeilt ___, der Bus kommt!", "Поспішайте, автобус їде!", "Поторопитесь, автобус идёт!", "euch", "ihr", ["euch", "uns", "sich", "mich"]], ["Wo trefft ihr ___?", "Де ви зустрічаєтеся?", "Где вы встречаетесь?", "euch", "ihr", ["euch", "uns", "sich", "dich"]], ["Setzt ___ bitte hin!", "Сідайте, будь ласка!", "Садитесь, пожалуйста!", "euch", "ihr", ["euch", "uns", "sich", "dich"]], ["Interessiert ihr ___ für Fußball?", "Ви цікавитеся футболом?", "Вы интересуетесь футболом?", "euch", "ihr", ["euch", "uns", "sich", "mich"]], ["Habt ihr ___ gut erholt?", "Ви добре відпочили?", "Вы хорошо отдохнули?", "euch", "ihr", ["euch", "uns", "sich", "mich"]], ["Die Kinder freuen ___ auf Weihnachten.", "Діти радіють Різдву.", "Дети радуются Рождеству.", "sich", "sie", ["sich", "uns", "mich", "euch"]], ["Setzen Sie ___ bitte!", "Сідайте, будь ласка!", "Садитесь, пожалуйста!", "sich", "sie", ["sich", "uns", "mich", "dich"]], ["Meine Eltern ärgern ___ über den Lärm.", "Мої батьки зляться через шум.", "Мои родители злятся из-за шума.", "sich", "sie", ["sich", "uns", "mich", "dich"]], ["Wie fühlen Sie ___ heute?", "Як ви сьогодні почуваєтеся?", "Как вы сегодня себя чувствуете?", "sich", "sie", ["sich", "uns", "mich", "dich"]], ["Die Nachbarn unterhalten ___ laut.", "Сусіди голосно розмовляють.", "Соседи громко разговаривают.", "sich", "sie", ["sich", "uns", "mich", "euch"]], ["Bitte entschuldigen Sie ___ bei ihr.", "Будь ласка, перепросіть у неї.", "Пожалуйста, извинитесь перед ней.", "sich", "sie", ["sich", "uns", "mich", "dich"]], ["Ich wasche ___ die Hände.", "Я мию руки.", "Я мою руки.", "mir", "dat", ["mir", "mich", "dir", "dich"]], ["Ich putze ___ die Zähne.", "Я чищу зуби.", "Я чищу зубы.", "mir", "dat", ["mir", "mich", "dir", "dich"]], ["Kämmst du ___ die Haare?", "Ти розчісуєш волосся?", "Ты расчёсываешь волосы?", "dir", "dat", ["dir", "dich", "mir", "mich"]], ["Ich kaufe ___ ein neues Handy.", "Я купую собі новий телефон.", "Я покупаю себе новый телефон.", "mir", "dat", ["mir", "mich", "dir", "dich"]], ["Merk ___ das!", "Запам'ятай це!", "Запомни это!", "dir", "dat", ["dir", "dich", "mir", "mich"]], ["Ich wünsche ___ ein Fahrrad.", "Я хочу собі велосипед.", "Я хочу себе велосипед.", "mir", "dat", ["mir", "mich", "dir", "dich"]]]}];
         function enTest(type) { return (IS_EN ? EN_DATA.tests : DE_GEN_TESTS).find(t => t.id === type); }
         const TEST_LEN = 10; // у кожному тесті — 10 запитань
         function buildEnTestQuestions(T) {
@@ -9035,7 +9359,7 @@ V:verlassen|Er verlässt um acht das Haus.|Він виходить з дому �
             const res = appState.testResults || {};
             const card = (id, title, desc, sample, accent) => {
                 const r = res[id];
-                const best = r ? `${T.best}: ${r.best}/20` : T.notTaken;
+                const best = r ? `${T.best}: ${r.best}/${TEST_LEN}` : T.notTaken;
                 return `
                 <button type="button" data-test="${id}" class="test-pick-btn mode-card accent-${accent} group w-full text-left p-4 rounded-3xl overflow-hidden">
                     <div class="flex items-start gap-3 relative">
@@ -9058,10 +9382,10 @@ V:verlassen|Er verlässt um acht das Haus.|Він виходить з дому �
                 return;
             }
             document.getElementById('tests-list').innerHTML =
+                card('order', T.orderTitle, T.orderDesc, '…<br>auf', 'cyan') +
                 card('articles', T.articlesTitle, T.articlesDesc, 'der<br>ein', 'sky') +
                 card('kein', T.keinTitle, T.keinDesc, 'kein<br>nicht', 'rose') +
                 DE_GEN_TESTS.map(x => card(x.id, x.title[testLang()], x.desc[testLang()], x.glyph, x.accent)).join('') +
-                card('order', T.orderTitle, T.orderDesc, '…<br>auf', 'cyan') +
                 card('pron_poss', T.ppTitle, T.ppDesc, 'mich<br>mein', 'violet') +
                 card('perfekt', T.perfTitle, T.perfDesc, 'bin<br>habe', 'sky');
             document.querySelectorAll('.test-pick-btn').forEach(b => b.addEventListener('click', () => startTest(b.dataset.test)));
@@ -9244,6 +9568,20 @@ V:verlassen|Er verlässt um acht das Haus.|Він виходить з дому �
         // ======================= ЩО НОВОГО =======================
         // Новий запис додається при кожному оновленні. course: 'de' / 'en' — лише для одного курсу.
         const CHANGELOG = [
+            { v: '79', date: '07.12.2026', items: [
+                { uk: 'У «Тестуванні» тест «Порядок слів» тепер перший.', ru: 'В «Тестировании» тест «Порядок слов» теперь первый.' }
+            ] },
+            { v: '78', date: '07.12.2026', items: [
+                { uk: 'Новий тест «Зворотні дієслова»: ich freue mich, du freust dich, er freut sich… — mich, dich, sich, uns, euch, а також mir / dir (Ich wasche mir die Hände). 10 запитань із поясненнями.', ru: 'Новый тест «Возвратные глаголы»: ich freue mich, du freust dich, er freut sich… — mich, dich, sich, uns, euch, а также mir / dir (Ich wasche mir die Hände). 10 вопросов с объяснениями.' }
+            ] },
+            { v: '77', date: '06.12.2026', items: [
+                { uk: 'Новий тест «Закінчення прикметників»: der neue · ein neuer · den neuen — коли -e, -en, -er, -es. 10 запитань із поясненнями.', ru: 'Новый тест «Окончания прилагательных»: der neue · ein neuer · den neuen — когда -e, -en, -er, -es. 10 вопросов с объяснениями.' },
+                { uk: 'У «Тестуванні» найкращий результат тепер показано з 10 (було помилково «з 20»).', ru: 'В «Тестировании» лучший результат теперь показан из 10 (было ошибочно «из 20»).' }
+            ] },
+            { v: '76', date: '06.12.2026', items: [
+                { uk: 'Нові слова A1–A2 (+293): документи й відомства, покупки, сім\'я, подорожі, місто, переїзд, здоров\'я, робота, одяг, погода. Прогрес не змінюється.', ru: 'Новые слова A1–A2 (+293): документы и ведомства, покупки, семья, путешествия, город, переезд, здоровье, работа, одежда, погода. Прогресс не меняется.' },
+                { uk: 'Нові лайфхаки (+30): зворотні дієслова (sich), stellen/stehen, порівняння (gern → lieber → am liebsten), закінчення прикметників, dass/ob/wenn, sondern, doch, halb drei — і «хибні друзі» (der Dom, die Familie, der Keks, die Pension, der Termin…).', ru: 'Новые лайфхаки (+30): возвратные глаголы (sich), stellen/stehen, сравнение (gern → lieber → am liebsten), окончания прилагательных, dass/ob/wenn, sondern, doch, halb drei — и «ложные друзья» (der Dom, die Familie, der Keks, die Pension, der Termin…).' }
+            ] },
             { v: '75', date: '06.12.2026', items: [
                 { uk: 'Картки: підказка «Свайпни картку вліво або вправо» 👆 — картка сама показує рух: вліво світиться червоним («Ще вчу»), вправо — зеленим («Знаю»).', ru: 'Карточки: подсказка «Свайпни карточку влево или вправо» 👆 — карточка сама показывает движение: влево светится красным («Ещё учу»), вправо — зелёным («Знаю»).' }
             ] },
